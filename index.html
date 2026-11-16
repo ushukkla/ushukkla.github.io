@@ -4,200 +4,562 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Utkarsh Shukla — Senior AI Engineer</title>
-<meta name="description" content="Utkarsh Shukla — Senior AI Engineer in Austin, TX. Applied ML, agents, and tools that let non-engineers do engineering.">
-<!-- Google Analytics (GA4) — replace G-XXXXXXXXXX with your Measurement ID (both places) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX');
+<meta name="description" content="Utkarsh Shukla is a Senior AI Engineer in Austin, TX. Multi-agent platforms at Tricentis; GenAI and real-time ML shipped at Walmart and Visa.">
+<meta name="author" content="Utkarsh Shukla">
+<link rel="canonical" href="https://utkarshs.com/">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Link previews (LinkedIn, Slack, iMessage, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Utkarsh Shukla">
+<meta property="og:title" content="Utkarsh Shukla — I make AI that actually ships.">
+<meta property="og:description" content="Senior AI Engineer. Multi-agent platforms at Tricentis, GenAI for Walmart finance, fraud scoring in under 10 ms at Visa.">
+<meta property="og:url" content="https://utkarshs.com/">
+<meta property="og:image" content="https://utkarshs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Utkarsh Shukla, Senior AI Engineer. I make AI that actually ships.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ushukkk">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Utkarsh Shukla",
+  "url": "https://utkarshs.com/",
+  "image": "https://utkarshs.com/assets/portrait.jpg",
+  "jobTitle": "Senior AI Engineer",
+  "worksFor": { "@type": "Organization", "name": "Tricentis" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University at Buffalo, SUNY" },
+  "knowsAbout": ["AI agents", "Multi-agent systems", "Model Context Protocol", "Agent2Agent protocol", "LangGraph", "LLM evaluation", "Retrieval-augmented generation", "Fraud detection", "Anomaly detection", "Machine learning"],
+  "sameAs": ["https://www.linkedin.com/in/utkarshcs/", "https://github.com/ushukkla", "https://x.com/ushukkk"]
+}
 </script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  html,body{overflow-x:hidden;width:100%}
-  :root{--acc:#e8500f;color-scheme:light}
-  body{margin:0;background:#e9e7e2;font-family:"Helvetica Neue",Arial,sans-serif;color:#111;-webkit-font-smoothing:antialiased}
-  a{color:#111;text-decoration:none;transition:color .15s ease}
-  a:hover{color:#e8500f}
-  ::selection{background:#e8500f;color:#fff}
-  button{transition:color .15s ease,background .15s ease,border-color .15s ease}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes triviaIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-  .img-slot{width:100%;height:100%;background:repeating-linear-gradient(45deg,#e4e1da,#e4e1da 10px,#e0ddd5 10px,#e0ddd5 20px);border:1px solid rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;text-align:center}
-  .img-slot span{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.34);padding:0 8px}
-  .ph-img{transition:transform .5s ease}
-  .ph-img:hover{transform:scale(1.03)}
-  .bk-cover .bk-quote{position:absolute;inset:0;z-index:3;background:rgba(17,17,17,.93);color:#f4f2ee;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .3s ease;pointer-events:none}
-  .bk-cover .bk-quote span{font-family:'Newsreader',serif;font-style:italic;font-size:12.5px;line-height:1.45;text-align:center}
-  .bk-cover:hover .bk-quote{opacity:1}
-  img{max-width:100%}
-  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;flex-direction:column;justify-content:center;gap:4px;width:34px;height:34px}
-  .nav-toggle span{display:block;width:20px;height:2px;background:#111;transition:transform .22s ease,opacity .18s ease}
-  nav.open .nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-  nav.open .nav-toggle span:nth-child(2){opacity:0}
-  nav.open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-  /* Tablet */
-  @media (min-width:761px) and (max-width:1024px){
-    nav{padding:14px 28px !important}
-    main{padding-left:30px !important;padding-right:30px !important}
-    .r-pad{padding:38px 30px !important}
-    .r-band{padding:30px 30px !important}
-    .r-founder{padding:32px 30px !important;gap:26px !important}
-    .r-hero{padding:44px 30px 28px !important;gap:32px !important}
-    .r-h1{font-size:58px !important}
-    .r-h1-sm{font-size:46px !important}
-    .r-portrait{height:340px !important}
-    .r-books{grid-template-columns:repeat(3,1fr) !important}
-    .r-projgrid{margin-left:0 !important}
+  :root{
+    --paper:#f4f2ee; --desk:#e9e7e2; --card:#faf9f6; --ink:#111;
+    --acc:#e8500f; --acc-ink:#c2410c;
+    --rule:rgba(0,0,0,.14); --muted:rgba(0,0,0,.62); --soft:rgba(0,0,0,.74);
+    --display:'Archivo',"Helvetica Neue",Arial,sans-serif;
+    --serif:'Newsreader',Georgia,serif;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+    --sans:"Helvetica Neue",Arial,sans-serif;
+    --pad:40px;
+    color-scheme:light;
   }
-  /* Phone */
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html,body{overflow-x:hidden;width:100%}
+  body{margin:0;background:var(--desk);font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4,p{margin:0}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none;transition:color .15s ease}
+  button{font:inherit;color:inherit}
+  ::selection{background:var(--acc);color:#fff}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  main{display:block;outline:none}
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:50;font-size:13px}
+  .skip:focus{left:8px;top:8px}
+  .sheet{max-width:1120px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+  @keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  main{animation:pageIn .35s ease both}
+
+  /* ---- nav ---- */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:30px;padding:14px var(--pad)}
+  .brand{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+  .brand:hover{color:var(--acc-ink)}
+  .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:22px;flex:1 1 auto;min-width:0}
+  .nav-links a{font-size:13px;font-weight:500;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a[aria-current]{font-weight:700;color:var(--acc-ink)}
+  .nav-cta{flex:0 0 auto;border:1.5px solid var(--ink);padding:7px 12px;font-size:12px;font-weight:600;transition:background .15s,color .15s,border-color .15s}
+  .nav-cta:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+  .only-mobile{display:none}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;flex-direction:column;justify-content:center;gap:4px;width:34px;height:34px}
+  .nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);transition:transform .22s ease,opacity .18s ease}
+  .nav.open .nav-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .nav.open .nav-toggle span:nth-child(2){opacity:0}
+  .nav.open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* ---- shared type ---- */
+  .page{padding:56px var(--pad)}
+  .pad{padding:44px var(--pad)}
+  .label{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .h1{font-family:var(--display);font-size:76px;line-height:.95;font-weight:800;letter-spacing:-.038em}
+  .h1-sm{font-family:var(--display);font-size:56px;line-height:1;font-weight:800;letter-spacing:-.035em;margin-top:16px}
+  .lede{font-family:var(--serif);font-size:19px;line-height:1.55;color:var(--soft);font-weight:300;max-width:33em;margin-top:26px}
+  .lede + .lede{margin-top:14px}
+  .page > .lede{font-size:18px;margin-top:22px}
+  .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;font-family:var(--sans);font-size:13px;font-weight:600;border:1.5px solid var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .btn-solid{background:var(--ink);color:var(--paper)}
+  .btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+  .sec{margin-top:52px}
+  .sec-hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
+  .sec-hd h2{font-size:13px;font-weight:600;letter-spacing:.02em}
+  .sec-hd .aside{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .sec-hd a.aside:hover{color:var(--ink)}
+  .ext{color:var(--acc-ink);border-bottom:1px solid currentColor}
+  .ext:hover{color:var(--ink)}
+
+  /* ---- home: hero ---- */
+  .hero{display:grid;grid-template-columns:1.35fr .9fr;gap:48px;padding:56px var(--pad) 36px;align-items:start}
+  .hero .label{margin-bottom:22px;display:block}
+  .portrait{width:100%;height:404px;overflow:hidden;background:#e4e1da}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.02)}
+
+  /* ---- home: ledger ---- */
+  .lrow{display:grid;grid-template-columns:300px 1fr 96px;gap:28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule)}
+  .lfig{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+  .lwhat{font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--soft);max-width:36em}
+  .lwhat b{font-family:var(--sans);font-weight:600;font-size:15.5px;color:var(--ink)}
+  .lat{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
+  .lat:hover{color:var(--acc-ink);text-decoration:underline}
+  .lnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.5}
+
+  /* ---- home: one request, start to finish ---- */
+  .run{background:var(--ink);color:var(--paper);padding:52px var(--pad) 46px}
+  .run h2{font-family:var(--display);font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.02}
+  .run-sub{font-family:var(--serif);font-size:18px;line-height:1.55;font-weight:300;color:rgba(255,255,255,.8);margin-top:12px;max-width:37em}
+  .trace{margin-top:30px;border-top:1px solid rgba(255,255,255,.22)}
+  .step{display:grid;grid-template-columns:12px 96px 1fr;gap:0 18px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.13);transition:opacity .35s ease}
+  .step[data-state=pending]{opacity:.36}
+  .step[data-state=skipped]{opacity:.55}
+  .dot{width:9px;height:9px;margin-top:6px;border:1.5px solid rgba(255,255,255,.65)}
+  .step[data-state=active] .dot{background:var(--acc);border-color:var(--acc);animation:pulse 1.1s ease-in-out infinite}
+  .step[data-state=done] .dot{background:var(--paper);border-color:var(--paper)}
+  @keyframes pulse{50%{opacity:.35}}
+  .step-tag{font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.62);padding-top:3px}
+  .step-line{font-family:var(--mono);font-size:14px;line-height:1.5;color:#fff}
+  .step-why{font-family:var(--serif);font-size:16px;line-height:1.5;color:rgba(255,255,255,.72);margin-top:5px;max-width:60ch}
+  .bar{height:3px;background:rgba(255,255,255,.16);margin-top:10px;max-width:420px}
+  .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .16s linear}
+  .step-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .step-acts button{font-family:var(--sans);font-size:12.5px;font-weight:600;padding:9px 16px;border:1.5px solid var(--paper);background:transparent;color:var(--paper);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .step-acts button.go{background:var(--paper);color:var(--ink)}
+  .step-acts button:not(:disabled):hover{background:var(--acc);border-color:var(--acc);color:#fff}
+  .step-acts button:disabled{opacity:.45;cursor:default}
+
+  /* ---- home: selected work, principles, credentials, closing ---- */
+  .feat{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule)}
+  .feat-t{font-size:22px;font-weight:600;letter-spacing:-.01em;transition:color .15s}
+  .feat:hover .feat-t{color:var(--acc-ink)}
+  .feat-s{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:4px;max-width:62ch}
+  .feat-tag{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .prin{padding:22px 0;border-bottom:1px solid var(--rule)}
+  .prin h3{font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .prin p{font-family:var(--serif);font-size:16.5px;line-height:1.55;color:var(--soft);margin-top:8px;max-width:44ch}
+  .ach{display:grid;grid-template-columns:14px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:start}
+  .ach i{width:9px;height:9px;background:var(--acc);margin-top:7px;display:block}
+  .ach b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+  .ach span{display:block;font-family:var(--serif);font-size:15.5px;line-height:1.45;color:var(--soft);margin-top:2px}
+  .closing{padding:56px var(--pad) 60px;border-top:1.5px solid var(--ink)}
+  .closing h2{font-family:var(--display);font-size:46px;font-weight:800;letter-spacing:-.035em;line-height:1;max-width:15em}
+  .closing p{font-family:var(--serif);font-size:19px;line-height:1.55;font-weight:300;color:var(--soft);margin-top:16px;max-width:33em}
+
+  /* ---- work ---- */
+  .co{padding:40px 0;border-bottom:1px solid var(--rule);scroll-margin-top:72px}
+  .co-hd{display:grid;grid-template-columns:72px 1fr;gap:28px;align-items:start}
+  .tile{position:relative;width:72px;height:72px;border:1.5px solid var(--ink);overflow:hidden}
+  .tile-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.02em}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:9px}
+  .tile::after{content:"";position:absolute;right:-1.5px;bottom:-1.5px;width:12px;height:12px;background:var(--acc)}
+  .co-name{font-family:var(--display);font-size:34px;font-weight:800;letter-spacing:-.028em;line-height:1}
+  .co-meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:9px}
+  .co-blurb{font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--soft);font-weight:300;margin-top:12px;max-width:640px}
+  .co-body{margin:22px 0 0 100px}
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .proj{border:1px solid rgba(0,0,0,.16);padding:18px 18px 15px;display:flex;flex-direction:column;gap:9px;background:var(--card);transition:border-color .15s}
+  .proj:hover{border-color:var(--acc)}
+  .proj-grid > .proj:last-child:nth-child(odd){grid-column:1 / -1}
+  .proj h4{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .proj p{font-family:var(--serif);font-size:15.5px;line-height:1.5;color:var(--soft);flex:1;max-width:70ch}
+  .proj-ft{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;margin-top:4px;flex-wrap:wrap}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid rgba(0,0,0,.2);padding:2px 7px}
+  .metric{font-family:var(--mono);font-size:12px;font-weight:600;white-space:nowrap;color:var(--acc-ink)}
+  .lead{border:1.5px solid var(--ink);background:var(--card);margin-bottom:14px}
+  .lead-hd{padding:20px 20px 18px;display:flex;flex-direction:column;gap:9px}
+  .lead-hd h4{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .lead-hd p{font-family:var(--serif);font-size:16.5px;line-height:1.5;color:var(--soft);max-width:66ch}
+  .slices-hd{border-top:1.5px solid var(--ink);padding:11px 20px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .slices{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
+  .slice{padding:15px 18px 18px;border-right:1px solid var(--rule)}
+  .slice:last-child{border-right:0}
+  .slice-n{font-family:var(--mono);font-size:11.5px;color:var(--acc-ink)}
+  .slice-t{font-size:15px;font-weight:700;letter-spacing:-.01em;margin-top:6px}
+  .slice-d{font-family:var(--serif);font-size:14.5px;line-height:1.45;color:var(--soft);margin-top:4px}
+  .lead-base{background:var(--ink);color:var(--paper);padding:12px 20px;font-family:var(--mono);font-size:12px;line-height:1.5}
+  .dark{background:var(--ink);color:var(--paper);padding:38px 40px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start}
+  .dark-k{font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.62);white-space:nowrap;line-height:1.6}
+  .dark h2,.dark h3{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+  .dark p{font-family:var(--serif);font-size:18px;line-height:1.55;font-weight:300;margin-top:12px;max-width:650px}
+  .dark .tags{gap:8px;margin-top:18px}
+  .dark .tag{font-size:11px;color:var(--paper);border-color:rgba(255,255,255,.28);padding:4px 10px}
+  .dark .ext{color:#ff8a4f;display:inline-block;margin-top:20px;font-family:var(--mono);font-size:11.5px}
+  .dark .ext:hover{color:#fff}
+  .kv{display:grid;grid-template-columns:180px 1fr;gap:32px;padding:18px 0;border-bottom:1px solid var(--rule)}
+  .kv-k{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+  .kv-v{font-size:15px;line-height:1.6;color:rgba(0,0,0,.84)}
+  .kv-v b{font-size:18px;font-weight:600}
+  .kv-v small{font-size:14px;color:var(--muted);font-weight:400}
+  .kv-v span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+  .side{border:1px solid rgba(0,0,0,.16);padding:20px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+  .side-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .side h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .side p{font-family:var(--serif);font-size:15.5px;line-height:1.5;color:var(--soft);flex:1}
+  .side-links{display:flex;gap:16px;font-family:var(--mono);font-size:11.5px;margin-top:2px}
+
+  /* ---- writing ---- */
+  .post-row{display:block;border-top:1px solid var(--rule);padding:26px 0}
+  .post-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .post-row h2{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:12px;transition:color .15s}
+  .post-row:hover h2{color:var(--acc-ink)}
+  .post-row p{font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--soft);margin-top:8px;max-width:680px;font-weight:300}
+  .post-row .more{display:block;font-family:var(--mono);font-size:11.5px;margin-top:14px}
+  .post{max-width:760px}
+  .back{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:inline-block;margin-bottom:30px}
+  .back:hover{color:var(--ink)}
+  .post h1{font-family:var(--display);font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:16px}
+  .post-body{margin-top:28px}
+  .post-body h2{font-family:var(--display);font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:40px 0 8px}
+  .post-body p{font-family:var(--serif);font-size:19px;line-height:1.7;color:rgba(0,0,0,.86);font-weight:300;margin:0 0 22px}
+  .post-end{border-top:1.5px solid var(--ink);margin-top:24px;padding-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .post-end a:hover{color:var(--ink)}
+
+  /* ---- books, photos ---- */
+  .books{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 28px;margin-top:44px}
+  .bk-cover{position:relative;width:100%;aspect-ratio:2/3;box-shadow:0 12px 26px -18px rgba(0,0,0,.6);background:#d8d5cd;overflow:hidden}
+  .bk-fallback{position:absolute;inset:0;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .4s ease}
+  .bk-fallback b{font-family:var(--display);font-weight:800;font-size:18px;line-height:1.12;letter-spacing:-.02em}
+  .bk-fallback span{font-family:var(--mono);font-size:9.5px;line-height:1.35;opacity:.85}
+  .bk-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .bk-quote{position:absolute;inset:0;z-index:3;background:rgba(17,17,17,.93);color:var(--paper);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .3s ease;pointer-events:none}
+  .bk-quote span{font-family:var(--serif);font-style:italic;font-size:12.5px;line-height:1.45;text-align:center}
+  .bk-cover:hover .bk-quote,.bk-cover:focus .bk-quote{opacity:1}
+  .bk-title{font-size:14px;font-weight:600;margin-top:12px;line-height:1.3}
+  .bk-author{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px}
+  .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .ph{aspect-ratio:4/3;overflow:hidden;background:#e4e1da}
+  .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .ph img:hover{transform:scale(1.03)}
+
+  /* ---- interests, contact, footer ---- */
+  .nums{display:flex;gap:56px;flex-wrap:wrap;margin-top:26px}
+  .num b{display:block;font-family:var(--display);font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .num span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px}
+  .belt{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px}
+  .belt b{font-family:var(--display);font-size:38px;font-weight:800;letter-spacing:-.02em}
+  .stripes{display:flex;gap:6px;background:var(--ink);padding:10px 12px}
+  .stripes i{width:6px;height:30px;background:#fff;display:block}
+  .stripes i:last-child{background:var(--acc)}
+  .note{font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--soft);font-weight:300;max-width:560px;margin-top:24px}
+  .contact{margin-top:44px;border-top:1.5px solid var(--ink)}
+  .crow{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
+  .crow b{font-size:24px;font-weight:600;letter-spacing:-.01em;transition:color .15s;overflow-wrap:anywhere}
+  .crow:hover b{color:var(--acc-ink)}
+  .crow i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .foot{border-top:1px solid var(--rule);padding:26px var(--pad);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .foot nav{display:flex;gap:18px}
+  .foot a{color:var(--ink)}
+  .foot a:hover{color:var(--acc-ink)}
+
+  /* ---- static fallback (shown only until the script runs, or without JavaScript) ---- */
+  .static{padding:48px var(--pad)}
+  .static h1{font-family:var(--display);font-size:44px;font-weight:800;letter-spacing:-.03em}
+  .static h2{font-size:13px;font-weight:600;letter-spacing:.02em;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin:38px 0 6px}
+  .static p,.static li{font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--soft);max-width:44em}
+  .static p{margin-top:12px}
+  .static ul{padding-left:20px;margin:10px 0 0}
+  .static li{margin-top:8px}
+  .static a{border-bottom:1px solid currentColor}
+
+  /* ---- tablet ---- */
+  @media (max-width:1024px){
+    :root{--pad:30px}
+    .h1{font-size:58px}
+    .h1-sm{font-size:46px}
+    .hero{gap:32px;padding-top:44px}
+    .portrait{height:340px}
+    .lrow{grid-template-columns:250px 1fr 80px;gap:22px}
+    .lfig{font-size:29px}
+    .co-body{margin-left:0}
+    .slices{grid-template-columns:1fr 1fr}
+    .slice:nth-child(2){border-right:0}
+    .slice:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+    .books{grid-template-columns:repeat(3,1fr)}
+    .dark{padding:32px 30px;gap:26px}
+    .closing h2,.run h2{font-size:38px}
+  }
+  /* ---- phone ---- */
   @media (max-width:760px){
-    nav{padding:11px 20px !important;align-items:center !important;gap:12px !important}
-    .nav-toggle{display:inline-flex !important;margin-right:auto !important}
-    .nav-links{display:none !important;position:absolute;top:100%;left:0;right:0;flex-direction:column !important;align-items:stretch !important;gap:0 !important;background:#f4f2ee;border-bottom:1px solid rgba(0,0,0,.14);box-shadow:0 16px 24px -18px rgba(0,0,0,.5);padding:4px 20px 10px}
-    nav.open .nav-links{display:flex !important}
-    .nav-links button{padding:13px 2px !important;font-size:15px !important;text-align:left;border-bottom:1px solid rgba(0,0,0,.08)}
-    .nav-cta{padding:6px 11px !important;font-size:11px !important}
-    main{padding-left:22px !important;padding-right:22px !important}
-    .r-pad{padding:32px 22px !important}
-    .r-band{padding:28px 22px !important}
-    .r-founder{grid-template-columns:1fr !important;gap:16px !important;padding:28px 22px !important}
-    .r-hero{grid-template-columns:1fr !important;gap:26px !important;padding:34px 22px 24px !important}
-    .r-portrait{height:300px !important}
-    .r-h1{font-size:44px !important}
-    .r-h1-sm{font-size:38px !important}
-    .r-oneliner{font-size:30px !important;min-height:0 !important}
-    .r-trivia{grid-template-columns:1fr !important}
-    .r-trivia>div{border-right:none !important;border-bottom:1px solid rgba(0,0,0,.14)}
-    .r-featured{grid-template-columns:1fr auto !important}
-    .r-tag{display:none !important}
-    .r-2col{grid-template-columns:1fr !important;gap:4px 0 !important}
-    .r-chapterhd{grid-template-columns:1fr !important;gap:6px !important}
-    .r-chnum{font-size:38px !important}
-    .r-projgrid{grid-template-columns:1fr !important;margin-left:0 !important}
-    .r-projgrid2{grid-template-columns:1fr !important}
-    .r-books{grid-template-columns:repeat(2,1fr) !important;gap:26px 20px !important}
-    .r-photos{grid-template-columns:repeat(2,1fr) !important}
-    .r-contact{grid-template-columns:1fr !important;gap:4px !important}
-    .r-contact span:nth-child(2){font-size:19px !important;overflow-wrap:anywhere}
-    .r-contact span:nth-child(3){display:none !important}
+    :root{--pad:22px}
+    .nav{padding:11px 20px;gap:12px}
+    .nav-toggle{display:inline-flex;margin-left:auto}
+    .nav-cta{display:none}
+    .only-mobile{display:block}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 16px 24px -18px rgba(0,0,0,.5);padding:4px 20px 10px}
+    .nav.open .nav-links{display:flex}
+    .nav-links a{padding:13px 2px;font-size:15px;border-bottom:1px solid rgba(0,0,0,.08)}
+    .page{padding:38px var(--pad)}
+    .pad{padding:32px var(--pad)}
+    .hero{grid-template-columns:1fr;gap:26px;padding:34px var(--pad) 24px}
+    .portrait{height:300px}
+    .h1{font-size:44px}
+    .h1-sm{font-size:38px}
+    .lrow{grid-template-columns:1fr;gap:6px;padding:18px 0}
+    .lat{text-align:left}
+    .run{padding:38px var(--pad) 34px}
+    .run h2,.closing h2{font-size:32px}
+    .step{grid-template-columns:12px 1fr;gap:2px 14px}
+    .step-tag,.step-body{grid-column:2}
+    .step-line{font-size:13px}
+    .feat-tag{display:none}
+    .two{grid-template-columns:1fr}
+    .closing{padding:40px var(--pad) 44px}
+    .co-hd{grid-template-columns:1fr;gap:14px}
+    .proj-grid{grid-template-columns:1fr}
+    .slices{grid-template-columns:1fr}
+    .slice{border-right:0;border-bottom:1px solid var(--rule)}
+    .slice:last-child{border-bottom:0}
+    .dark{grid-template-columns:1fr;gap:16px;padding:28px 22px}
+    .kv{grid-template-columns:1fr;gap:4px}
+    .post h1{font-size:34px}
+    .books{grid-template-columns:repeat(2,1fr);gap:26px 20px}
+    .photos{grid-template-columns:repeat(2,1fr)}
+    .crow{grid-template-columns:1fr;gap:4px}
+    .crow b{font-size:19px}
+    .crow i{display:none}
+    .static h1{font-size:34px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
   }
 </style>
 </head>
 <body>
-<div id="app"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- The script below replaces everything inside #app. What's here is the plain-HTML version:
+     it's what search engines, link unfurlers, AI sourcing tools and no-JavaScript visitors read. -->
+<div id="app">
+  <div class="sheet static" id="main">
+    <h1>Utkarsh Shukla</h1>
+    <p>Senior AI Engineer at Tricentis, in Austin, Texas. I make AI that actually ships.</p>
+    <p>I build the parts of AI that have to hold up after the demo: multi-agent platforms where agents hand work to each other, wait for a person before doing anything risky, and say so when something fails. Before agents it was fraud models that decide in under ten milliseconds and tools that let finance teams build pipelines in plain English. Seven years of it, at Tricentis, Walmart, Visa and two startups of my own.</p>
+
+    <h2>Experience</h2>
+    <ul>
+      <li><strong>Tricentis</strong>, Senior AI Engineer, 2026 to present. Core parts of the multi-agent platform behind Tricentis AI Chat, in Python with LangGraph, MCP and A2A. 100+ merged pull requests across 10+ services. Moved the chatbot to a v2 Deep Agents design (MCP tools, composite tools, A2A sub-agents, human approval), led the Quality Agent V3 delegation, built the Tosca Agent client layer, fixed silent data-loss bugs, and built evaluation for AI-generated test cases.</li>
+      <li><strong>Walmart</strong>, Senior Machine Learning Engineer, 2024 to 2026. Touchless, a text-to-workflow GenAI platform that cut authoring time 80%. An MCP-orchestrated multi-agent monitoring system. Anomaly detection on the month-end close worth $15M a month. Text-to-SQL for finance leadership.</li>
+      <li><strong>Cortal Insight</strong>, Founding Engineer and Co-Founder, 2023 to 2024. Data-quality pipelines and RAG-based image-quality assessment for robotics data.</li>
+      <li><strong>Visa</strong>, Senior Machine Learning Engineer, 2022 to 2023. Deep Authorization, fraud scoring in under 10 ms. Visa GPT, an internal RAG assistant shipped in three months.</li>
+      <li><strong>Ascend AI</strong>, Founder, 2023 to present. A no-code platform for building AI assistants from your own data.</li>
+      <li>Earlier: Opnbx.ai (Founding Engineer and CTO), Schnackel Engineers, Infosys, Coinally.</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <p>LangGraph, Deep Agents, MCP, A2A, Strands Agents, multi-agent orchestration, human-in-the-loop approvals, LLM evaluation, RAG, text-to-SQL, PyTorch, JAX, anomaly detection, Kafka, Spark, Kubernetes, FastAPI, Python, C++.</p>
+
+    <h2>Education</h2>
+    <p>M.S., AI and Robotics (thesis), University at Buffalo, SUNY, 2019 to 2021. B.Tech, Computer Science, AKTU, India, 2014 to 2018.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:shuklautkarsh.u16@gmail.com">shuklautkarsh.u16@gmail.com</a> · <a href="https://www.linkedin.com/in/utkarshcs/">LinkedIn</a> · <a href="https://github.com/ushukkla">GitHub</a> · <a href="https://x.com/ushukkk">X</a></p>
+  </div>
+</div>
 
 <script>
 "use strict";
 
-var RESUME_MAILTO = "mailto:shuklautkarsh.u16@gmail.com?subject=" +
+/* ---------------- LINKS ---------------- */
+const EMAIL = "shuklautkarsh.u16@gmail.com";
+const RESUME_MAILTO = "mailto:" + EMAIL + "?subject=" +
   encodeURIComponent("Résumé request") + "&body=" +
   encodeURIComponent("Hi Utkarsh,\n\nI'd like a copy of your résumé. Could you send it to this email address?\n\nThanks,");
+const URLS = {
+  linkedin: "https://www.linkedin.com/in/utkarshcs/",
+  x: "https://x.com/ushukkk",
+  github: "https://github.com/ushukkla",
+  visaPR: "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.20516.html",
+  springer: "https://doi.org/10.1007/978-981-13-1747-7_47",
+  wsop: "https://www.poker.org/instant/142/wsopc-tch-austin/?tab=payouts",
+};
 
-/* ---------------- DATA (ported verbatim from the design) ---------------- */
-const DATA = {
-  lines: [
-    "Make the machine disappear.",
-    "Less model, more meaning.",
-    "Ten milliseconds, or it didn't happen.",
-    "The best AI is the AI you never notice.",
-    "Ship the boring parts brilliantly.",
-    "Good design is as little design as possible.",
-  ],
-  trivia: [
-    { n: "01", t: "The word “algorithm” comes from al-Khwārizmī, a 9th-century Persian mathematician." },
-    { n: "02", t: "“Attention is all you need” — a 2017 paper that quietly became an entire industry." },
-    { n: "03", t: "e^{iπ} + 1 = 0 — five constants, one line, nothing wasted." },
-    { n: "04", t: "A perceptron ran in hardware in 1958, wired by hand, before software caught up." },
-    { n: "05", t: "There are more legal chess positions than atoms in the observable universe." },
-    { n: "06", t: "Backpropagation is just the chain rule, applied with a great deal of patience." },
-    { n: "07", t: "A neural net with a single hidden layer can approximate almost any function — given enough width." },
-  ],
-  nav: [
-    { key: "home", label: "Home" },
-    { key: "work", label: "Work" },
-    { key: "writing", label: "Writing" },
-    { key: "books", label: "Books" },
-    { key: "photos", label: "Photos" },
-    { key: "interests", label: "Interests" },
-    { key: "contact", label: "Contact" },
-  ],
-  companies: [
-    { logoSlot: "logo-tricentis", n: "01", mono: "T", name: "Tricentis", meta: "Senior AI Engineer · 2026–Present · Austin, TX",
-      blurb: "Bringing agentic AI to enterprise software testing — from a smarter chatbot to a reusable agent framework.",
-      projects: [
-        { name: "qTest Chatbot Agent v2", what: "A conversational testing agent re-architected for background task execution, asynchronous tool calling, and MCP tooling.", tags: ["Agents", "Async", "MCP"], metric: "" },
-        { name: "Tosca On-Prem Agent", what: "A standardized, reusable agent framework any Tricentis product can adopt out of the box.", tags: ["Framework", "Agents"], metric: "" },
-      ] },
-    { logoSlot: "logo-walmart", n: "02", mono: "W", name: "Walmart", meta: "Senior Machine Learning Engineer · 2024–2026 · Bentonville, AR",
-      blurb: "Built the GenAI backbone of Walmart Finance's Command Center — the platform its leadership uses to run, watch, and trust its data operations.",
-      projects: [
-        { name: "Touchless", what: "Finance teams describe a report or pipeline in plain English; a visual builder and an MCP agent turn it into a running, monitored workflow.", tags: ["MCP", "React Flow", "FastAPI", "GPT-4o"], metric: "−80% authoring" },
-        { name: "Flow Monitoring Agent", what: "An MCP-orchestrated multi-agent that watches every workflow, diagnoses failures, finds the root cause, and recommends the fix — self-serve, up to the CEO's office.", tags: ["Multi-agent", "MCP", "Root-cause"], metric: "" },
-        { name: "Anomaly as a Platform", what: "Anomaly detection offered as a service — seasonality-aware, deployable on WCNP or GCP, with a shared UI, so no team rebuilds it twice.", tags: ["Anomaly", "Seasonality", "Platform"], metric: "" },
-        { name: "OAE Month-End Close", what: "Automated validation for the Omni Allocation Engine — dynamic thresholds catching granular month-over-month errors humans missed.", tags: ["Anomaly", "Finance"], metric: "$15M / mo" },
-        { name: "Text-to-SQL · Finance Data Factory", what: "Natural-language analytics with generated SQL and a plain-language account of what it did — turnaround from weeks to minutes.", tags: ["Text-to-SQL", "RAG", "GPT-4o"], metric: "wks → mins" },
-        { name: "Command Center", what: "The control plane itself: one hub for pipeline visibility, SLA monitoring, and downstream impact analysis across the finance data fabric.", tags: ["Monitoring", "SLAs"], metric: "" },
-      ] },
-    { logoSlot: "logo-cortal", n: "03", mono: "CI", name: "Cortal Insight", meta: "Founding Engineer (Co-Founder) · 2023–2024 · Austin, TX",
-      blurb: "Data quality for the robotics era — helping teams trust the images their models learn from.",
-      projects: [
-        { name: "RAG Image-Quality Pipeline", what: "Retrieval-augmented image-quality assessment for robotics datasets.", tags: ["RAG", "Computer vision"], metric: "+30% / +25%" },
-        { name: "Data-Quality Pipelines", what: "CLI-driven pipelines processing hundreds of GBs of Parquet, enabling customer self-serve at scale.", tags: ["Data", "Parquet"], metric: "" },
-      ] },
-    { logoSlot: "logo-visa", n: "04", mono: "V", name: "Visa", meta: "Senior Software Engineer · 2022–2024 · Austin, TX",
-      blurb: "Fraud and knowledge, both at Visa's scale — one measured in milliseconds, the other in productivity.",
-      projects: [
-        { name: "Deep Authorization", what: "Real-time fraud scoring on every transaction in under ten milliseconds — covered in Visa's public press release.", tags: ["Fraud", "Real-time", "Ranking"], metric: "~$40B saved" },
-        { name: "Visa GPT", what: "An internal RAG assistant over Visa's knowledge base — shipped in three months, one of Visa's fastest AI projects.", tags: ["RAG", "Search"], metric: "+13% productivity" },
-      ] },
-    { logoSlot: "logo-opnbx", n: "05", mono: "O", name: "Opnbx.ai", meta: "Founding Engineer & CTO · 2021–2022 · Remote",
-      blurb: "My first founder chapter — the technical backbone of an AI-driven sales platform, from call scheduling to deal-closing intelligence.",
-      projects: [
-        { name: "Sentiment-to-Sales Model", what: "A statistical customer-sentiment model wired into the sales flow — and shipped via an MLOps CI/CD pipeline, staging through production.", tags: ["ML", "MLOps", "Sentiment"], metric: "10% → 45% close rate" },
-        { name: "Call Orchestration Services", what: "Microservices for scheduling inbound/outbound calls, async user tasks, and session storage — Java, Spring Boot, Hadoop.", tags: ["Microservices", "Spring Boot"], metric: "" },
-      ] },
-    { logoSlot: "logo-schnackel", n: "06", mono: "S", name: "Schnackel Engineers", meta: "Software Engineer · 2021–2022 · Omaha, NE",
-      blurb: "Before the AI — geometry and optimization applied to the physical world.",
-      projects: [
-        { name: "3D Path Optimization", what: "Shortest-path routing with obstacle avoidance in 3-D space, built on convex hulls and linear programming.", tags: ["Optimization", "LP", "Geometry"], metric: "−58% cost" },
-        { name: "3-D Modeling Backend", what: "Scalable Java / Spring Boot services with Hadoop-processed architectural data — beating original drawings.", tags: ["Java", "Hadoop"], metric: "+67% vs. drawings" },
-      ] },
-    { logoSlot: "logo-infosys", n: "07", mono: "In", name: "Infosys", meta: "Software Developer · 2018–2019 · Mysore, India",
-      blurb: "Where it started — full-stack engineering and the discipline of doing it properly.",
-      projects: [
-        { name: "Student Management System", what: "RESTful Spring Boot backend, AngularJS front-end, and tuned SQL for intern project assignment.", tags: ["Spring Boot", "AngularJS", "SQL"], metric: "+30% efficiency" },
-      ] },
-    { logoSlot: "logo-coinally", n: "08", mono: "C", name: "Coinally", meta: "Full Stack Developer · 2018 · New Delhi, India",
-      blurb: "Real-time crypto trading — where I first learned that latency is a feature.",
-      projects: [
-        { name: "Low-Latency Trading", what: "Cut buy/sell response time from 1.56s to 0.89s with Node.js and REST APIs — and the user base followed.", tags: ["Node.js", "REST"], metric: "+750% users" },
-        { name: "Exchange Integrations", what: "Integrated Binance and Bittrex into one dashboard for real-time currency values.", tags: ["Integrations"], metric: "" },
-      ] },
-  ],
-  sideProjects: [
-    { name: "Test the Tongue", tag: "Computer vision", what: "Bio-medical image analysis that screens for disease from tongue photographs — GMM and K-means segmentation with frequency-domain sharpening, then feature extraction and classification, over a 1,000-image dataset.", href: "https://github.com/ushukkla/Test-The-Tongue" },
-    { name: "Bench Automation Computer", tag: "IoT · Raspberry Pi", what: "A portable Raspberry Pi automation computer — controls appliances, runs USB-camera video surveillance, and reads temperature and humidity from a Tkinter touchscreen and your phone. Published in a Springer volume.", href: "https://github.com/ushukkla/BenchAutomationComputer" },
-  ],
-  achievements: [
-    { title: "ACM-ICPC 2019", detail: "Led a team of 3 — 18th at the North America Finals." },
-    { title: "Google Summer of Code 2017", detail: "Python Software Foundation." },
-    { title: "Autonomous Vehicle Challenge 2020", detail: "1st place, University at Buffalo — led a team of 5." },
-    { title: "NeurIPS 2020 Fellowship", detail: "Top-10 in the MineRL competition (CMU)." },
-  ],
-  skills: [
-    { group: "ML / DL", items: "PyTorch, JAX, Hugging Face Transformers, classical ML, anomaly detection, ranking & recommendation, time-series, computer vision, A/B experimentation" },
-    { group: "GenAI / Agents", items: "RAG, LLM agents, multi-agent systems, MCP, LangChain, LangGraph, LoRA / PEFT fine-tuning, prompt engineering, structured outputs, guardrails, evals (RAGAs, LangSmith)" },
-    { group: "Models / APIs", items: "Claude (Anthropic API), OpenAI (GPT-4o), Gemini / Vertex AI, LLM gateways, embeddings & semantic search" },
-    { group: "Data / Infra", items: "Kafka, Spark / PySpark, BigQuery, Parquet, Milvus, Chroma, FAISS, MySQL, Kubernetes, Docker, Jenkins CI/CD, AWS SageMaker, FastAPI" },
-    { group: "Languages", items: "Python, C++, C" },
-  ],
-  posts: [
+/* ---------------- CONTENT ---------------- */
+const NAV = [
+  { key: "work", label: "Work" },
+  { key: "writing", label: "Writing" },
+  { key: "books", label: "Books" },
+  { key: "photos", label: "Photos" },
+  { key: "interests", label: "Interests" },
+  { key: "contact", label: "Contact" },
+];
+const TITLES = {
+  home: "Utkarsh Shukla — Senior AI Engineer",
+  work: "Work — Utkarsh Shukla",
+  writing: "Writing — Utkarsh Shukla",
+  books: "Bookshelf — Utkarsh Shukla",
+  photos: "Photographs — Utkarsh Shukla",
+  interests: "Interests — Utkarsh Shukla",
+  contact: "Contact — Utkarsh Shukla",
+};
+
+/* Home: the short version. A row with `href` links to a public source; the rest are internal figures. */
+const LEDGER = [
+  { at: "Visa", id: "visa", fig: "<10 ms", lead: "to score a transaction for fraud.", rest: "Deep Authorization at Visa. The company reported blocking $40B in fraudulent activity in fiscal 2023, while I was there.", src: "Visa's announcement", href: URLS.visaPR },
+  { at: "Walmart", id: "walmart", fig: "$15M / month", lead: "saved on Walmart's month-end close.", rest: "Anomaly detection for the Omni Allocation Engine, catching month-over-month errors people were missing." },
+  { at: "Tricentis", id: "tricentis", fig: "100+ PRs", lead: "merged across 10+ services", rest: "on the multi-agent platform behind Tricentis's AI Chat, since April 2026." },
+  { at: "Walmart", id: "walmart", fig: "−80%", lead: "off the time to author a finance workflow.", rest: "Touchless, Walmart's text-to-workflow platform." },
+  { at: "Walmart", id: "walmart", fig: "Weeks → minutes", lead: "for a finance analytics answer.", rest: "Text-to-SQL that also explains, in plain language, what the query did." },
+  { at: "Visa", id: "visa", fig: "3 months", lead: "from start to launch for Visa GPT,", rest: "an internal RAG assistant that raised employee productivity 13%." },
+];
+
+/* Home: a mock-up of one agent run. Nothing here calls a model. */
+const RUN_TOTAL = 108;
+const STEPS = [
+  { key: "you", tag: "You", line: "“Generate regression tests for the checkout epic and save them to the project.”" },
+  { key: "plan", tag: "Plan", line: "Read the requirements, generate test cases, save them, confirm.",
+    why: "A LangGraph deep agent plans the job first, then decides what to do itself and what to hand off." },
+  { key: "tool", tag: "MCP tool", line: "Reading the requirements for the epic.",
+    why: "Tools arrive over MCP and are scoped per agent, so the model only carries the tools this job needs. Less context, faster turns." },
+  { key: "task", tag: "A2A task", line: "Quality Agent is generating test cases: 0 of " + RUN_TOTAL,
+    why: "Generation runs in its own agent, as a durable background task. Progress streams back into the chat while it works, and you can cancel it." },
+  { key: "gate", tag: "Approval", line: "Save " + RUN_TOTAL + " test cases to the project?",
+    why: "Anything that writes waits for a person. The agent proposes, you decide." },
+  { key: "save", tag: "Save", line: "Waiting for approval.",
+    why: "Every write is checked against what came back. I once traced a bug where only 12 of 108 arrived and nobody was told." },
+  { key: "reply", tag: "Reply", line: "Nothing to report yet.",
+    why: "The reply only confirms what really happened." },
+];
+
+const PRINCIPLES = [
+  { t: "Design doc before the diff.", d: "The chat platform's v2 landed as four slices. Each one had its own design doc, reviewed by staff engineers." },
+  { t: "Small slices, behind flags.", d: "Changes go out behind feature flags and old clients keep working. Quality Agent V3 shipped without breaking V1 or V2." },
+  { t: "No silent failures.", d: "If the system drops something, the user hears about it. I've chased a delivery bug where only 12 of 108 results arrived, memory crashes in a sandboxed parser, and saves a firewall was eating." },
+  { t: "Measure, then claim.", d: "A labelled dataset and a baseline come first. “Better” has to be a number." },
+];
+
+const COMPANIES = [
+  { id: "tricentis", logo: "Logos/dsTtT9sD_400x400.png", bg: "#0E8F5E", fg: "#fff", mono: "T", name: "Tricentis",
+    meta: "Senior AI Engineer · 2026–present · Austin, TX",
+    blurb: "Tricentis makes the tools enterprises test their software with. I build core parts of the multi-agent platform behind its AI Chat, in Python with LangGraph, MCP and A2A. 100+ merged pull requests across 10+ services so far.",
+    lead: {
+      name: "AI Chat v2: the deep-agent rebuild",
+      what: "Moved the production chatbot to a modular Deep Agents design. Agents hand work to each other over A2A and reach tools over MCP. Risky actions wait for a human, and long jobs run in the background with live progress in the UI. Delivered in four reviewed slices, each with its own design doc.",
+      intro: "The chat agent is a LangGraph deep agent. It plans the job, then reaches for:",
+      slices: [
+        { t: "MCP tools", d: "The agent's tools, served over the Model Context Protocol." },
+        { t: "Composite tools", d: "Multi-step operations packaged as a single tool call." },
+        { t: "A2A sub-agents", d: "Specialist agents the chat agent delegates to, agent to agent." },
+        { t: "Human approval", d: "Risky actions pause until a person says yes." },
+      ],
+      base: "Underneath all four: durable background A2A tasks, with live progress in the UI.",
+    },
+    projects: [
+      { name: "Quality Agent V3 delegation", what: "Led the move of test-case generation out of the chatbot and into its own agent: structured A2A skills, task-lifecycle ownership, review steps and cancellation. Rolled out without breaking V1 or V2 clients, then worked with the harness team on moving the agent onto the new agent architecture.", tags: ["A2A skills", "Task lifecycle", "Cancellation"], metric: "V1 / V2 unbroken" },
+      { name: "Tosca Agent client layer", what: "Built the client layer of the Tosca Agent: per-session MCP and A2A client registries, a LangGraph deep agent, and the A2A agent card other agents discover it by. Designed as a standard, reusable agent framework any Tricentis product can adopt.", tags: ["Agent card", "Per-session clients", "Framework"], metric: "" },
+      { name: "Silent-failure fixes", what: "Tracked down production failures nobody was being told about. A delivery bug meant only 12 of 108 generated test cases reached the customer. The sandboxed attachment parser kept running out of memory until I replaced MarkItDown and onnxruntime with pypdf. Attachments were silently truncated, saves were blocked by a firewall, custom-field formats didn't match. Each one now tells the user what happened.", tags: ["Root cause", "Data loss", "Sandboxing"], metric: "12 of 108 → fixed" },
+      { name: "Asset readiness scoring", what: "Owned the Asset Scoring platform and wrote the Agent Score RFC. Built the AI check for whether a qTest defect is ready to automate, with its skill instructions, tests and defect-context handling. It runs as a skill on two agent harnesses, one built on Strands, so the requirement-to-automation journey had a backup path when it was demoed.", tags: ["RFC", "LLM evaluator", "Strands"], metric: "" },
+      { name: "Evals for generated test cases", what: "Built the evaluation setup for AI-generated test cases: a labelled readiness dataset, a baseline measurement and pass-rate telemetry. Quality is a tracked number instead of an impression.", tags: ["Labelled dataset", "Baseline", "Pass-rate telemetry"], metric: "" },
+      { name: "Bulk editing from chat", what: "Users edit many test cases in one message, including qTest Type, Priority and Status. The reply only confirms edits that really happened.", tags: ["Tool calling", "Verified writes"], metric: "" },
+      { name: "Hardening and rollout", what: "Added product-security prompt hardening to the chat moderator, scoped tools per agent to cut latency, and shipped behind LaunchDarkly flags. Each change went out with a design doc reviewed by staff engineers.", tags: ["Guardrails", "Tool scoping", "Feature flags"], metric: "" },
+    ] },
+  { id: "walmart", logo: "Logos/free-walmart-logo-symbol-blue-circle-round-icon-25629-thumb.png", bg: "#0071CE", fg: "#FFC220", mono: "W", name: "Walmart",
+    meta: "Senior Machine Learning Engineer · 2024–2026 · Bentonville, AR",
+    blurb: "Built the GenAI backbone of Walmart Finance's Command Center, the platform its leadership uses to run, watch and trust its data operations. Walmart Bravo and AI Innovator awards.",
+    projects: [
+      { name: "Touchless", what: "Finance teams describe a report or pipeline in plain English; a visual builder and an MCP agent turn it into a running, monitored workflow.", tags: ["MCP", "React Flow", "FastAPI", "GPT-4o"], metric: "−80% authoring time" },
+      { name: "Flow Monitoring Agent", what: "An MCP-orchestrated multi-agent system that watches every workflow, diagnoses failures, finds the root cause and recommends the fix. Self-serve, up to the CEO's office.", tags: ["Multi-agent", "MCP", "Root cause"], metric: "" },
+      { name: "OAE Month-End Close", what: "Automated validation for the Omni Allocation Engine. Dynamic thresholds catch the granular month-over-month errors people were missing.", tags: ["Anomaly detection", "Finance"], metric: "$15M / month" },
+      { name: "Text-to-SQL · Finance Data Factory", what: "Natural-language analytics with generated SQL and a plain-language account of what it did. Turnaround went from weeks to minutes.", tags: ["Text-to-SQL", "RAG", "GPT-4o"], metric: "weeks → minutes" },
+      { name: "Anomaly as a Platform", what: "Anomaly detection offered as a service: seasonality-aware, deployable on WCNP or GCP, with a shared UI, so no team builds it twice.", tags: ["Anomaly detection", "Seasonality", "Platform"], metric: "" },
+      { name: "Merchant-deal forecasting", what: "Predictive and forecasting anomaly models for COOPS merchant deals and SAP, used to optimize discounts with major suppliers.", tags: ["Forecasting", "Time series"], metric: "" },
+      { name: "Command Center", what: "The control plane itself: one hub for pipeline visibility, SLA monitoring and downstream impact analysis across the finance data fabric.", tags: ["Monitoring", "SLAs"], metric: "" },
+    ] },
+  { id: "cortal", logo: "Logos/4NOYRqPotjRgRd4DkeuPxlFpVlY.png", bg: "#0F766E", fg: "#fff", mono: "CI", name: "Cortal Insight",
+    meta: "Founding Engineer (Co-Founder) · 2023–2024 · Austin, TX",
+    blurb: "Data quality for the robotics era: helping teams trust the images their models learn from.",
+    projects: [
+      { name: "RAG Image-Quality Pipeline", what: "Retrieval-augmented image-quality assessment for robotics datasets. Validation got 30% faster and 25% more accurate.", tags: ["RAG", "Computer vision"], metric: "+30% speed · +25% accuracy" },
+      { name: "Data-Quality Pipelines", what: "CLI-driven pipelines processing hundreds of GBs of Parquet, so customers could run their own data at scale.", tags: ["Data", "Parquet"], metric: "" },
+    ] },
+  { id: "visa", logo: "Logos/VISA-logo.png", bg: "#1A1F71", fg: "#F7B600", mono: "V", name: "Visa",
+    meta: "Senior Machine Learning Engineer · 2022–2023 · Austin, TX",
+    blurb: "Fraud and knowledge, both at Visa's scale. One measured in milliseconds, the other in productivity.",
+    projects: [
+      { name: "Deep Authorization", what: "Real-time fraud scoring on a transaction in under ten milliseconds. Visa announced the product publicly in March 2024, in the same release that reported $40B in fraud blocked across its network the year before.", tags: ["Fraud", "Real-time", "Ranking"], metric: "<10 ms", link: { label: "Visa's announcement", href: URLS.visaPR } },
+      { name: "Visa GPT", what: "An internal RAG assistant over Visa's knowledge base. Shipped in three months, one of Visa's fastest AI projects.", tags: ["RAG", "Search"], metric: "+13% productivity" },
+      { name: "Sales GPT and PAN anomaly detection", what: "Shipped Sales GPT v1 and anomaly detection on PAN data, with Jenkins-based CI/CD.", tags: ["GenAI", "Anomaly detection", "CI/CD"], metric: "" },
+    ] },
+  { id: "opnbx", logo: "", bg: "#6D28D9", fg: "#fff", mono: "O", name: "Opnbx.ai",
+    meta: "Founding Engineer & CTO · 2021–2022 · Remote",
+    blurb: "My first founder chapter: the technical backbone of an AI-driven sales platform, from call scheduling to deal-closing intelligence.",
+    projects: [
+      { name: "Sentiment-to-Sales Model", what: "A statistical customer-sentiment model wired into the sales flow, shipped through an MLOps CI/CD pipeline from staging to production.", tags: ["ML", "MLOps", "Sentiment"], metric: "10% → 45% close rate" },
+      { name: "Call Orchestration Services", what: "Microservices for scheduling inbound and outbound calls, async user tasks and session storage. Java, Spring Boot, Hadoop.", tags: ["Microservices", "Spring Boot"], metric: "" },
+    ] },
+  { id: "schnackel", logo: "Logos/LTW1USNw_400x400.jpg", bg: "#334155", fg: "#fff", mono: "S", name: "Schnackel Engineers",
+    meta: "Software Engineer · 2021–2022 · Omaha, NE",
+    blurb: "Before the AI: geometry and optimization applied to the physical world.",
+    projects: [
+      { name: "3D Path Optimization", what: "Shortest-path routing with obstacle avoidance in 3-D space, built on convex hulls and linear programming.", tags: ["Optimization", "LP", "Geometry"], metric: "−58% design cost" },
+      { name: "3-D Modeling Backend", what: "Scalable Java / Spring Boot services with Hadoop-processed architectural data, beating the original drawings.", tags: ["Java", "Hadoop"], metric: "+67% vs. drawings" },
+    ] },
+  { id: "infosys", logo: "Logos/infosys-limited-vector-logo-11574259008tncnrnxj7c.png", bg: "#007CC3", fg: "#fff", mono: "In", name: "Infosys",
+    meta: "Data Scientist · 2018–2019 · Mysore, India",
+    blurb: "Where it started: models, full-stack engineering, and the discipline of doing it properly.",
+    projects: [
+      { name: "Trainee classification model", what: "A tree-based model that classified 5,000 students so each got training tailored to them.", tags: ["Classical ML", "Tree models"], metric: "97% accuracy" },
+      { name: "Student Management System", what: "RESTful Spring Boot backend, AngularJS front end and tuned SQL for assigning interns to projects.", tags: ["Spring Boot", "AngularJS", "SQL"], metric: "+30% efficiency" },
+    ] },
+  { id: "coinally", logo: "", bg: "#D97706", fg: "#fff", mono: "C", name: "Coinally",
+    meta: "Full Stack Developer · 2018 · New Delhi, India",
+    blurb: "Real-time crypto trading, where I first learned that latency is a feature.",
+    projects: [
+      { name: "Low-Latency Trading", what: "Cut buy/sell response time from 1.56s to 0.89s with Node.js and REST APIs, and the user base followed.", tags: ["Node.js", "REST"], metric: "+750% users" },
+      { name: "Exchange Integrations", what: "Integrated Binance and Bittrex into one dashboard for real-time currency values.", tags: ["Integrations"], metric: "" },
+    ] },
+];
+
+const SIDE_PROJECTS = [
+  { name: "Test the Tongue", tag: "Computer vision", what: "Bio-medical image analysis that screens for disease from tongue photographs: GMM and K-means segmentation with frequency-domain sharpening, then feature extraction and classification, over a 1,000-image dataset.",
+    links: [{ label: "Code", href: "https://github.com/ushukkla/Test-The-Tongue" }] },
+  { name: "Bench Automation Computer", tag: "IoT · Raspberry Pi", what: "A portable Raspberry Pi automation computer. It controls appliances, runs USB-camera video surveillance, and reads temperature and humidity from a Tkinter touchscreen and your phone. Published by Springer in 2019.",
+    links: [{ label: "Code", href: "https://github.com/ushukkla/BenchAutomationComputer" }, { label: "Paper", href: URLS.springer }] },
+];
+
+const ACHIEVEMENTS = [
+  { title: "ACM-ICPC", detail: "2nd place, North America regional." },
+  { title: "Google Summer of Code 2017", detail: "Mozilla." },
+  { title: "NeurIPS 2020 fellowship", detail: "Top 10 in the MineRL competition (CMU)." },
+  { title: "Autonomous Vehicle Challenge 2020", detail: "1st place, University at Buffalo. Led a team of 5." },
+  { title: "Walmart Bravo and AI Innovator awards", detail: "Both from my time at Walmart." },
+  { title: "Published by Springer, 2019", detail: "First author, “Bench Automation Computer Using Raspberry Pi.”", href: URLS.springer },
+];
+
+const SKILLS = [
+  { group: "Agents", items: "LangGraph, Deep Agents, MCP (Model Context Protocol), A2A (Agent2Agent), Strands Agents, multi-agent orchestration, human-in-the-loop approvals, durable background tasks, async and parallel tool calling, per-agent tool scoping, structured outputs, guardrails and prompt hardening" },
+  { group: "Evals / Rollout", items: "Labelled datasets, baselines, pass-rate telemetry, LLM-as-judge, RAGAs, LangSmith, A/B experimentation, feature-flagged rollouts (LaunchDarkly), design docs and RFCs" },
+  { group: "GenAI", items: "RAG, text-to-SQL, LangChain, LlamaIndex, LoRA / PEFT fine-tuning, prompt engineering, embeddings and semantic search" },
+  { group: "Models / APIs", items: "Claude (Anthropic API), OpenAI (GPT-4o), Gemini / Vertex AI, Hugging Face Transformers, LLM gateways" },
+  { group: "ML", items: "PyTorch, JAX, anomaly detection, time-series forecasting, ranking and recommendation, computer vision, optimization (linear programming)" },
+  { group: "Data / Infra", items: "Kafka, Spark / PySpark, BigQuery, Parquet, Milvus, Chroma, FAISS, MySQL, Kubernetes, Docker, Jenkins CI/CD, AWS SageMaker, FastAPI" },
+  { group: "Languages", items: "Python, C++, C" },
+];
+
+/* Essays, bookshelf and photographs: unchanged content. */
+const POSTS = [
     { id: "who-is-flying-the-plane", title: "Who Is Flying the Plane?", date: "2026 · 07", read: "9 min", excerpt: "Air France 447, cognitive debt, and the friction we keep paying to remove. What we lose when the machine works perfectly and hands us back the controls — and why somebody still has to remember how to fly.", body: [
       "On the night of 1 June 2009, somewhere over the Atlantic, three small tubes on the nose of an Airbus A330 iced over.",
       "That's it. That's the whole malfunction. The pitot tubes couldn't read airspeed, so the autopilot did the honest thing: it switched itself off and handed the aeroplane back to the men who were being paid to fly it.",
@@ -295,8 +657,8 @@ const DATA = {
       "The camel carries. The lion refuses.",
       "Only the child creates."
     ]},
-  ],
-  books: [
+];
+const BOOKS = [
     { title: "Meditations", author: "Marcus Aurelius", quote: "You have power over your mind — not outside events." },
     { title: "The Stranger", author: "Albert Camus", quote: "An ordinary man condemned as much for not weeping as for the crime." },
     { title: "The Myth of Sisyphus", author: "Albert Camus", quote: "The rock rolls back every time — and you choose to smile at it." },
@@ -358,8 +720,8 @@ const DATA = {
     { title: "The South African Gandhi", author: "Ashwin Desai & Goolam Vahed", quote: "Before the Mahatma — a younger, more complicated man in Natal." },
     { title: "Yoga Self-Taught", author: "André Van Lysebeth", quote: "The body is the first discipline; the breath is the teacher." },
     { title: "What Great Paintings Say", author: "Rose-Marie & Rainer Hagen", quote: "Every old master is a coded message — here's the key." },
-  ],
-  photos: [
+];
+const PHOTOS = [
     { file: "photos/photo-01.jpg", caption: "№ 01" },
     { file: "photos/photo-02.jpg", caption: "№ 02" },
     { file: "photos/photo-03.jpg", caption: "№ 03" },
@@ -370,268 +732,7 @@ const DATA = {
     { file: "photos/photo-08.jpg", caption: "№ 08" },
     { file: "photos/photo-09.jpg", caption: "№ 09" },
     { file: "photos/photo-10.jpg", caption: "№ 10" },
-  ],
-  featured: [
-    { num: "01", title: "Visa Deep Authorization", sub: "Real-time fraud scoring under 10ms — ~$40B in estimated savings.", tag: "Visa" },
-    { num: "02", title: "Touchless", sub: "Text-to-workflow GenAI for finance — authoring time cut 80%.", tag: "Walmart" },
-    { num: "03", title: "Ascend AI", sub: "No-code platform to build tailored AI assistants from your own data.", tag: "Founder" },
-  ],
-};
-
-/* ---------------- STATE ---------------- */
-let state = { page: "home", post: null, li: 0, ti: 0 };
-let lineTimer = null, triviaTimer = null;
-
-/* ---------------- HELPERS ---------------- */
-function slot(placeholder){
-  return '<div class="img-slot"><span>' + (placeholder || "") + "</span></div>";
-}
-
-function navHTML(){
-  const items = DATA.nav.map(function(n){
-    const active = state.page === n.key;
-    const st = "background:none;border:none;cursor:pointer;padding:0;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;letter-spacing:.01em;" +
-      (active ? "font-weight:700;color:#e8500f" : "font-weight:500;color:rgba(0,0,0,.5)");
-    return '<button data-nav="' + n.key + '" style="' + st + '">' + n.label + "</button>";
-  }).join("");
-  return '' +
-  '<nav style="position:sticky;top:0;z-index:20;background:rgba(244,242,238,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.14);display:flex;align-items:center;gap:14px 20px;padding:16px 40px">' +
-    '<button class="nav-toggle" data-action="toggleMenu" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
-    '<div class="nav-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;flex:1 1 auto;min-width:0">' + items + "</div>" +
-    '<a href="' + RESUME_MAILTO + '" class="nav-cta" data-h="background:#e8500f;color:#fff;border-color:#e8500f" style="flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #111;padding:7px 12px;font-size:12px;font-weight:600">Résumé <span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;opacity:.6">→</span></a>' +
-  "</nav>";
-}
-
-function footerHTML(){
-  return '' +
-  '<footer style="border-top:1px solid rgba(0,0,0,.14);padding:26px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.5)">' +
-    "<span>© 2026 Utkarsh Shukla</span>" +
-    '<span style="display:flex;gap:18px">' +
-      '<a href="mailto:shuklautkarsh.u16@gmail.com">Email</a>' +
-      '<a href="https://www.linkedin.com/in/utkarshcs/" target="_blank" rel="noopener">LinkedIn</a>' +
-      '<a href="https://x.com/ushukkk" target="_blank" rel="noopener">X</a>' +
-      '<a href="https://github.com/ushukkla" target="_blank" rel="noopener">GitHub</a>' +
-    "</span>" +
-    "<span>Less, but better.</span>" +
-  "</footer>";
-}
-
-/* ---------------- PAGES ---------------- */
-function pageHome(){
-  const featured = DATA.featured.map(function(f){
-    return '<button data-nav="work" class="r-featured" data-h="opacity:.6" style="width:100%;text-align:left;background:none;border:none;border-bottom:1px solid rgba(0,0,0,.14);cursor:pointer;padding:18px 0;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline;font-family:\'Helvetica Neue\',Arial,sans-serif">' +
-      '<span><span style="font-size:22px;font-weight:600;letter-spacing:-.01em">' + f.title + '</span><span style="display:block;font-size:13px;color:rgba(0,0,0,.55);margin-top:4px">' + f.sub + "</span></span>" +
-      '<span class="r-tag" style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;color:rgba(0,0,0,.4)">' + f.tag + "</span>" +
-      "</button>";
-  }).join("");
-
-  return '' +
-  '<main style="animation:fadeIn .5s ease both">' +
-    '<div class="r-hero" style="display:grid;grid-template-columns:1.35fr .9fr;gap:48px;padding:56px 40px 34px;align-items:start">' +
-      '<div style="font-family:\'Archivo\',sans-serif">' +
-        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,0,0,.45);margin-bottom:22px">Senior AI Engineer · Austin, TX</div>' +
-        '<div class="r-h1" style="font-size:76px;line-height:.95;font-weight:800;letter-spacing:-.038em">I make AI that actually ships.</div>' +
-        '<div style="max-width:460px;margin-top:28px;font-family:\'Newsreader\',serif;font-size:19px;line-height:1.55;color:rgba(0,0,0,.7);font-weight:300">I\'m Utkarsh — a Senior AI Engineer in Austin. For seven years I\'ve built the unglamorous parts of applied ML: fraud models that decide in ten milliseconds, agent frameworks, and tools that let non-engineers do engineering. All of it is a bet on agency — the machine takes the drudgery, the person keeps the deciding.</div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px">' +
-          '<button data-nav="work" data-h="background:#e8500f" style="background:#111;color:#f4f2ee;border:none;cursor:pointer;padding:13px 20px;font-size:13px;font-weight:600;font-family:\'Helvetica Neue\',Arial,sans-serif">See the work →</button>' +
-          '<button data-nav="contact" data-h="background:#e8500f;color:#fff;border-color:#e8500f" style="background:none;color:#111;border:1.5px solid #111;cursor:pointer;padding:13px 20px;font-size:13px;font-weight:600;font-family:\'Helvetica Neue\',Arial,sans-serif">Get in touch</button>' +
-        "</div>" +
-      "</div>" +
-      '<div style="display:flex;flex-direction:column">' +
-        '<div class="r-portrait" style="width:100%;height:384px;overflow:hidden;background:#e4e1da"><img src="assets/portrait.jpg" alt="Utkarsh Shukla" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.02);display:block"></div>' +
-      "</div>" +
-    "</div>" +
-
-    '<div class="r-pad" style="padding:44px 40px">' +
-      '<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #111;padding-bottom:12px;margin-bottom:6px">' +
-        '<div style="font-size:13px;font-weight:600;letter-spacing:.02em">Selected work</div>' +
-        '<button data-nav="work" data-h="color:#111" style="background:none;border:none;cursor:pointer;font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.5)">All work ↗</button>' +
-      "</div>" + featured +
-    "</div>" +
-  "</main>";
-}
-
-const BRAND = {
-  "logo-walmart":   { bg: "#0071CE", fg: "#FFC220" },
-  "logo-tricentis": { bg: "#0E8F5E", fg: "#ffffff" },
-  "logo-visa":      { bg: "#1A1F71", fg: "#F7B600" },
-  "logo-cortal":    { bg: "#0F766E", fg: "#ffffff" },
-  "logo-opnbx":     { bg: "#6D28D9", fg: "#ffffff" },
-  "logo-schnackel": { bg: "#334155", fg: "#ffffff" },
-  "logo-coinally":  { bg: "#D97706", fg: "#ffffff" },
-  "logo-infosys":   { bg: "#007CC3", fg: "#ffffff" },
-};
-const LOGO_DOMAIN = {
-  "logo-walmart":   "walmart.com",
-  "logo-tricentis": "tricentis.com",
-  "logo-visa":      "visa.com",
-  "logo-cortal":    "cortalinsight.com",
-  "logo-opnbx":     "opnbx.ai",
-  "logo-schnackel": "schnackel.com",
-  "logo-coinally":  "coinally.com",
-  "logo-infosys":   "infosys.com",
-};
-const LOGO_FILE = {
-  "logo-walmart":   "Logos/free-walmart-logo-symbol-blue-circle-round-icon-25629-thumb.png",
-  "logo-visa":      "Logos/VISA-logo.png",
-  "logo-infosys":   "Logos/infosys-limited-vector-logo-11574259008tncnrnxj7c.png",
-  "logo-schnackel": "Logos/LTW1USNw_400x400.jpg",
-  "logo-tricentis": "Logos/dsTtT9sD_400x400.png",
-  "logo-cortal":    "Logos/4NOYRqPotjRgRd4DkeuPxlFpVlY.png",
-};
-
-function pageWork(){
-  const companies = DATA.companies.map(function(co){
-    const brand = BRAND[co.logoSlot] || { bg: "#111", fg: "#f4f2ee" };
-    const dom = LOGO_DOMAIN[co.logoSlot];
-    const logoFile = LOGO_FILE[co.logoSlot];
-    const logoImg = logoFile
-      ? '<img src="' + encodeURI(logoFile) + '" alt="' + co.name + ' logo" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:9px;z-index:1">'
-      : (dom ? '<img src="https://logo.clearbit.com/' + dom + '?size=128" alt="' + co.name + ' logo" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:9px;z-index:1">' : "");
-    const projects = co.projects.map(function(p){
-      const tags = p.tags.map(function(t){
-        return '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:rgba(0,0,0,.55);border:1px solid rgba(0,0,0,.18);padding:2px 7px">' + t + "</span>";
-      }).join("");
-      const metric = p.metric ? '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;font-weight:600;white-space:nowrap;color:#e8500f">' + p.metric + "</span>" : "";
-      return '<div data-h="border-color:#e8500f" style="border:1px solid rgba(0,0,0,.16);padding:18px 18px 15px;display:flex;flex-direction:column;gap:9px;background:#faf9f6">' +
-        '<div style="font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.2">' + p.name + "</div>" +
-        '<div style="font-family:\'Newsreader\',serif;font-size:15px;line-height:1.5;color:rgba(0,0,0,.72);flex:1">' + p.what + "</div>" +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px">' +
-          '<div style="display:flex;flex-wrap:wrap;gap:5px">' + tags + "</div>" + metric +
-        "</div></div>";
-    }).join("");
-    return '' +
-    '<div style="padding:40px 0;border-bottom:1px solid rgba(0,0,0,.14)">' +
-      '<div class="r-chapterhd" style="display:grid;grid-template-columns:72px 1fr;gap:28px;align-items:start">' +
-        '<div style="position:relative;width:72px;height:72px;border:1.5px solid #111;background:' + brand.bg + ';overflow:hidden">' +
-          '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:\'Archivo\',sans-serif;font-weight:800;font-size:26px;letter-spacing:-.02em;color:' + brand.fg + ';z-index:0">' + co.mono + "</div>" +
-          logoImg +
-          '<span style="position:absolute;right:-1.5px;bottom:-1.5px;width:12px;height:12px;background:#e8500f;z-index:3;pointer-events:none"></span>' +
-        "</div>" +
-        "<div>" +
-          '<div style="display:flex;align-items:baseline;gap:12px"><span style="font-family:\'Archivo\',sans-serif;font-size:34px;font-weight:800;letter-spacing:-.028em;line-height:1">' + co.name + "</span></div>" +
-          '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.5);margin-top:9px;letter-spacing:.02em">' + co.meta + "</div>" +
-          '<div style="font-family:\'Newsreader\',serif;font-size:17px;line-height:1.5;color:rgba(0,0,0,.7);font-weight:300;margin-top:12px;max-width:620px">' + co.blurb + "</div>" +
-        "</div>" +
-      "</div>" +
-      '<div class="r-projgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;margin-left:100px">' + projects + "</div>" +
-    "</div>";
-  }).join("");
-
-  const skills = DATA.skills.map(function(s){
-    return '<div class="r-2col" style="display:grid;grid-template-columns:180px 1fr;gap:32px;padding:18px 0;border-bottom:1px solid rgba(0,0,0,.14)">' +
-      '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;color:rgba(0,0,0,.55);letter-spacing:.02em">' + s.group + "</div>" +
-      '<div style="font-size:15px;line-height:1.6;color:rgba(0,0,0,.82)">' + s.items + "</div></div>";
-  }).join("");
-
-  const side = DATA.sideProjects.map(function(sp){
-    return '<a href="' + sp.href + '" target="_blank" rel="noopener" data-h="border-color:#e8500f" style="border:1px solid rgba(0,0,0,.16);padding:20px;display:flex;flex-direction:column;gap:8px;background:#faf9f6;color:#111">' +
-      '<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:18px;font-weight:700;letter-spacing:-.01em">' + sp.name + '</span><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:rgba(0,0,0,.5);border:1px solid rgba(0,0,0,.18);padding:2px 7px">' + sp.tag + "</span></div>" +
-      '<div style="font-family:\'Newsreader\',serif;font-size:15px;line-height:1.5;color:rgba(0,0,0,.72)">' + sp.what + "</div>" +
-      '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:#e8500f;margin-top:2px">Visit ↗</div></a>';
-  }).join("");
-
-  const ach = DATA.achievements.map(function(a){
-    return '<div style="display:grid;grid-template-columns:14px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.14);align-items:start">' +
-      '<span style="width:9px;height:9px;background:#e8500f;margin-top:7px"></span>' +
-      '<div><div style="font-size:16px;font-weight:600;letter-spacing:-.01em">' + a.title + '</div><div style="font-family:\'Newsreader\',serif;font-size:15px;line-height:1.45;color:rgba(0,0,0,.65);margin-top:2px">' + a.detail + "</div></div></div>";
-  }).join("");
-
-  return '' +
-  '<main style="padding:56px 40px;animation:fadeIn .5s ease both">' +
-    '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,0,0,.45)">Work</div>' +
-    '<div class="r-h1-sm" style="font-family:\'Archivo\',sans-serif;font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:16px">Seven years,<br>built to last.</div>' +
-    '<div style="max-width:560px;margin-top:22px;font-family:\'Newsreader\',serif;font-size:18px;line-height:1.55;color:rgba(0,0,0,.7);font-weight:300">A career spent on the parts of machine learning that have to survive contact with production — fraud at scale, agent systems, and platforms that put engineering in the hands of people who aren\'t engineers.</div>' +
-
-    '<div style="margin-top:48px">' +
-      '<div style="font-size:13px;font-weight:600;letter-spacing:.02em;border-bottom:1.5px solid #111;padding-bottom:12px;display:flex;justify-content:space-between;align-items:baseline"><span>Where I\'ve built</span><span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.45);font-weight:400">latest first</span></div>' +
-      companies +
-    "</div>" +
-
-    '<div style="margin-top:52px">' +
-      '<div style="font-size:13px;font-weight:600;letter-spacing:.02em;border-bottom:1.5px solid #111;padding-bottom:12px;display:flex;justify-content:space-between;align-items:baseline"><span>On my own</span><span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.45);font-weight:400">founder</span></div>' +
-    "</div>" +
-
-    '<div class="r-founder" style="margin-top:20px;background:#111;color:#f4f2ee;padding:38px 40px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start">' +
-      '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);white-space:nowrap">Founder<br>2023 —</div>' +
-      "<div>" +
-        '<div style="font-family:\'Archivo\',sans-serif;font-size:30px;font-weight:800;letter-spacing:-.02em">Ascend AI</div>' +
-        '<div style="font-family:\'Newsreader\',serif;font-size:19px;line-height:1.55;font-weight:300;margin-top:12px;max-width:640px">A no-code GenAI platform that lets any business build tailored AI assistants from its own data — retrieval-augmented, grounded in a Milvus vector store, and kept honest with policy controls. Founded it, built it, still running it.</div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;font-family:\'IBM Plex Mono\',monospace;font-size:11px">' +
-          '<span style="border:1px solid rgba(255,255,255,.25);padding:4px 10px">RAG</span>' +
-          '<span style="border:1px solid rgba(255,255,255,.25);padding:4px 10px">Milvus</span>' +
-          '<span style="border:1px solid rgba(255,255,255,.25);padding:4px 10px">Policy controls</span>' +
-          '<span style="border:1px solid rgba(255,255,255,.25);padding:4px 10px">No-code</span>' +
-        "</div>" +
-      "</div>" +
-    "</div>" +
-
-    '<div style="margin-top:52px">' +
-      '<div style="font-size:13px;font-weight:600;letter-spacing:.02em;border-bottom:1.5px solid #111;padding-bottom:12px">What I work with</div>' + skills +
-    "</div>" +
-
-    '<div style="margin-top:52px">' +
-      '<div style="font-size:13px;font-weight:600;letter-spacing:.02em;border-bottom:1.5px solid #111;padding-bottom:12px">Education</div>' +
-      '<div class="r-2col" style="display:grid;grid-template-columns:180px 1fr;gap:32px;padding:18px 0;border-bottom:1px solid rgba(0,0,0,.14)">' +
-        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.5)">2019 — 2021</div>' +
-        '<div><div style="font-size:18px;font-weight:600">M.S., Computer Science <span style="font-weight:400;color:rgba(0,0,0,.5);font-size:14px">(Thesis · GPA 3.72)</span></div><div style="font-size:14px;color:rgba(0,0,0,.55);margin-top:2px">University at Buffalo, SUNY</div></div>' +
-      "</div>" +
-      '<div class="r-2col" style="display:grid;grid-template-columns:180px 1fr;gap:32px;padding:18px 0;border-bottom:1px solid rgba(0,0,0,.14)">' +
-        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.5)">2014 — 2018</div>' +
-        '<div><div style="font-size:18px;font-weight:600">B.Tech, Computer Science</div><div style="font-size:14px;color:rgba(0,0,0,.55);margin-top:2px">AKTU, India</div></div>' +
-      "</div>" +
-    "</div>" +
-
-    '<div style="margin-top:52px">' +
-      '<div style="font-size:13px;font-weight:600;letter-spacing:.02em;border-bottom:1.5px solid #111;padding-bottom:12px;display:flex;justify-content:space-between;align-items:baseline"><span>Things I built for fun</span><span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.45);font-weight:400">side projects</span></div>' +
-      '<div class="r-projgrid2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px">' + side + "</div>" +
-    "</div>" +
-
-    '<div style="margin-top:52px">' +
-      '<div style="font-size:13px;font-weight:600;letter-spacing:.02em;border-bottom:1.5px solid #111;padding-bottom:12px">Along the way</div>' +
-      '<div class="r-projgrid2" style="display:grid;grid-template-columns:1fr 1fr;gap:0 40px">' + ach + "</div>" +
-    "</div>" +
-
-    '<div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">' +
-      '<a href="' + RESUME_MAILTO + '" data-h="background:#333" style="display:inline-flex;align-items:center;gap:10px;background:#111;color:#f4f2ee;padding:13px 20px;font-size:13px;font-weight:600">Request the résumé <span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;opacity:.6">email →</span></a>' +
-      '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.45)">Sent on request — not posted publicly.</span>' +
-    "</div>" +
-  "</main>";
-}
-
-function pageWritingIndex(){
-  const posts = DATA.posts.map(function(p){
-    return '<button data-post="' + p.id + '" data-h="opacity:.62" style="width:100%;text-align:left;background:none;border:none;border-top:1px solid rgba(0,0,0,.14);cursor:pointer;padding:26px 0;display:block;font-family:\'Helvetica Neue\',Arial,sans-serif">' +
-      '<div style="display:flex;justify-content:space-between;font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.45)"><span>' + p.date + "</span><span>" + p.read + "</span></div>" +
-      '<div style="font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:12px">' + p.title + "</div>" +
-      '<div style="font-family:\'Newsreader\',serif;font-size:17px;line-height:1.55;color:rgba(0,0,0,.65);margin-top:8px;max-width:680px;font-weight:300">' + p.excerpt + "</div>" +
-      '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:#111;margin-top:14px">Read →</div></button>';
-  }).join("");
-  return '' +
-  '<main style="padding:56px 40px;animation:fadeIn .5s ease both">' +
-    '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,0,0,.45)">Writing</div>' +
-    '<div style="margin-top:28px">' + posts + '<div style="border-top:1px solid rgba(0,0,0,.14)"></div></div>' +
-  "</main>";
-}
-
-function pagePost(){
-  const post = DATA.posts.find(function(p){ return p.id === state.post; }) || DATA.posts[0];
-  const body = post.body.map(function(para){
-    if(para.indexOf("## ") === 0){
-      return '<h2 style="font-family:\'Archivo\',sans-serif;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:40px 0 8px">' + para.slice(3) + "</h2>";
-    }
-    return '<p style="font-family:\'Newsreader\',serif;font-size:19px;line-height:1.7;color:rgba(0,0,0,.85);font-weight:300;margin:0 0 22px">' + para + "</p>";
-  }).join("");
-  return '' +
-  '<main style="padding:56px 40px;animation:fadeIn .5s ease both;max-width:760px">' +
-    '<button data-action="backWriting" data-h="color:#111" style="background:none;border:none;cursor:pointer;font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.5);padding:0;margin-bottom:30px">← All writing</button>' +
-    '<div style="display:flex;gap:16px;font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.45)"><span>' + post.date + "</span><span>·</span><span>" + post.read + "</span></div>" +
-    '<h1 style="font-family:\'Archivo\',sans-serif;font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:16px 0 0">' + post.title + "</h1>" +
-    '<div style="margin-top:28px">' + body + "</div>" +
-    '<div style="border-top:1.5px solid #111;margin-top:24px;padding-top:16px;font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.5)">Utkarsh Shukla · Austin, TX</div>' +
-  "</main>";
-}
-
+];
 const BOOK_PALETTE = [
   { bg: "#b3402e", fg: "#f4ece2" },
   { bg: "#1f3a34", fg: "#e8e2d2" },
@@ -642,282 +743,457 @@ const BOOK_PALETTE = [
   { bg: "#3c3a5e", fg: "#ece9f4" },
   { bg: "#5a6b52", fg: "#f0f0e6" },
 ];
+const COVERS = {"Meditations":"Books/covers/meditations.jpg","The Stranger":"Books/covers/the-stranger.jpg","The Myth of Sisyphus":"Books/covers/the-myth-of-sisyphus.jpg","Beyond Good and Evil":"Books/covers/beyond-good-and-evil.jpg","Thus Spoke Zarathustra":"Books/covers/thus-spoke-zarathustra.jpg","Either/Or":"Books/covers/eitheror.jpg","The Prince":"Books/covers/the-prince.jpg","Notes from Underground":"Books/covers/notes-from-underground.jpg","Crime and Punishment":"Books/covers/crime-and-punishment.jpg","The Brothers Karamazov":"Books/covers/the-brothers-karamazov.jpg","The Old Man and the Sea":"Books/covers/the-old-man-and-the-sea.jpg","The Count of Monte Cristo":"Books/covers/the-count-of-monte-cristo.jpg","Great Expectations":"Books/covers/great-expectations.jpg","One Hundred Years of Solitude":"Books/covers/one-hundred-years-of-solitude.jpg","The Fountainhead":"Books/covers/the-fountainhead.jpg","Dune":"Books/covers/dune.jpg","A Game of Thrones":"Books/covers/a-game-of-thrones.jpg","The Lord of the Rings":"Books/covers/the-lord-of-the-rings.jpg","The Rise of the Dragon":"Books/covers/the-rise-of-the-dragon.jpg","The Dark Knight Returns":"Books/covers/the-dark-knight-returns.jpg","Thinking, Fast and Slow":"Books/covers/thinking-fast-and-slow.jpg","Noise":"Books/covers/noise.jpg","Predictably Irrational":"Books/covers/predictably-irrational.jpg","Man and His Symbols":"Books/covers/man-and-his-symbols.jpg","The Interpretation of Dreams":"Books/covers/the-interpretation-of-dreams.jpg","The Power of Your Subconscious Mind":"Books/covers/the-power-of-your-subconscious-mind.jpg","Reclaiming Conversation":"Books/covers/reclaiming-conversation.jpg","All About Love":"Books/covers/all-about-love.jpg","A Short History of Nearly Everything":"Books/covers/a-short-history-of-nearly-everything.jpg","Sapiens":"Books/covers/sapiens.jpg","21 Lessons for the 21st Century":"Books/covers/21-lessons-for-the-21st-century.jpg","The Beginning of Infinity":"Books/covers/the-beginning-of-infinity.jpg","Guns, Germs, and Steel":"Books/covers/guns-germs-and-steel.jpg","Gödel, Escher, Bach":"Books/covers/godel-escher-bach.jpg","Surely You're Joking, Mr. Feynman!":"Books/covers/surely-youre-joking-mr-feynman.jpg","The Tao of Physics":"Books/covers/the-tao-of-physics.jpg","The Black Swan":"Books/covers/the-black-swan.jpg","Outliers":"Books/covers/outliers.jpg","The 7 Habits of Highly Effective People":"Books/covers/the-7-habits-of-highly-effective-people.jpg","The Almanack of Naval Ravikant":"Books/covers/the-almanack-of-naval-ravikant.jpg","Discover Your Destiny":"Books/covers/discover-your-destiny.jpg","The 48 Laws of Power":"Books/covers/the-48-laws-of-power.jpg","The Psychology of Money":"Books/covers/the-psychology-of-money.jpg","The Warren Buffett Way":"Books/covers/the-warren-buffett-way.jpg","The Art of Strategy":"Books/covers/the-art-of-strategy.jpg","The Art of War":"Books/covers/the-art-of-war.jpg","Free to Choose":"Books/covers/free-to-choose.jpg","The Creative Act":"Books/covers/the-creative-act.jpg","Tools of Titans":"Books/covers/tools-of-titans.jpg","The Myth of Excellence":"Books/covers/the-myth-of-excellence.jpg","HBR Guide to Persuasive Presentations":"Books/covers/hbr-guide-to-persuasive-presentations.jpg","The Clockwork Muse":"Books/covers/the-clockwork-muse.jpg","Cracking the Coding Interview":"Books/covers/cracking-the-coding-interview.jpg","Steve Jobs":"Books/covers/steve-jobs.jpg","The Rig Veda":"Books/covers/the-rig-veda.jpg","Garuda Purana":"Books/covers/garuda-purana.jpg","Indian Philosophy":"Books/covers/indian-philosophy.jpg","Breaking India":"Books/covers/breaking-india.jpg","The South African Gandhi":"Books/covers/the-south-african-gandhi.jpg","Yoga Self-Taught":"Books/covers/yoga-self-taught.jpg","What Great Paintings Say":"Books/covers/what-great-paintings-say.jpg"};
 
-const COVERS = {"Meditations":"Books/covers/meditations.jpg","The Stranger":"Books/covers/the-stranger.jpg","The Myth of Sisyphus":"Books/covers/the-myth-of-sisyphus.jpg","Beyond Good and Evil":"Books/covers/beyond-good-and-evil.jpg","Thus Spoke Zarathustra":"Books/covers/thus-spoke-zarathustra.jpg","Either/Or":"Books/covers/eitheror.jpg","The Prince":"Books/covers/the-prince.jpg","Notes from Underground":"Books/covers/notes-from-underground.jpg","Crime and Punishment":"Books/covers/crime-and-punishment.png","The Brothers Karamazov":"Books/covers/the-brothers-karamazov.jpg","The Old Man and the Sea":"Books/covers/the-old-man-and-the-sea.jpg","The Count of Monte Cristo":"Books/covers/the-count-of-monte-cristo.jpg","Great Expectations":"Books/covers/great-expectations.jpg","One Hundred Years of Solitude":"Books/covers/one-hundred-years-of-solitude.jpg","The Fountainhead":"Books/covers/the-fountainhead.jpg","Dune":"Books/covers/dune.jpg","A Game of Thrones":"Books/covers/a-game-of-thrones.jpg","The Lord of the Rings":"Books/covers/the-lord-of-the-rings.gif","The Rise of the Dragon":"Books/covers/the-rise-of-the-dragon.jpg","The Dark Knight Returns":"Books/covers/the-dark-knight-returns.jpg","Thinking, Fast and Slow":"Books/covers/thinking-fast-and-slow.jpg","Noise":"Books/covers/noise.jpg","Predictably Irrational":"Books/covers/predictably-irrational.jpg","Man and His Symbols":"Books/covers/man-and-his-symbols.jpg","The Interpretation of Dreams":"Books/covers/the-interpretation-of-dreams.jpg","The Power of Your Subconscious Mind":"Books/covers/the-power-of-your-subconscious-mind.jpg","Reclaiming Conversation":"Books/covers/reclaiming-conversation.jpg","All About Love":"Books/covers/all-about-love.jpg","A Short History of Nearly Everything":"Books/covers/a-short-history-of-nearly-everything.jpg","Sapiens":"Books/covers/sapiens.png","21 Lessons for the 21st Century":"Books/covers/21-lessons-for-the-21st-century.jpg","The Beginning of Infinity":"Books/covers/the-beginning-of-infinity.jpg","Guns, Germs, and Steel":"Books/covers/guns-germs-and-steel.jpg","Gödel, Escher, Bach":"Books/covers/gödel-escher-bach.jpg","Surely You're Joking, Mr. Feynman!":"Books/covers/surely-youre-joking-mr-feynman.png","The Tao of Physics":"Books/covers/the-tao-of-physics.jpg","The Black Swan":"Books/covers/the-black-swan.jpg","Outliers":"Books/covers/outliers.png","The 7 Habits of Highly Effective People":"Books/covers/the-7-habits-of-highly-effective-people.jpg","The Almanack of Naval Ravikant":"Books/covers/the-almanack-of-naval-ravikant.jpg","Discover Your Destiny":"Books/covers/discover-your-destiny.jpg","The 48 Laws of Power":"Books/covers/the-48-laws-of-power.jpg","The Psychology of Money":"Books/covers/the-psychology-of-money.jpg","The Warren Buffett Way":"Books/covers/the-warren-buffett-way.jpg","The Art of Strategy":"Books/covers/the-art-of-strategy.jpg","The Art of War":"Books/covers/the-art-of-war.jpg","Free to Choose":"Books/covers/free-to-choose.jpg","The Creative Act":"Books/covers/the-creative-act.jpg","Tools of Titans":"Books/covers/tools-of-titans.jpg","The Myth of Excellence":"Books/covers/the-myth-of-excellence.jpg","HBR Guide to Persuasive Presentations":"Books/covers/hbr-guide-to-persuasive-presentations.jpg","The Clockwork Muse":"Books/covers/the-clockwork-muse.jpg","Cracking the Coding Interview":"Books/covers/cracking-the-coding-interview.jpg","Steve Jobs":"Books/covers/steve-jobs.jpg","The Rig Veda":"Books/covers/the-rig-veda.jpg","Garuda Purana":"Books/covers/garuda-purana.jpg","Indian Philosophy":"Books/covers/indian-philosophy.jpg","Breaking India":"Books/covers/breaking-india.jpg","The South African Gandhi":"Books/covers/the-south-african-gandhi.jpg","Yoga Self-Taught":"Books/covers/yoga-self-taught.jpg","What Great Paintings Say":"Books/covers/what-great-paintings-say.jpg"};
-
-function bookCover(b, i){
-  const p = BOOK_PALETTE[i % BOOK_PALETTE.length];
-  const q = b.title + " " + b.author;
-  const local = COVERS[b.title];
-  const fallback = '<div class="bk-fallback" style="position:absolute;inset:0;background:' + p.bg + ";color:" + p.fg + ';padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .4s ease">' +
-      '<div style="font-family:\'Archivo\',sans-serif;font-weight:800;font-size:18px;line-height:1.12;letter-spacing:-.02em">' + b.title + "</div>" +
-      '<div><div style="width:26px;height:3px;background:' + p.fg + ';opacity:.75;margin-bottom:9px"></div>' +
-        '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;letter-spacing:.04em;opacity:.85;line-height:1.35">' + b.author + "</div></div>" +
-    "</div>";
-  const img = local ? '<img src="' + encodeURI(local) + '" loading="lazy" alt="' + b.title.replace(/"/g, "&quot;") + ' cover" onload="var f=this.parentNode.querySelector(\'.bk-fallback\'); if(f){f.style.opacity=0;}" onerror="this.remove();" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1">' : "";
-  const quoteEl = b.quote ? '<div class="bk-quote"><span>' + String(b.quote).replace(/"/g, "&quot;") + "</span></div>" : "";
-  return '<div class="bk-cover" data-q="' + encodeURIComponent(q) + '" data-title="' + encodeURIComponent(b.title) + '" data-author="' + encodeURIComponent(b.author || "") + '"' + (local ? ' data-local="1"' : "") + ' style="position:relative;width:100%;aspect-ratio:2/3;box-shadow:0 12px 26px -18px rgba(0,0,0,.6);background:#d8d5cd;background-size:cover;background-position:center;overflow:hidden">' +
-    fallback + img + quoteEl +
-  "</div>";
+/* ---------------- HELPERS ---------------- */
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function ext(label, href, cls){
+  return '<a class="' + (cls || "ext") + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + " ↗</a>";
+}
+function secHd(title, aside){
+  return '<div class="sec-hd"><h2>' + esc(title) + "</h2>" + (aside || "") + "</div>";
 }
 
-function loadBookCovers(){
-  document.querySelectorAll(".bk-cover").forEach(function(el){
-    if(el.dataset.loaded) return;
-    if(el.dataset.local) return;
-    el.dataset.loaded = "1";
-    var q = decodeURIComponent(el.getAttribute("data-q"));
-    var title = decodeURIComponent(el.getAttribute("data-title") || "");
-    var author = decodeURIComponent(el.getAttribute("data-author") || "");
+/* ---------------- CHROME ---------------- */
+function navHTML(route){
+  const links = NAV.map(function(n){
+    return '<a href="#/' + n.key + '"' + (route.page === n.key ? ' aria-current="page"' : "") + ">" + n.label + "</a>";
+  }).join("");
+  return '<header class="nav">' +
+    '<a class="brand" href="#/">Utkarsh Shukla</a>' +
+    '<nav class="nav-links" id="navlinks" aria-label="Primary">' + links +
+      '<a class="only-mobile" href="' + RESUME_MAILTO + '">Request résumé</a></nav>' +
+    '<a class="nav-cta" href="' + RESUME_MAILTO + '">Request résumé</a>' +
+    '<button class="nav-toggle" type="button" data-action="menu" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>' +
+  "</header>";
+}
+function footerHTML(){
+  return '<footer class="foot">' +
+    "<span>© 2026 Utkarsh Shukla</span>" +
+    '<nav aria-label="Elsewhere">' +
+      '<a href="mailto:' + EMAIL + '">Email</a>' +
+      '<a href="' + URLS.linkedin + '" target="_blank" rel="noopener">LinkedIn</a>' +
+      '<a href="' + URLS.x + '" target="_blank" rel="noopener">X</a>' +
+      '<a href="' + URLS.github + '" target="_blank" rel="noopener">GitHub</a>' +
+    "</nav>" +
+    "<span>Less, but better.</span>" +
+  "</footer>";
+}
 
-    function apply(url){
-      var im = new Image();
-      im.onload = function(){
-        // ignore Open Library's 1x1 "no cover" placeholder
-        if(im.naturalWidth <= 2 || im.naturalHeight <= 2){ tryGoogle(); return; }
-        el.style.backgroundImage = 'url("' + url + '")';
-        var fb = el.querySelector(".bk-fallback");
-        if(fb) fb.style.opacity = "0";
-      };
-      im.onerror = function(){ tryGoogle(); };
-      im.src = url;
+/* ---------------- PAGES ---------------- */
+function achHTML(){
+  return ACHIEVEMENTS.map(function(a){
+    return '<div class="ach"><i></i><div><b>' + esc(a.title) + "</b><span>" + esc(a.detail) +
+      (a.href ? " " + ext("Paper", a.href) : "") + "</span></div></div>";
+  }).join("");
+}
+
+function pageHome(){
+  const ledger = LEDGER.map(function(r){
+    return '<div class="lrow"><div class="lfig">' + esc(r.fig) + "</div>" +
+      '<div class="lwhat"><b>' + esc(r.lead) + "</b> " + esc(r.rest) + (r.href ? " " + ext(r.src, r.href) : "") + "</div>" +
+      '<a class="lat" href="#/work/' + r.id + '">' + esc(r.at) + "</a></div>";
+  }).join("");
+
+  const steps = STEPS.map(function(s){
+    let extra = "";
+    if(s.key === "task") extra = '<div class="bar"><i></i></div><div class="step-acts"><button type="button" data-run="cancel" disabled>Cancel task</button></div>';
+    if(s.key === "gate") extra = '<div class="step-acts"><button type="button" class="go" data-run="approve" disabled>Approve</button><button type="button" data-run="reject" disabled>Reject</button></div>';
+    if(s.key === "reply") extra = '<div class="step-acts"><button type="button" data-run="replay" disabled>Run it again</button></div>';
+    return '<div class="step" data-step="' + s.key + '" data-state="' + (s.key === "you" ? "done" : "pending") + '">' +
+      '<span class="dot"></span><span class="step-tag">' + esc(s.tag) + "</span>" +
+      '<div class="step-body"><div class="step-line"' + (s.key === "reply" ? ' aria-live="polite"' : "") + ">" + esc(s.line) + "</div>" +
+      (s.why ? '<div class="step-why">' + esc(s.why) + "</div>" : "") + extra + "</div></div>";
+  }).join("");
+
+  const principles = PRINCIPLES.map(function(p){
+    return '<div class="prin"><h3>' + esc(p.t) + "</h3><p>" + esc(p.d) + "</p></div>";
+  }).join("");
+
+  const writing = POSTS.map(function(p){
+    return '<a class="feat" href="#/writing/' + p.id + '"><span><span class="feat-t">' + esc(p.title) + '</span><span class="feat-s">' + esc(p.excerpt) + "</span></span>" +
+      '<span class="feat-tag">' + esc(p.read) + "</span></a>";
+  }).join("");
+
+  return '<main id="main" tabindex="-1">' +
+    '<section class="hero">' +
+      "<div>" +
+        '<span class="label">Senior AI Engineer at Tricentis, in Austin, Texas</span>' +
+        '<h1 class="h1">I make AI that actually ships.</h1>' +
+        '<p class="lede">I\'m Utkarsh. I build the parts of AI that have to hold up after the demo: multi-agent platforms where agents hand work to each other, wait for a person before doing anything risky, and say so when something fails.</p>' +
+        '<p class="lede">Before agents it was fraud models that decide in under ten milliseconds, and tools that let finance teams build pipelines in plain English. Seven years of it, at Tricentis, Walmart, Visa and two startups of my own. All of it is one bet: the machine takes the drudgery, the person keeps the deciding.</p>' +
+        '<div class="btns"><a class="btn btn-solid" href="#/work">See the work</a><a class="btn" href="#/contact">Get in touch</a></div>' +
+      "</div>" +
+      '<div class="portrait"><img src="assets/portrait.jpg" alt="Utkarsh Shukla" width="820" height="1229"></div>' +
+    "</section>" +
+
+    '<section class="pad">' +
+      secHd("The short version", '<a class="aside" href="#/work">All work</a>') + ledger +
+      '<p class="lnote">Figures without a link are internal numbers from my time on each team.</p>' +
+    "</section>" +
+
+    '<section class="run" id="run" aria-labelledby="run-h">' +
+      '<h2 id="run-h">One request, start to finish.</h2>' +
+      '<p class="run-sub">This is the pattern I build at Tricentis, drawn as a mock-up. No model is running here. Press the buttons and see what the agent is allowed to do without you.</p>' +
+      '<div class="trace">' + steps + "</div>" +
+    "</section>" +
+
+    '<section class="pad">' +
+      secHd("How I work") + '<div class="two">' + principles + "</div>" +
+    "</section>" +
+
+    '<section class="pad">' +
+      secHd("Writing", '<a class="aside" href="#/writing">All essays</a>') + writing +
+    "</section>" +
+
+    '<section class="pad">' +
+      secHd("Along the way") + '<div class="two">' + achHTML() + "</div>" +
+    "</section>" +
+
+    '<section class="closing">' +
+      "<h2>Got an agent that works in the demo and not in production?</h2>" +
+      "<p>That's the work I like most. Tell me what it's doing and I'll tell you where I'd look first.</p>" +
+      '<div class="btns"><a class="btn btn-solid" href="mailto:' + EMAIL + '">Email me</a>' +
+        '<a class="btn" href="' + URLS.linkedin + '" target="_blank" rel="noopener">LinkedIn</a></div>' +
+    "</section>" +
+  "</main>";
+}
+
+function projHTML(p){
+  const tags = p.tags.map(function(t){ return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+  const right = (p.link ? ext(p.link.label, p.link.href, "ext metric") : "") +
+    (p.metric ? '<span class="metric">' + esc(p.metric) + "</span>" : "");
+  return '<div class="proj"><h4>' + esc(p.name) + "</h4><p>" + esc(p.what) + "</p>" +
+    '<div class="proj-ft"><div class="tags">' + tags + "</div>" + right + "</div></div>";
+}
+
+function pageWork(){
+  const companies = COMPANIES.map(function(co){
+    const logo = co.logo ? '<img src="' + encodeURI(co.logo) + '" alt="" loading="lazy" onerror="this.remove()">' : "";
+    let lead = "";
+    if(co.lead){
+      const L = co.lead;
+      lead = '<div class="lead"><div class="lead-hd"><h4>' + esc(L.name) + "</h4><p>" + esc(L.what) + "</p></div>" +
+        '<div class="slices-hd">' + esc(L.intro) + "</div>" +
+        '<div class="slices">' + L.slices.map(function(s, i){
+          return '<div class="slice"><div class="slice-n">Slice ' + (i + 1) + '</div><div class="slice-t">' + esc(s.t) + '</div><div class="slice-d">' + esc(s.d) + "</div></div>";
+        }).join("") + "</div>" +
+        '<div class="lead-base">' + esc(L.base) + "</div></div>";
     }
+    return '<section class="co" id="co-' + co.id + '">' +
+      '<div class="co-hd">' +
+        '<div class="tile" style="background:' + co.bg + '"><div class="tile-mono" style="color:' + co.fg + '">' + esc(co.mono) + "</div>" + logo + "</div>" +
+        '<div><h3 class="co-name">' + esc(co.name) + '</h3><div class="co-meta">' + esc(co.meta) + '</div><p class="co-blurb">' + esc(co.blurb) + "</p></div>" +
+      "</div>" +
+      '<div class="co-body">' + lead + '<div class="proj-grid">' + co.projects.map(projHTML).join("") + "</div></div>" +
+    "</section>";
+  }).join("");
 
-    var googleTried = false;
-    function tryGoogle(){
-      if(googleTried) return; googleTried = true;
-      fetch("https://www.googleapis.com/books/v1/volumes?country=US&maxResults=5&q=" + encodeURIComponent(q))
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(j){
-          if(!j || !j.items) return;
-          var url = null;
-          for(var k=0;k<j.items.length;k++){
-            var links = j.items[k].volumeInfo && j.items[k].volumeInfo.imageLinks;
-            if(links){ url = links.thumbnail || links.smallThumbnail; if(url) break; }
-          }
-          if(!url) return;
-          url = url.replace(/^http:/, "https:").replace("&edge=curl", "");
-          var im = new Image();
-          im.onload = function(){
-            el.style.backgroundImage = 'url("' + url + '")';
-            var fb = el.querySelector(".bk-fallback");
-            if(fb) fb.style.opacity = "0";
-          };
-          im.src = url;
-        })
-        .catch(function(){});
-    }
+  const skills = SKILLS.map(function(s){
+    return '<div class="kv"><div class="kv-k">' + esc(s.group) + '</div><div class="kv-v">' + esc(s.items) + "</div></div>";
+  }).join("");
 
-    // Source 1: Open Library (search -> cover id), then fall back to Google Books
-    var ol = "https://openlibrary.org/search.json?limit=1&fields=cover_i&title=" +
-      encodeURIComponent(title) + (author ? "&author=" + encodeURIComponent(author) : "");
-    fetch(ol)
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(j){
-        var doc = j && j.docs && j.docs[0];
-        if(doc && doc.cover_i){ apply("https://covers.openlibrary.org/b/id/" + doc.cover_i + "-L.jpg"); }
-        else { tryGoogle(); }
-      })
-      .catch(function(){ tryGoogle(); });
-  });
+  const side = SIDE_PROJECTS.map(function(sp){
+    return '<div class="side"><div class="side-hd"><h3>' + esc(sp.name) + '</h3><span class="tag">' + esc(sp.tag) + "</span></div>" +
+      "<p>" + esc(sp.what) + '</p><div class="side-links">' + sp.links.map(function(l){ return ext(l.label, l.href); }).join("") + "</div></div>";
+  }).join("");
+
+  return '<main id="main" tabindex="-1" class="page">' +
+    '<span class="label">Work</span>' +
+    '<h1 class="h1-sm">Seven years,<br>built to last.</h1>' +
+    '<p class="lede">A career spent on the parts of machine learning that have to survive contact with production: agent platforms, fraud at scale, and tools that put engineering in the hands of people who aren\'t engineers.</p>' +
+
+    '<div class="sec" style="margin-top:48px">' + secHd("Where I've built", '<span class="aside">latest first</span>') + companies + "</div>" +
+
+    '<div class="sec">' + secHd("On my own", '<span class="aside">founder</span>') + "</div>" +
+    '<section class="dark" id="co-ascend" style="margin-top:20px;scroll-margin-top:72px">' +
+      '<div class="dark-k">Founder<br>2023 to now</div>' +
+      "<div><h3>Ascend AI</h3>" +
+        "<p>A no-code GenAI platform that lets any business build tailored AI assistants from its own data — retrieval-augmented, grounded in a Milvus vector store, and kept honest with policy controls. Founded it, built it, still running it.</p>" +
+        '<div class="tags"><span class="tag">RAG</span><span class="tag">Milvus</span><span class="tag">Policy controls</span><span class="tag">No-code</span></div>' +
+      "</div>" +
+    "</section>" +
+
+    '<div class="sec">' + secHd("What I work with") + skills + "</div>" +
+
+    '<div class="sec">' + secHd("Education") +
+      '<div class="kv"><div class="kv-k">2019 — 2021</div><div class="kv-v"><b>M.S., AI and Robotics</b> <small>(Thesis · GPA 3.72)</small><span>University at Buffalo, SUNY</span></div></div>' +
+      '<div class="kv"><div class="kv-k">2014 — 2018</div><div class="kv-v"><b>B.Tech, Computer Science</b><span>AKTU, India</span></div></div>' +
+    "</div>" +
+
+    '<div class="sec">' + secHd("Things I built for fun", '<span class="aside">side projects</span>') +
+      '<div class="proj-grid" style="margin-top:20px">' + side + "</div></div>" +
+
+    '<div class="sec">' + secHd("Along the way") + '<div class="two">' + achHTML() + "</div></div>" +
+
+    '<div class="btns" style="margin-top:44px;align-items:center">' +
+      '<a class="btn btn-solid" href="' + RESUME_MAILTO + '">Request the résumé by email</a>' +
+      '<a class="btn" href="#/contact">Get in touch</a>' +
+      '<span class="label">Sent on request, not posted publicly.</span>' +
+    "</div>" +
+  "</main>";
+}
+
+function pageWritingIndex(){
+  const posts = POSTS.map(function(p){
+    return '<a class="post-row" href="#/writing/' + p.id + '">' +
+      '<div class="post-meta"><span>' + esc(p.date) + "</span><span>" + esc(p.read) + "</span></div>" +
+      "<h2>" + esc(p.title) + "</h2><p>" + esc(p.excerpt) + '</p><span class="more">Read the essay</span></a>';
+  }).join("");
+  return '<main id="main" tabindex="-1" class="page">' +
+    '<span class="label">Writing</span>' +
+    '<h1 class="h1-sm">Essays.</h1>' +
+    '<p class="lede">On attention, discipline, and what our tools do to the people using them.</p>' +
+    '<div style="margin-top:36px">' + posts + '<div style="border-top:1px solid var(--rule)"></div></div>' +
+  "</main>";
+}
+
+function pagePost(post){
+  const body = post.body.map(function(para){
+    return para.indexOf("## ") === 0 ? "<h2>" + esc(para.slice(3)) + "</h2>" : "<p>" + esc(para) + "</p>";
+  }).join("");
+  const others = POSTS.filter(function(p){ return p.id !== post.id; });
+  const next = others.length ? '<a href="#/writing/' + others[0].id + '">Next: ' + esc(others[0].title) + "</a>" : "";
+  return '<main id="main" tabindex="-1" class="page post">' +
+    '<a class="back" href="#/writing">← All writing</a>' +
+    '<div class="post-meta" style="justify-content:flex-start;gap:16px"><span>' + esc(post.date) + "</span><span>·</span><span>" + esc(post.read) + "</span></div>" +
+    "<h1>" + esc(post.title) + "</h1>" +
+    '<div class="post-body">' + body + "</div>" +
+    '<div class="post-end"><span>Utkarsh Shukla · Austin, TX</span>' + next + "</div>" +
+  "</main>";
 }
 
 function pageBooks(){
-  const books = DATA.books.map(function(b, i){
+  const books = BOOKS.map(function(b, i){
+    const p = BOOK_PALETTE[i % BOOK_PALETTE.length];
+    const src = COVERS[b.title];
     return "<div>" +
-      bookCover(b, i) +
-      '<div style="font-size:14px;font-weight:600;margin-top:12px;line-height:1.3">' + b.title + "</div>" +
-      '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.5);margin-top:3px">' + b.author + "</div></div>";
+      '<div class="bk-cover">' +
+        '<div class="bk-fallback" style="background:' + p.bg + ";color:" + p.fg + '"><b>' + esc(b.title) + "</b><span>" + esc(b.author) + "</span></div>" +
+        (src ? '<img src="' + encodeURI(src) + '" alt="" loading="lazy" onerror="this.remove()">' : "") +
+        (b.quote ? '<div class="bk-quote"><span>' + esc(b.quote) + "</span></div>" : "") +
+      "</div>" +
+      '<div class="bk-title">' + esc(b.title) + '</div><div class="bk-author">' + esc(b.author) + "</div></div>";
   }).join("");
-  return '' +
-  '<main style="padding:56px 40px;animation:fadeIn .5s ease both">' +
-    '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,0,0,.45)">Bookshelf</div>' +
-    '<div class="r-h1-sm" style="font-family:\'Archivo\',sans-serif;font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:16px">The shelf.</div>' +
-    '<div style="max-width:560px;margin-top:22px;font-family:\'Newsreader\',serif;font-size:18px;line-height:1.55;color:rgba(0,0,0,.7);font-weight:300">Books that shaped how I think — about systems, minds, and making things simple.</div>' +
-    '<div class="r-books" style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px 28px;margin-top:44px">' + books + "</div>" +
+  return '<main id="main" tabindex="-1" class="page">' +
+    '<span class="label">Bookshelf</span>' +
+    '<h1 class="h1-sm">The shelf.</h1>' +
+    '<p class="lede">Books that shaped how I think — about systems, minds, and making things simple.</p>' +
+    '<div class="books">' + books + "</div>" +
   "</main>";
 }
 
 function pagePhotos(){
-  const photos = DATA.photos.map(function(ph){
-    return "<div>" +
-      '<div style="width:100%;aspect-ratio:4/3;overflow:hidden;background:#e4e1da">' +
-        '<img src="' + encodeURI(ph.file) + '" alt="Photograph" loading="lazy" class="ph-img" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block">' +
-      "</div>" +
-    "</div>";
+  const photos = PHOTOS.map(function(ph, i){
+    return '<div class="ph"><img src="' + encodeURI(ph.file) + '" alt="Photograph ' + (i + 1) + " of " + PHOTOS.length + ' by Utkarsh Shukla" loading="lazy"></div>';
   }).join("");
-  return '' +
-  '<main style="padding:56px 40px;animation:fadeIn .5s ease both">' +
-    '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,0,0,.45)">Photographs</div>' +
-    '<div class="r-h1-sm" style="font-family:\'Archivo\',sans-serif;font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:16px">Frames I caught.</div>' +
-    '<div style="max-width:560px;margin-top:22px;font-family:\'Newsreader\',serif;font-size:18px;line-height:1.55;color:rgba(0,0,0,.7);font-weight:300">Caught with a camera, not a model.</div>' +
-    '<div class="r-photos" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px">' + photos + "</div>" +
+  return '<main id="main" tabindex="-1" class="page">' +
+    '<span class="label">Photographs</span>' +
+    '<h1 class="h1-sm">Frames I caught.</h1>' +
+    '<p class="lede">Caught with a camera, not a model.</p>' +
+    '<div class="photos">' + photos + "</div>" +
   "</main>";
 }
 
 function pageInterests(){
-  return '' +
-  '<main style="padding:56px 40px;animation:fadeIn .5s ease both">' +
-    '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,0,0,.45)">Interests</div>' +
-    '<div class="r-h1-sm" style="font-family:\'Archivo\',sans-serif;font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1;margin-top:16px">Off the clock.</div>' +
-    '<div style="max-width:600px;margin-top:22px;font-family:\'Newsreader\',serif;font-size:18px;line-height:1.55;color:rgba(0,0,0,.7);font-weight:300">Three things I take too seriously away from the keyboard. Different rooms — a felt table, a board, a mat — same lesson: commit to a decision with less than you\'d like to go on, and own what comes next.</div>' +
+  return '<main id="main" tabindex="-1" class="page">' +
+    '<span class="label">Interests</span>' +
+    '<h1 class="h1-sm">Off the clock.</h1>' +
+    '<p class="lede" style="max-width:600px">Three things I take too seriously away from the keyboard. Different rooms — a felt table, a board, a mat — same lesson: commit to a decision with less than you\'d like to go on, and own what comes next.</p>' +
 
-    '<div class="r-founder" style="margin-top:46px;background:#111;color:#f4f2ee;padding:38px 40px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start">' +
-      '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);white-space:nowrap">Poker<br>No-Limit Hold\'em</div>' +
-      '<div>' +
-        '<div style="font-family:\'Archivo\',sans-serif;font-size:29px;font-weight:800;letter-spacing:-.02em;line-height:1.08">Twelfth at the WSOP Circuit — on the first tournament I ever played.</div>' +
-        '<div style="font-family:\'Newsreader\',serif;font-size:18px;line-height:1.55;font-weight:300;margin-top:14px;max-width:650px">In May 2026 I sat down for the WSOP Circuit Main Event at TCH Social Austin — $1,700 to enter, a million guaranteed, the largest prize pool in the history of Texas. It was the first live tournament I had ever played.</div>' +
-        '<div style="font-family:\'Newsreader\',serif;font-size:18px;line-height:1.55;font-weight:300;margin-top:12px;max-width:650px">By the end of Day 2 I was the chip leader — sitting behind nearly double the next-biggest stack in the room, on the first tournament I had ever played, with no coach and no prior results. Then Day 3 turned into a fifteen-hour grind, and the fatigue caught up with me faster than the cards did. I busted in 12th, a few eliminations short of the televised final table, and cashed for $19,340.</div>' +
-        '<div style="font-family:\'Newsreader\',serif;font-size:18px;line-height:1.55;font-weight:300;margin-top:12px;max-width:650px">The ring went to Trey Brabham. I went home hooked — because the thing I like about a poker table is the thing I like about a fraud model: reading incomplete signals under pressure, and betting anyway.</div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;font-family:\'IBM Plex Mono\',monospace;font-size:11px">' +
-          '<span style="border:1px solid rgba(255,255,255,.25);padding:4px 10px">Day-2 chip leader</span>' +
-          '<span style="border:1px solid rgba(255,255,255,.25);padding:4px 10px">$1,700 buy-in</span>' +
-          '<span style="border:1px solid rgba(255,255,255,.25);padding:4px 10px">$1,000,000 GTD</span>' +
-          '<span style="border:1px solid rgba(255,255,255,.25);padding:4px 10px">12th place</span>' +
-          '<span style="border:1px solid rgba(255,255,255,.25);padding:4px 10px">Cashed $19,340</span>' +
-        "</div>" +
-        '<a href="https://www.poker.org/instant/142/wsopc-tch-austin/?tab=payouts" target="_blank" rel="noopener" data-h="color:#fff" style="display:inline-block;margin-top:20px;font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:#e8500f">See the official results ↗</a>' +
+    '<section class="dark" style="margin-top:46px">' +
+      '<div class="dark-k">Poker<br>No-Limit Hold\'em</div>' +
+      "<div>" +
+        "<h2>Twelfth at the WSOP Circuit — on the first tournament I ever played.</h2>" +
+        "<p>In May 2026 I sat down for the WSOP Circuit Main Event at TCH Social Austin — $1,700 to enter, a million guaranteed, the largest prize pool in the history of Texas. It was the first live tournament I had ever played.</p>" +
+        "<p>By the end of Day 2 I was the chip leader — sitting behind nearly double the next-biggest stack in the room, on the first tournament I had ever played, with no coach and no prior results. Then Day 3 turned into a fifteen-hour grind, and the fatigue caught up with me faster than the cards did. I busted in 12th, a few eliminations short of the televised final table, and cashed for $19,340.</p>" +
+        "<p>The ring went to Trey Brabham. I went home hooked — because the thing I like about a poker table is the thing I like about a fraud model: reading incomplete signals under pressure, and betting anyway.</p>" +
+        '<div class="tags"><span class="tag">Day-2 chip leader</span><span class="tag">$1,700 buy-in</span><span class="tag">$1,000,000 GTD</span><span class="tag">12th place</span><span class="tag">Cashed $19,340</span></div>' +
+        ext("See the official results", URLS.wsop) +
       "</div>" +
+    "</section>" +
+
+    '<div class="sec">' + secHd("Chess", '<span class="aside">current ratings</span>') +
+      '<div class="nums"><div class="num"><b>1656</b><span>Classical</span></div><div class="num"><b>1367</b><span>Blitz</span></div></div>' +
+      '<p class="note">I play mostly classical — the long game, where there\'s time to read a position all the way through. Blitz is what\'s left when there isn\'t.</p>' +
     "</div>" +
 
-    '<div style="margin-top:52px">' +
-      '<div style="font-size:13px;font-weight:600;letter-spacing:.02em;border-bottom:1.5px solid #111;padding-bottom:12px;display:flex;justify-content:space-between;align-items:baseline"><span>Chess</span><span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.45);font-weight:400">current ratings</span></div>' +
-      '<div style="display:flex;gap:56px;flex-wrap:wrap;margin-top:26px">' +
-        '<div><div style="font-family:\'Archivo\',sans-serif;font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1">1656</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.5);margin-top:6px">Classical</div></div>' +
-        '<div><div style="font-family:\'Archivo\',sans-serif;font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1">1367</div><div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.5);margin-top:6px">Blitz</div></div>' +
-      "</div>" +
-      '<div style="max-width:560px;margin-top:24px;font-family:\'Newsreader\',serif;font-size:18px;line-height:1.55;color:rgba(0,0,0,.72);font-weight:300">I play mostly classical — the long game, where there\'s time to read a position all the way through. Blitz is what\'s left when there isn\'t.</div>' +
-    "</div>" +
-
-    '<div style="margin-top:52px">' +
-      '<div style="font-size:13px;font-weight:600;letter-spacing:.02em;border-bottom:1.5px solid #111;padding-bottom:12px;display:flex;justify-content:space-between;align-items:baseline"><span>Jiu-Jitsu</span><span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:rgba(0,0,0,.45);font-weight:400">on the mats</span></div>' +
-      '<div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px">' +
-        '<div style="font-family:\'Archivo\',sans-serif;font-size:38px;font-weight:800;letter-spacing:-.02em">White belt</div>' +
-        '<div style="display:flex;gap:6px;align-items:center;background:#111;padding:10px 12px">' +
-          '<span style="width:6px;height:30px;background:#fff;display:block"></span>' +
-          '<span style="width:6px;height:30px;background:#fff;display:block"></span>' +
-          '<span style="width:6px;height:30px;background:#fff;display:block"></span>' +
-          '<span style="width:6px;height:30px;background:#e8500f;display:block"></span>' +
-        "</div>" +
-        '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.5)">4 stripes</span>' +
-      "</div>" +
-      '<div style="max-width:560px;margin-top:24px;font-family:\'Newsreader\',serif;font-size:18px;line-height:1.55;color:rgba(0,0,0,.72);font-weight:300">Four stripes on a white belt. The one hobby where being clever buys you nothing — you either know the position or you get tapped.</div>' +
+    '<div class="sec">' + secHd("Jiu-Jitsu", '<span class="aside">on the mats</span>') +
+      '<div class="belt"><b>White belt</b><div class="stripes" role="img" aria-label="Four stripes"><i></i><i></i><i></i><i></i></div><span class="label">4 stripes</span></div>' +
+      '<p class="note">Four stripes on a white belt. The one hobby where being clever buys you nothing — you either know the position or you get tapped.</p>' +
     "</div>" +
   "</main>";
 }
 
 function pageContact(){
-  function row(label, value, href, target, arrow, dl){
-    return '<a href="' + href + '"' + (target ? ' target="_blank" rel="noopener"' : "") + (dl ? " download" : "") + ' class="r-contact" data-h="opacity:.6" style="display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(0,0,0,.14)">' +
-      '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.45)">' + label + "</span>" +
-      '<span style="font-size:24px;font-weight:600;letter-spacing:-.01em">' + value + "</span>" +
-      '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;color:rgba(0,0,0,.4)">' + arrow + "</span></a>";
+  function row(label, value, href, external){
+    return '<a class="crow" href="' + href + '"' + (external ? ' target="_blank" rel="noopener"' : "") + ">" +
+      '<span class="label">' + label + "</span><b>" + value + "</b><i>" + (external ? "↗" : "→") + "</i></a>";
   }
-  return '' +
-  '<main style="padding:56px 40px;animation:fadeIn .5s ease both">' +
-    '<div style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,0,0,.45)">Contact</div>' +
-    '<div class="r-h1" style="font-family:\'Archivo\',sans-serif;font-size:72px;font-weight:800;letter-spacing:-.038em;line-height:.98;margin-top:16px;max-width:800px">Let\'s build<br>something.</div>' +
-    '<div style="max-width:520px;margin-top:24px;font-family:\'Newsreader\',serif;font-size:19px;line-height:1.55;color:rgba(0,0,0,.7);font-weight:300">Working on something in AI — or want to? I\'m always up for a good problem. The fastest way to reach me is email.</div>' +
-    '<div style="margin-top:44px;border-top:1.5px solid #111">' +
-      row("Email", "shuklautkarsh.u16@gmail.com", "mailto:shuklautkarsh.u16@gmail.com", false, "↗", false) +
-      row("LinkedIn", "in/utkarshcs", "https://www.linkedin.com/in/utkarshcs/", true, "↗", false) +
-      row("X", "@ushukkk", "https://x.com/ushukkk", true, "↗", false) +
-      row("GitHub", "github.com/ushukkla", "https://github.com/ushukkla", true, "↗", false) +
-      row("Résumé", "Request by email", RESUME_MAILTO, false, "→", false) +
+  return '<main id="main" tabindex="-1" class="page">' +
+    '<span class="label">Contact</span>' +
+    '<h1 class="h1" style="font-size:clamp(44px,6.4vw,72px);margin-top:16px">Let\'s build<br>something.</h1>' +
+    '<p class="lede" style="max-width:520px">Working on something in AI, or want to? I\'m always up for a good problem. The fastest way to reach me is email.</p>' +
+    '<div class="contact">' +
+      row("Email", EMAIL, "mailto:" + EMAIL, false) +
+      row("LinkedIn", "in/utkarshcs", URLS.linkedin, true) +
+      row("X", "@ushukkk", URLS.x, true) +
+      row("GitHub", "github.com/ushukkla", URLS.github, true) +
+      row("Résumé", "Request by email", RESUME_MAILTO, false) +
     "</div>" +
   "</main>";
 }
 
-/* ---------------- RENDER ---------------- */
-function currentMain(){
-  switch(state.page){
-    case "home": return pageHome();
-    case "work": return pageWork();
-    case "writing": return state.post ? pagePost() : pageWritingIndex();
-    case "books": return pageBooks();
-    case "photos": return pagePhotos();
-    case "interests": return pageInterests();
-    case "contact": return pageContact();
-    default: return pageHome();
+/* ---------------- THE RUN (home page mock-up) ---------------- */
+const run = { timers: [], io: null };
+function runStop(){
+  run.timers.forEach(clearTimeout);
+  run.timers = [];
+  if(run.io){ run.io.disconnect(); run.io = null; }
+}
+function runInit(){
+  const root = document.getElementById("run");
+  if(!root) return;
+  const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const bar = root.querySelector(".bar i");
+  let n = 0, phase = "idle";
+
+  function row(k){ return root.querySelector('[data-step="' + k + '"]'); }
+  function set(k, state, line){
+    const r = row(k);
+    r.setAttribute("data-state", state);
+    if(line != null) r.querySelector(".step-line").textContent = line;
   }
-}
+  function acts(k, on){ row(k).querySelectorAll(".step-acts button").forEach(function(b){ b.disabled = !on; }); }
+  function wait(ms, fn){ run.timers.push(setTimeout(fn, reduce ? 0 : ms)); }
 
-function bindHovers(root){
-  root.querySelectorAll("[data-h]").forEach(function(el){
-    const base = el.getAttribute("style") || "";
-    const hover = el.getAttribute("data-h");
-    el.addEventListener("mouseenter", function(){ el.setAttribute("style", base + ";" + hover); });
-    el.addEventListener("mouseleave", function(){ el.setAttribute("style", base); });
-  });
-}
-
-function render(){
-  const app = document.getElementById("app");
-  app.innerHTML =
-    '<div style="max-width:1120px;margin:0 auto;background:#f4f2ee;min-height:100vh;box-shadow:0 0 0 1px rgba(0,0,0,.06)">' +
-      navHTML() + currentMain() + footerHTML() +
-    "</div>";
-  bindHovers(app);
-  manageTimers();
-  if(state.page === "books") loadBookCovers();
-}
-
-function go(page){
-  state.page = page;
-  state.post = null;
-  window.scrollTo({ top: 0 });
-  render();
-}
-function openPost(id){
-  state.page = "writing";
-  state.post = id;
-  window.scrollTo({ top: 0 });
-  render();
-}
-
-/* ---------------- ROTATORS ---------------- */
-function updateLine(){
-  const el = document.getElementById("lineEl");
-  if(!el) return;
-  el.style.animation = "none";
-  el.offsetHeight; // reflow
-  el.textContent = DATA.lines[state.li];
-  el.style.animation = "triviaIn .6s ease both";
-}
-function updateTrivia(){
-  const light = document.getElementById("triviaLight");
-  const num = document.getElementById("triviaNum");
-  const cur = DATA.trivia[state.ti];
-  if(num) num.textContent = "№ " + cur.n;
-  if(!light) return;
-  light.style.animation = "none";
-  light.offsetHeight;
-  light.textContent = cur.t;
-  light.style.animation = "triviaIn .6s ease both";
-}
-function manageTimers(){
-  if(lineTimer){ clearInterval(lineTimer); lineTimer = null; }
-  if(triviaTimer){ clearInterval(triviaTimer); triviaTimer = null; }
-}
-
-/* ---------------- EVENTS ---------------- */
-document.getElementById("app").addEventListener("click", function(e){
-  const nav = e.target.closest("[data-nav]");
-  if(nav){ go(nav.getAttribute("data-nav")); return; }
-  const post = e.target.closest("[data-post]");
-  if(post){ openPost(post.getAttribute("data-post")); return; }
-  const action = e.target.closest("[data-action]");
-  if(action){
-    const act = action.getAttribute("data-action");
-    if(act === "backWriting"){ state.post = null; window.scrollTo({ top: 0 }); render(); return; }
-    if(act === "toggleMenu"){
-      const navEl = action.closest("nav");
-      if(navEl){ const open = navEl.classList.toggle("open"); action.setAttribute("aria-expanded", open ? "true" : "false"); }
+  function reset(){
+    run.timers.forEach(clearTimeout); run.timers = [];
+    STEPS.forEach(function(s){ set(s.key, s.key === "you" ? "done" : "pending", s.line); });
+    ["task", "gate", "reply"].forEach(function(k){ acts(k, false); });
+    bar.style.width = "0"; n = 0; phase = "idle";
+  }
+  function start(){
+    phase = "plan"; set("plan", "active");
+    wait(900, function(){
+      set("plan", "done"); set("tool", "active");
+      wait(1100, function(){ set("tool", "done", "14 requirements read."); phase = "task"; acts("task", true); tick(); });
+    });
+  }
+  function tick(){
+    if(phase !== "task") return;
+    n = reduce ? RUN_TOTAL : Math.min(RUN_TOTAL, n + 6);
+    bar.style.width = (n / RUN_TOTAL * 100) + "%";
+    set("task", "active", "Quality Agent is generating test cases: " + n + " of " + RUN_TOTAL);
+    if(n < RUN_TOTAL){ wait(170, tick); return; }
+    wait(350, function(){
+      acts("task", false);
+      set("task", "done", "Quality Agent generated " + RUN_TOTAL + " test cases.");
+      phase = "gate"; set("gate", "active"); acts("gate", true);
+    });
+  }
+  function end(reply){ set("reply", "done", reply); acts("reply", true); phase = "ended"; }
+  function decide(kind){
+    if(kind === "replay"){ reset(); start(); return; }
+    if(kind === "cancel" && phase === "task"){
+      run.timers.forEach(clearTimeout); run.timers = [];
+      acts("task", false);
+      set("task", "done", "Canceled over A2A at " + n + " of " + RUN_TOTAL + ". Quality Agent stopped.");
+      set("gate", "skipped", "Skipped. There is nothing to approve.");
+      set("save", "skipped", "Nothing saved.");
+      end("“Stopped. I didn't save anything.”");
       return;
     }
+    if(phase !== "gate") return;
+    acts("gate", false);
+    if(kind === "reject"){
+      set("gate", "done", "Rejected. Nothing will be written.");
+      set("save", "skipped", "Nothing saved.");
+      end("“Okay. I didn't save anything.”");
+      return;
+    }
+    phase = "save";
+    set("gate", "done", "Approved: save " + RUN_TOTAL + " test cases to the project.");
+    set("save", "active", "Saving, then checking what was written.");
+    wait(1000, function(){
+      set("save", "done", RUN_TOTAL + " of " + RUN_TOTAL + " saved. 0 dropped.");
+      end("“Saved " + RUN_TOTAL + " test cases to the project.”");
+    });
+  }
+
+  root.addEventListener("click", function(e){
+    const b = e.target.closest("[data-run]");
+    if(b) decide(b.getAttribute("data-run"));
+  });
+
+  if("IntersectionObserver" in window){
+    run.io = new IntersectionObserver(function(entries){
+      if(entries.some(function(en){ return en.isIntersecting; }) && phase === "idle"){
+        run.io.disconnect(); run.io = null; start();
+      }
+    }, { threshold: 0.3 });
+    run.io.observe(root);
+  } else { start(); }
+}
+
+/* ---------------- ROUTER ---------------- */
+const PAGES = ["home", "work", "writing", "books", "photos", "interests", "contact"];
+function parseRoute(){
+  let parts = [];
+  try { parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent); } catch(e){ parts = []; }
+  return { page: PAGES.indexOf(parts[0]) >= 0 ? parts[0] : "home", sub: parts[1] || null };
+}
+
+let firstRender = true;
+function render(){
+  runStop();
+  const app = document.getElementById("app");
+  const r = parseRoute();
+  const post = (r.page === "writing" && r.sub) ? POSTS.find(function(p){ return p.id === r.sub; }) : null;
+  let main;
+  switch(r.page){
+    case "work": main = pageWork(); break;
+    case "writing": main = post ? pagePost(post) : pageWritingIndex(); break;
+    case "books": main = pageBooks(); break;
+    case "photos": main = pagePhotos(); break;
+    case "interests": main = pageInterests(); break;
+    case "contact": main = pageContact(); break;
+    default: main = pageHome();
+  }
+  app.innerHTML = '<div class="sheet">' + navHTML(r) + main + footerHTML() + "</div>";
+  document.title = post ? post.title + " — Utkarsh Shukla" : TITLES[r.page];
+
+  const anchor = (r.page === "work" && r.sub) ? document.getElementById("co-" + r.sub) : null;
+  if(anchor) anchor.scrollIntoView({ behavior: "instant", block: "start" });
+  else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+  if(!firstRender){ const m = document.getElementById("main"); if(m) m.focus({ preventScroll: true }); }
+  firstRender = false;
+  if(r.page === "home") runInit();
+}
+
+document.getElementById("app").addEventListener("click", function(e){
+  const t = e.target.closest('[data-action="menu"]');
+  if(t){
+    const open = t.closest(".nav").classList.toggle("open");
+    t.setAttribute("aria-expanded", open ? "true" : "false");
+    return;
+  }
+  // tapping the link for the page you're already on doesn't fire hashchange, so close the menu here
+  if(e.target.closest(".nav-links a")){
+    const nav = document.querySelector(".nav.open");
+    if(nav) nav.classList.remove("open");
   }
 });
-
+// "Skip to content" must not be read as a route
+document.querySelector(".skip").addEventListener("click", function(e){
+  e.preventDefault();
+  const m = document.getElementById("main");
+  if(m){ m.focus(); m.scrollIntoView(); }
+});
+window.addEventListener("hashchange", render);
 render();
 </script>
 </body>
