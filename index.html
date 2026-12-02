@@ -121,6 +121,11 @@
   /* ---- home: hero ---- */
   .hero{display:grid;grid-template-columns:1.35fr .9fr;gap:48px;padding:56px var(--pad) 36px;align-items:start}
   .hero .label{margin-bottom:22px;display:block}
+  .stealth{display:block;max-width:33em;margin-top:40px;padding-top:16px;border-top:1.5px solid var(--ink)}
+  .stealth-k{display:block;font-family:var(--mono);font-size:12px;color:var(--acc-ink)}
+  .stealth-t{display:block;font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--ink);margin-top:8px}
+  .stealth-l{display:inline-block;font-size:13px;font-weight:600;margin-top:12px;border-bottom:1.5px solid currentColor;transition:color .15s}
+  .stealth:hover .stealth-l{color:var(--acc-ink)}
   .sheet:not(.static){display:flex;flex-direction:column}
   .sheet:not(.static)>main{flex:1 0 auto}
   main.home{display:flex;flex-direction:column;justify-content:center}
@@ -326,6 +331,7 @@
       <li><strong>Cortal Insight</strong>, Founding Engineer and Co-Founder, 2023 to 2024. Data-quality pipelines and RAG-based image-quality assessment for robotics data.</li>
       <li><strong>Visa</strong>, Senior Machine Learning Engineer, 2022 to 2023. Deep Authorization, fraud scoring in under 10 ms. Visa GPT, an internal RAG assistant shipped in three months.</li>
       <li><strong>Ascend AI</strong>, Founder, 2023 to present. A no-code platform for building AI assistants from your own data.</li>
+      <li><strong>LegalDesk</strong>, founder, in stealth. An AI desk for India's advocates: live eCourts sync, cause-list watch, Hindi to English translation of court orders, and an AI counsel grounded in each case file. <a href="https://legaldeskai.fly.dev/">legaldeskai.fly.dev</a></li>
       <li>Earlier: Opnbx.ai (Founding Engineer and CTO), Schnackel Engineers, Infosys, Coinally.</li>
     </ul>
 
@@ -348,6 +354,7 @@ const EMAIL = "shuklautkarsh.u16@gmail.com";
 /* Résumé by email. RESUME_ENDPOINT is the Google Apps Script web-app URL (see resume-mailer/Code.gs).
    While it is empty, the form opens the visitor's email app instead. */
 const RESUME_ENDPOINT = "";
+const LEGALDESK = "https://legaldeskai.fly.dev/";
 const URLS = {
   linkedin: "https://www.linkedin.com/in/utkarshcs/",
   x: "https://x.com/ushukkk",
@@ -712,6 +719,11 @@ function pageHome(){
         '<p class="lede">I\'m Utkarsh. I build the parts of AI that have to hold up after the demo: multi-agent platforms where agents hand work to each other, wait for a person before doing anything risky, and say so when something fails.</p>' +
         '<p class="lede">Before agents it was fraud models that decide in under ten milliseconds, and tools that let finance teams build pipelines in plain English. Seven years of it, at Tricentis, Walmart, Visa and two startups of my own. All of it is one bet: the machine takes the drudgery, the person keeps the deciding.</p>' +
         '<div class="btns"><a class="btn btn-solid" href="#/work">See the work</a><a class="btn" href="#/resume">Get my résumé</a></div>' +
+        '<a class="stealth" href="' + LEGALDESK + '" target="_blank" rel="noopener">' +
+          '<span class="stealth-k">Building now, in stealth</span>' +
+          '<span class="stealth-t">India\'s courts run on cause lists, eCourts and orders written in Hindi. I\'m building the AI desk that reads all three, so an advocate walks in knowing which court, which item, and what changed since the last hearing.</span>' +
+          '<span class="stealth-l">Take an early look at LegalDesk ↗</span>' +
+        "</a>" +
       "</div>" +
       '<div class="portrait"><img src="assets/portrait.jpg" alt="Utkarsh Shukla" width="820" height="1229"></div>' +
     "</section>" +
@@ -765,6 +777,14 @@ function pageWork(){
     '<div class="sec" style="margin-top:48px">' + secHd("Where I've built", '<span class="aside">latest first</span>') + companies + "</div>" +
 
     '<div class="sec">' + secHd("On my own", '<span class="aside">founder</span>') + "</div>" +
+    '<section class="dark" id="co-legaldesk" style="margin-top:20px;scroll-margin-top:72px">' +
+      '<div class="dark-k">Founder<br>Now, in stealth</div>' +
+      "<div><h3>LegalDesk</h3>" +
+        "<p>An AI desk for India\'s advocates. Add a case once and it follows every hearing, order and next date on eCourts. Before you leave home it has checked the day\'s cause lists across your courts. It translates Hindi court orders into English with the legal terms intact, and keeps an AI counsel beside every file, grounded in the case record and current on India\'s new criminal codes. Built for High Courts, district courts and tribunals.</p>" +
+        '<div class="tags"><span class="tag">eCourts sync</span><span class="tag">Cause-list watch</span><span class="tag">Hindi ⇄ English</span><span class="tag">Grounded AI counsel</span></div>' +
+        ext("Take an early look", LEGALDESK) +
+      "</div>" +
+    "</section>" +
     '<section class="dark" id="co-ascend" style="margin-top:20px;scroll-margin-top:72px">' +
       '<div class="dark-k">Founder<br>2023 to now</div>' +
       "<div><h3>Ascend AI</h3>" +
