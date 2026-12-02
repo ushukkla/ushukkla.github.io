@@ -121,11 +121,6 @@
   /* ---- home: hero ---- */
   .hero{display:grid;grid-template-columns:1.35fr .9fr;gap:48px;padding:56px var(--pad) 36px;align-items:start}
   .hero .label{margin-bottom:22px;display:block}
-  .stealth{display:block;max-width:33em;margin-top:40px;padding-top:16px;border-top:1.5px solid var(--ink)}
-  .stealth-k{display:block;font-family:var(--mono);font-size:12px;color:var(--acc-ink)}
-  .stealth-t{display:block;font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--ink);margin-top:8px}
-  .stealth-l{display:inline-block;font-size:13px;font-weight:600;margin-top:12px;border-bottom:1.5px solid currentColor;transition:color .15s}
-  .stealth:hover .stealth-l{color:var(--acc-ink)}
   .sheet:not(.static){display:flex;flex-direction:column}
   .sheet:not(.static)>main{flex:1 0 auto}
   main.home{display:flex;flex-direction:column;justify-content:center}
@@ -719,11 +714,6 @@ function pageHome(){
         '<p class="lede">I\'m Utkarsh. I build the parts of AI that have to hold up after the demo: multi-agent platforms where agents hand work to each other, wait for a person before doing anything risky, and say so when something fails.</p>' +
         '<p class="lede">Before agents it was fraud models that decide in under ten milliseconds, and tools that let finance teams build pipelines in plain English. Seven years of it, at Tricentis, Walmart, Visa and two startups of my own. All of it is one bet: the machine takes the drudgery, the person keeps the deciding.</p>' +
         '<div class="btns"><a class="btn btn-solid" href="#/work">See the work</a><a class="btn" href="#/resume">Get my résumé</a></div>' +
-        '<a class="stealth" href="' + LEGALDESK + '" target="_blank" rel="noopener">' +
-          '<span class="stealth-k">Building now, in stealth</span>' +
-          '<span class="stealth-t">India\'s courts run on cause lists, eCourts and orders written in Hindi. I\'m building the AI desk that reads all three, so an advocate walks in knowing which court, which item, and what changed since the last hearing.</span>' +
-          '<span class="stealth-l">Take an early look at LegalDesk ↗</span>' +
-        "</a>" +
       "</div>" +
       '<div class="portrait"><img src="assets/portrait.jpg" alt="Utkarsh Shukla" width="820" height="1229"></div>' +
     "</section>" +

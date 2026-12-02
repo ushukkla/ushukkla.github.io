@@ -16,6 +16,8 @@ Served by GitHub Pages at https://utkarshs.com (see `CNAME`).
 
 ## Editing
 
+The home page is the introduction only (headline, two short paragraphs, two buttons, portrait). Keep it that way: new work, projects and announcements go on the Work page.
+
 All copy lives in the constants near the top of the `<script>` in `index.html`:
 `COMPANIES`, `SIDE_PROJECTS`, `ACHIEVEMENTS`, `SKILLS`, `POSTS`, `BOOKS`.
 The block inside `<div id="app">` is a plain-HTML summary for search engines, link previews and
