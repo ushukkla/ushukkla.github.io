@@ -121,35 +121,17 @@
   /* ---- home: hero ---- */
   .hero{display:grid;grid-template-columns:1.35fr .9fr;gap:48px;padding:56px var(--pad) 36px;align-items:start}
   .hero .label{margin-bottom:22px;display:block}
+  .sheet:not(.static){display:flex;flex-direction:column}
+  .sheet:not(.static)>main{flex:1 0 auto}
+  main.home{display:flex;flex-direction:column;justify-content:center}
   .portrait{width:100%;height:404px;overflow:hidden;background:#e4e1da}
   .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.02)}
 
-  /* ---- home: ledger ---- */
-  .lrow{display:grid;grid-template-columns:300px 1fr 96px;gap:28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule)}
-  .lfig{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1;white-space:nowrap}
-  .lwhat{font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--soft);max-width:36em}
-  .lwhat b{font-family:var(--sans);font-weight:600;font-size:15.5px;color:var(--ink)}
-  .lat{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
-  .lat:hover{color:var(--acc-ink);text-decoration:underline}
-  .lnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.5}
-
-  /* ---- home: selected work, principles, credentials, closing ---- */
-  .feat{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule)}
-  .feat-t{font-size:22px;font-weight:600;letter-spacing:-.01em;transition:color .15s}
-  .feat:hover .feat-t{color:var(--acc-ink)}
-  .feat-s{display:block;font-size:14px;line-height:1.45;color:var(--muted);margin-top:4px;max-width:62ch}
-  .feat-tag{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
-  .prin{padding:22px 0;border-bottom:1px solid var(--rule)}
-  .prin h3{font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.02em}
-  .prin p{font-family:var(--serif);font-size:16.5px;line-height:1.55;color:var(--soft);margin-top:8px;max-width:44ch}
   .ach{display:grid;grid-template-columns:14px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:start}
   .ach i{width:9px;height:9px;background:var(--acc);margin-top:7px;display:block}
   .ach b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
   .ach span{display:block;font-family:var(--serif);font-size:15.5px;line-height:1.45;color:var(--soft);margin-top:2px}
-  .closing{padding:56px var(--pad) 60px;border-top:1.5px solid var(--ink)}
-  .closing h2{font-family:var(--display);font-size:46px;font-weight:800;letter-spacing:-.035em;line-height:1;max-width:15em}
-  .closing p{font-family:var(--serif);font-size:19px;line-height:1.55;font-weight:300;color:var(--soft);margin-top:16px;max-width:33em}
 
   /* ---- work ---- */
   .co{padding:40px 0;border-bottom:1px solid var(--rule);scroll-margin-top:72px}
@@ -275,15 +257,12 @@
     .h1-sm{font-size:46px}
     .hero{gap:32px;padding-top:44px}
     .portrait{height:340px}
-    .lrow{grid-template-columns:250px 1fr 80px;gap:22px}
-    .lfig{font-size:29px}
     .co-body{margin-left:0}
     .slices{grid-template-columns:1fr 1fr}
     .slice:nth-child(2){border-right:0}
     .slice:nth-child(-n+2){border-bottom:1px solid var(--rule)}
     .books{grid-template-columns:repeat(3,1fr)}
     .dark{padding:32px 30px;gap:26px}
-    .closing h2{font-size:38px}
   }
   /* ---- phone ---- */
   @media (max-width:760px){
@@ -301,12 +280,7 @@
     .portrait{height:300px}
     .h1{font-size:44px}
     .h1-sm{font-size:38px}
-    .lrow{grid-template-columns:1fr;gap:6px;padding:18px 0}
-    .lat{text-align:left}
-    .closing h2{font-size:32px}
-    .feat-tag{display:none}
     .two{grid-template-columns:1fr}
-    .closing{padding:40px var(--pad) 44px}
     .co-hd{grid-template-columns:1fr;gap:14px}
     .proj-grid{grid-template-columns:1fr}
     .slices{grid-template-columns:1fr}
@@ -341,7 +315,7 @@
 
     <h2>Experience</h2>
     <ul>
-      <li><strong>Tricentis</strong>, Senior AI Engineer, 2026 to present. Core parts of the multi-agent platform behind Tricentis AI Chat, in Python with LangGraph, MCP and A2A. 100+ merged pull requests across 10+ services. Moved the chatbot to a v2 Deep Agents design (MCP tools, composite tools, A2A sub-agents, human approval), led the Quality Agent V3 delegation, built the Tosca Agent client layer, fixed silent data-loss bugs, and built evaluation for AI-generated test cases.</li>
+      <li><strong>Tricentis</strong>, Senior Software Engineer, AI, 2026 to present. Agents for Tricentis AI products in Python with LangGraph, Strands, MCP and A2A. Re-architected the AI Chat agent on Deep Agents (MCP tools, A2A sub-agents, human approval, background tasks), owned the Quality Agent V3 migration, built the Tosca Agent client layer, and now owns the defect-readiness evaluator (81% to 85–90% accuracy over ten releases) and test-case readiness checks. 85+ merged pull requests across 12 repositories.</li>
       <li><strong>Walmart</strong>, Senior Machine Learning Engineer, 2024 to 2026. Touchless, a text-to-workflow GenAI platform that cut authoring time 80%. An MCP-orchestrated multi-agent monitoring system. Anomaly detection on the month-end close worth $15M a month. Text-to-SQL for finance leadership.</li>
       <li><strong>Cortal Insight</strong>, Founding Engineer and Co-Founder, 2023 to 2024. Data-quality pipelines and RAG-based image-quality assessment for robotics data.</li>
       <li><strong>Visa</strong>, Senior Machine Learning Engineer, 2022 to 2023. Deep Authorization, fraud scoring in under 10 ms. Visa GPT, an internal RAG assistant shipped in three months.</li>
@@ -356,7 +330,7 @@
     <p>M.S., AI and Robotics (thesis), University at Buffalo, SUNY, 2019 to 2021. B.Tech, Computer Science, AKTU, India, 2014 to 2018.</p>
 
     <h2>Contact</h2>
-    <p><a href="mailto:shuklautkarsh.u16@gmail.com">shuklautkarsh.u16@gmail.com</a> · <a href="https://www.linkedin.com/in/utkarshcs/">LinkedIn</a> · <a href="https://github.com/ushukkla">GitHub</a> · <a href="https://x.com/ushukkk">X</a></p>
+    <p><a href="mailto:shuklautkarsh.u16@gmail.com">shuklautkarsh.u16@gmail.com</a> · <a href="https://www.linkedin.com/in/utkarshcs/">LinkedIn</a> · <a href="https://github.com/ushukkla">GitHub</a> · <a href="https://x.com/ushukkk">X</a> · <a href="Utkarsh_Shukla_Resume.pdf">Résumé (PDF)</a></p>
   </div>
 </div>
 
@@ -365,9 +339,7 @@
 
 /* ---------------- LINKS ---------------- */
 const EMAIL = "shuklautkarsh.u16@gmail.com";
-const RESUME_MAILTO = "mailto:" + EMAIL + "?subject=" +
-  encodeURIComponent("Résumé request") + "&body=" +
-  encodeURIComponent("Hi Utkarsh,\n\nI'd like a copy of your résumé. Could you send it to this email address?\n\nThanks,");
+const RESUME = "Utkarsh_Shukla_Resume.pdf";
 const URLS = {
   linkedin: "https://www.linkedin.com/in/utkarshcs/",
   x: "https://x.com/ushukkk",
@@ -396,30 +368,13 @@ const TITLES = {
   contact: "Contact — Utkarsh Shukla",
 };
 
-/* Home: the short version. A row with `href` links to a public source; the rest are internal figures. */
-const LEDGER = [
-  { at: "Visa", id: "visa", fig: "<10 ms", lead: "to score a transaction for fraud.", rest: "Deep Authorization at Visa. The company reported blocking $40B in fraudulent activity in fiscal 2023, while I was there.", src: "Visa's announcement", href: URLS.visaPR },
-  { at: "Walmart", id: "walmart", fig: "$15M / month", lead: "saved on Walmart's month-end close.", rest: "Anomaly detection for the Omni Allocation Engine, catching month-over-month errors people were missing." },
-  { at: "Tricentis", id: "tricentis", fig: "100+ PRs", lead: "merged across 10+ services", rest: "on the multi-agent platform behind Tricentis's AI Chat, since April 2026." },
-  { at: "Walmart", id: "walmart", fig: "−80%", lead: "off the time to author a finance workflow.", rest: "Touchless, Walmart's text-to-workflow platform." },
-  { at: "Walmart", id: "walmart", fig: "Weeks → minutes", lead: "for a finance analytics answer.", rest: "Text-to-SQL that also explains, in plain language, what the query did." },
-  { at: "Visa", id: "visa", fig: "3 months", lead: "from start to launch for Visa GPT,", rest: "an internal RAG assistant that raised employee productivity 13%." },
-];
-
-const PRINCIPLES = [
-  { t: "Design doc before the diff.", d: "The chat platform's v2 landed as four slices. Each one had its own design doc, reviewed by staff engineers." },
-  { t: "Small slices, behind flags.", d: "Changes go out behind feature flags and old clients keep working. Quality Agent V3 shipped without breaking V1 or V2." },
-  { t: "No silent failures.", d: "If the system drops something, the user hears about it. I've chased a delivery bug where only 12 of 108 results arrived, memory crashes in a sandboxed parser, and saves a firewall was eating." },
-  { t: "Measure, then claim.", d: "A labelled dataset and a baseline come first. “Better” has to be a number." },
-];
-
 const COMPANIES = [
   { id: "tricentis", logo: "Logos/dsTtT9sD_400x400.png", bg: "#0E8F5E", fg: "#fff", mono: "T", name: "Tricentis",
-    meta: "Senior AI Engineer · 2026–present · Austin, TX",
-    blurb: "Tricentis makes the tools enterprises test their software with. I build core parts of the multi-agent platform behind its AI Chat, in Python with LangGraph, MCP and A2A. 100+ merged pull requests across 10+ services so far.",
+    meta: "Senior Software Engineer, AI · 2026–present · Austin, TX",
+    blurb: "Tricentis makes the tools enterprises use to test their software. I build the agents inside its AI products, in Python on LangGraph, Strands, MCP and A2A. Until October 2026 I rebuilt the agent behind AI Chat. Since then I've owned the checks that decide whether a defect or a generated test case is ready to automate. So far: 85+ merged pull requests across 12 repositories, and 50+ design docs, RFCs and test reports.",
     lead: {
       name: "AI Chat v2: the deep-agent rebuild",
-      what: "Moved the production chatbot to a modular Deep Agents design. Agents hand work to each other over A2A and reach tools over MCP. Risky actions wait for a human, and long jobs run in the background with live progress in the UI. Delivered in four reviewed slices, each with its own design doc.",
+      what: "Re-architected the production AI Chat agent on LangGraph Deep Agents. Agents hand work to each other over A2A and reach tools over MCP. Risky actions wait for a person, and long jobs run in the background with live progress in the UI. Shipped in four reviewed slices, each with its own design doc, and checked against an 841-test parity suite so nothing the old agent did was lost.",
       intro: "The chat agent is a LangGraph deep agent. It plans the job, then reaches for:",
       slices: [
         { t: "MCP tools", d: "The agent's tools, served over the Model Context Protocol." },
@@ -427,16 +382,16 @@ const COMPANIES = [
         { t: "A2A sub-agents", d: "Specialist agents the chat agent delegates to, agent to agent." },
         { t: "Human approval", d: "Risky actions pause until a person says yes." },
       ],
-      base: "Underneath all four: durable background A2A tasks, with live progress in the UI.",
+      base: "Underneath all four: durable background A2A tasks, and agent middleware for moderation, chat history and usage checks.",
     },
     projects: [
-      { name: "Quality Agent V3 delegation", what: "Led the move of test-case generation out of the chatbot and into its own agent: structured A2A skills, task-lifecycle ownership, review steps and cancellation. Rolled out without breaking V1 or V2 clients, then worked with the harness team on moving the agent onto the new agent architecture.", tags: ["A2A skills", "Task lifecycle", "Cancellation"], metric: "V1 / V2 unbroken" },
-      { name: "Tosca Agent client layer", what: "Built the client layer of the Tosca Agent: per-session MCP and A2A client registries, a LangGraph deep agent, and the A2A agent card other agents discover it by. Designed as a standard, reusable agent framework any Tricentis product can adopt.", tags: ["Agent card", "Per-session clients", "Framework"], metric: "" },
-      { name: "Silent-failure fixes", what: "Tracked down production failures nobody was being told about. A delivery bug meant only 12 of 108 generated test cases reached the customer. The sandboxed attachment parser kept running out of memory until I replaced MarkItDown and onnxruntime with pypdf. Attachments were silently truncated, saves were blocked by a firewall, custom-field formats didn't match. Each one now tells the user what happened.", tags: ["Root cause", "Data loss", "Sandboxing"], metric: "12 of 108 → fixed" },
-      { name: "Asset readiness scoring", what: "Owned the Asset Scoring platform and wrote the Agent Score RFC. Built the AI check for whether a qTest defect is ready to automate, with its skill instructions, tests and defect-context handling. It runs as a skill on two agent harnesses, one built on Strands, so the requirement-to-automation journey had a backup path when it was demoed.", tags: ["RFC", "LLM evaluator", "Strands"], metric: "" },
-      { name: "Evals for generated test cases", what: "Built the evaluation setup for AI-generated test cases: a labelled readiness dataset, a baseline measurement and pass-rate telemetry. Quality is a tracked number instead of an impression.", tags: ["Labelled dataset", "Baseline", "Pass-rate telemetry"], metric: "" },
-      { name: "Bulk editing from chat", what: "Users edit many test cases in one message, including qTest Type, Priority and Status. The reply only confirms edits that really happened.", tags: ["Tool calling", "Verified writes"], metric: "" },
-      { name: "Hardening and rollout", what: "Added product-security prompt hardening to the chat moderator, scoped tools per agent to cut latency, and shipped behind LaunchDarkly flags. Each change went out with a design doc reviewed by staff engineers.", tags: ["Guardrails", "Tool scoping", "Feature flags"], metric: "" },
+      { name: "Defect readiness evaluator", what: "An agent skill in AI Chat that reads a defect and says whether it is clear enough to become a regression test, and if not, what to add. It runs on a Strands-based orchestrator. I built the eval harness behind it: a labelled set of real defects, three runs per defect to catch inconsistent verdicts, and a score for every release. Accuracy went from 81% to 85–90% over ten releases, and it is now in alpha with design partners.", tags: ["Agent skill", "Strands", "Eval harness"], metric: "81% → 85–90%" },
+      { name: "Test-case readiness", what: "I own this epic. A background agent loop checks every generated test case against a shared criteria catalog, regenerates the ones that fail, flags what still fails, and logs pass rate and token cost per case. I also wrote the RFC on how requirements and defects get scored.", tags: ["Agent loop", "Criteria catalog", "Cost telemetry"], metric: "" },
+      { name: "Quality Agent V3 migration", what: "Owned the epic that moved test-case generation out of the chatbot and into Quality Agent V3. The chatbot became an A2A client that delegates through structured skills, with human review, protocol-level task cancellation and hardened MCP timeouts. Rolled out without breaking existing clients.", tags: ["A2A skills", "Human review", "Cancellation"], metric: "" },
+      { name: "Tosca Agent client layer", what: "Built the client layer of the Tosca Agent: per-session MCP and A2A client registries, a deep-agent graph, and the A2A agent card other agents find it by. It became the reusable agent pattern for other Tricentis products.", tags: ["Agent card", "Per-session clients", "Reusable pattern"], metric: "" },
+      { name: "Silent-failure fixes", what: "Tracked down production failures nobody was being told about. 108 test cases were generated but only 12 reached the customer, and I traced where they were lost. Attachment parsing kept running out of memory on Linux until I replaced MarkItDown and onnxruntime with pypdf. Long attachments were cut off without a word, firewall blocks surfaced as cryptic errors, and a dropped required field stopped one customer from saving at all. I found the cause of each, and users now hear about what used to fail silently.", tags: ["Root cause", "Data loss", "Memory"], metric: "" },
+      { name: "Saving and bulk editing from chat", what: "Users pick where generated test cases are saved and are told the folder they landed in. One message can edit many test cases, including qTest Type, Priority and Status, and the reply only confirms edits that really happened. Anything that writes waits for a person to approve it.", tags: ["Tool calling", "Verified writes", "Human approval"], metric: "" },
+      { name: "Hardening and rollout", what: "Built a three-tier prompt-injection moderation pipeline with Product Security, cut each agent's tools down to the ones scoped for it, and shipped behaviour changes behind LaunchDarkly flags in small, single-ticket pull requests, each with a design doc.", tags: ["Prompt-injection defense", "Tool scoping", "Feature flags"], metric: "" },
     ] },
   { id: "walmart", logo: "Logos/free-walmart-logo-symbol-blue-circle-round-icon-25629-thumb.png", bg: "#0071CE", fg: "#FFC220", mono: "W", name: "Walmart",
     meta: "Senior Machine Learning Engineer · 2024–2026 · Bentonville, AR",
@@ -512,8 +467,8 @@ const ACHIEVEMENTS = [
 ];
 
 const SKILLS = [
-  { group: "Agents", items: "LangGraph, Deep Agents, MCP (Model Context Protocol), A2A (Agent2Agent), Strands Agents, multi-agent orchestration, human-in-the-loop approvals, durable background tasks, async and parallel tool calling, per-agent tool scoping, structured outputs, guardrails and prompt hardening" },
-  { group: "Evals / Rollout", items: "Labelled datasets, baselines, pass-rate telemetry, LLM-as-judge, RAGAs, LangSmith, A/B experimentation, feature-flagged rollouts (LaunchDarkly), design docs and RFCs" },
+  { group: "Agents", items: "LangGraph, Deep Agents, LangChain middleware, MCP (Model Context Protocol), A2A (Agent2Agent), Strands Agents, agent skills, multi-agent orchestration, human-in-the-loop approvals, durable background tasks, context engineering, per-agent tool scoping, structured outputs, guardrails and prompt-injection defense" },
+  { group: "Evals / Rollout", items: "Eval harnesses, labelled datasets, multi-run consistency checks, baselines, pass-rate and token-cost telemetry, parity and regression suites, LLM-as-judge, RAGAs, LangSmith, A/B experimentation, feature-flagged rollouts (LaunchDarkly), design docs and RFCs" },
   { group: "GenAI", items: "RAG, text-to-SQL, LangChain, LlamaIndex, LoRA / PEFT fine-tuning, prompt engineering, embeddings and semantic search" },
   { group: "Models / APIs", items: "Claude (Anthropic API), OpenAI (GPT-4o), Gemini / Vertex AI, Hugging Face Transformers, LLM gateways" },
   { group: "ML", items: "PyTorch, JAX, anomaly detection, time-series forecasting, ranking and recommendation, computer vision, optimization (linear programming)" },
@@ -727,8 +682,8 @@ function navHTML(route){
   return '<header class="nav">' +
     '<a class="brand" href="#/">Utkarsh Shukla</a>' +
     '<nav class="nav-links" id="navlinks" aria-label="Primary">' + links +
-      '<a class="only-mobile" href="' + RESUME_MAILTO + '">Request résumé</a></nav>' +
-    '<a class="nav-cta" href="' + RESUME_MAILTO + '">Request résumé</a>' +
+      '<a class="only-mobile" href="' + RESUME + '" target="_blank" rel="noopener">Résumé</a></nav>' +
+    '<a class="nav-cta" href="' + RESUME + '" target="_blank" rel="noopener">Résumé</a>' +
     '<button class="nav-toggle" type="button" data-action="menu" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>' +
   "</header>";
 }
@@ -754,51 +709,16 @@ function achHTML(){
 }
 
 function pageHome(){
-  const ledger = LEDGER.map(function(r){
-    return '<div class="lrow"><div class="lfig">' + esc(r.fig) + "</div>" +
-      '<div class="lwhat"><b>' + esc(r.lead) + "</b> " + esc(r.rest) + (r.href ? " " + ext(r.src, r.href) : "") + "</div>" +
-      '<a class="lat" href="#/work/' + r.id + '">' + esc(r.at) + "</a></div>";
-  }).join("");
-
-  const principles = PRINCIPLES.map(function(p){
-    return '<div class="prin"><h3>' + esc(p.t) + "</h3><p>" + esc(p.d) + "</p></div>";
-  }).join("");
-
-  const writing = POSTS.map(function(p){
-    return '<a class="feat" href="#/writing/' + p.id + '"><span><span class="feat-t">' + esc(p.title) + '</span><span class="feat-s">' + esc(p.excerpt) + "</span></span>" +
-      '<span class="feat-tag">' + esc(p.read) + "</span></a>";
-  }).join("");
-
-  return '<main id="main" tabindex="-1">' +
+  return '<main id="main" tabindex="-1" class="home">' +
     '<section class="hero">' +
       "<div>" +
         '<span class="label">Senior AI Engineer at Tricentis, in Austin, Texas</span>' +
         '<h1 class="h1">I make AI that actually ships.</h1>' +
         '<p class="lede">I\'m Utkarsh. I build the parts of AI that have to hold up after the demo: multi-agent platforms where agents hand work to each other, wait for a person before doing anything risky, and say so when something fails.</p>' +
         '<p class="lede">Before agents it was fraud models that decide in under ten milliseconds, and tools that let finance teams build pipelines in plain English. Seven years of it, at Tricentis, Walmart, Visa and two startups of my own. All of it is one bet: the machine takes the drudgery, the person keeps the deciding.</p>' +
-        '<div class="btns"><a class="btn btn-solid" href="#/work">See the work</a><a class="btn" href="#/contact">Get in touch</a></div>' +
+        '<div class="btns"><a class="btn btn-solid" href="#/work">See the work</a><a class="btn" href="' + RESUME + '" target="_blank" rel="noopener">Résumé (PDF)</a></div>' +
       "</div>" +
       '<div class="portrait"><img src="assets/portrait.jpg" alt="Utkarsh Shukla" width="820" height="1229"></div>' +
-    "</section>" +
-
-    '<section class="pad">' +
-      secHd("The short version", '<a class="aside" href="#/work">All work</a>') + ledger +
-      '<p class="lnote">Figures without a link are internal numbers from my time on each team.</p>' +
-    "</section>" +
-
-    '<section class="pad">' +
-      secHd("How I work") + '<div class="two">' + principles + "</div>" +
-    "</section>" +
-
-    '<section class="pad">' +
-      secHd("Writing", '<a class="aside" href="#/writing">All essays</a>') + writing +
-    "</section>" +
-
-    '<section class="closing">' +
-      "<h2>Got an agent that works in the demo and not in production?</h2>" +
-      "<p>That's the work I like most. Tell me what it's doing and I'll tell you where I'd look first.</p>" +
-      '<div class="btns"><a class="btn btn-solid" href="mailto:' + EMAIL + '">Email me</a>' +
-        '<a class="btn" href="' + URLS.linkedin + '" target="_blank" rel="noopener">LinkedIn</a></div>' +
     "</section>" +
   "</main>";
 }
@@ -871,9 +791,8 @@ function pageWork(){
     '<div class="sec">' + secHd("Along the way") + '<div class="two">' + achHTML() + "</div></div>" +
 
     '<div class="btns" style="margin-top:44px;align-items:center">' +
-      '<a class="btn btn-solid" href="' + RESUME_MAILTO + '">Request the résumé by email</a>' +
+      '<a class="btn btn-solid" href="' + RESUME + '" target="_blank" rel="noopener">Download the résumé (PDF)</a>' +
       '<a class="btn" href="#/contact">Get in touch</a>' +
-      '<span class="label">Sent on request, not posted publicly.</span>' +
     "</div>" +
   "</main>";
 }
@@ -983,7 +902,7 @@ function pageContact(){
       row("LinkedIn", "in/utkarshcs", URLS.linkedin, true) +
       row("X", "@ushukkk", URLS.x, true) +
       row("GitHub", "github.com/ushukkla", URLS.github, true) +
-      row("Résumé", "Request by email", RESUME_MAILTO, false) +
+      row("Résumé", "Download the PDF", RESUME, true) +
     "</div>" +
   "</main>";
 }

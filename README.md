@@ -9,6 +9,7 @@ Served by GitHub Pages at https://utkarshs.com (see `CNAME`).
 - `404.html` — shown by GitHub Pages for unknown paths
 - `favicon.svg`, `apple-touch-icon.png` — browser and home-screen icons
 - `og.png` — the 1200×630 image shown when the link is shared (LinkedIn, Slack, iMessage, X)
+- `Utkarsh_Shukla_Resume.pdf` — the résumé linked from the nav, Work and Contact pages
 - `assets/portrait.jpg` — hero portrait
 - `Logos/` — employer logos on the Work page
 - `Books/covers/` — bookshelf covers (520px wide JPEGs)
@@ -17,13 +18,13 @@ Served by GitHub Pages at https://utkarshs.com (see `CNAME`).
 ## Editing
 
 All copy lives in the constants near the top of the `<script>` in `index.html`:
-`LEDGER`, `STEPS`, `PRINCIPLES`, `COMPANIES`, `SIDE_PROJECTS`, `ACHIEVEMENTS`, `SKILLS`, `POSTS`, `BOOKS`, `PHOTOS`.
+`COMPANIES`, `SIDE_PROJECTS`, `ACHIEVEMENTS`, `SKILLS`, `POSTS`, `BOOKS`, `PHOTOS`.
 The block inside `<div id="app">` is a plain-HTML summary for search engines, link previews and
 visitors without JavaScript. If you change your title, employer or headline numbers, change them there too.
 
 Pages are hash routes, so every page and essay has its own link:
 `/#/work`, `/#/work/tricentis`, `/#/writing/who-is-flying-the-plane`, `/#/books`, and so on.
 
-The résumé is sent on request (the "Request résumé" links open an email) and is not stored in this repository.
+The résumé is `Utkarsh_Shukla_Resume.pdf`. To update it, replace that file and keep the name, so every "Résumé" link on the site keeps working.
 
 Before adding photos, strip their metadata. Phone photos carry GPS coordinates.
