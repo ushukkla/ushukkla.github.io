@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Utkarsh Shukla — Senior AI Engineer</title>
-<meta name="description" content="Utkarsh Shukla is a Senior AI Engineer in Austin, TX. Multi-agent platforms at Tricentis; GenAI and real-time ML shipped at Walmart and Visa.">
+<meta name="description" content="Utkarsh Shukla, senior AI engineer, 7 years. Builds agents that run in production and the evals that decide when they ship: MCP tool layers, sub-agent delegation, human approval gates, multi-run eval harnesses. Austin, TX; relocating to SF or NYC.">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-40P63Z5EN9"></script>
 <script>
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Utkarsh Shukla">
 <meta property="og:title" content="Utkarsh Shukla — I make AI that actually ships.">
-<meta property="og:description" content="Senior AI Engineer. Multi-agent platforms at Tricentis, GenAI for Walmart finance, fraud scoring in under 10 ms at Visa.">
+<meta property="og:description" content="Senior AI engineer, 7 years. I build agents that run in production and the evals that decide when they ship: MCP tool layers, sub-agent delegation, human approval gates, multi-run eval harnesses.">
 <meta property="og:url" content="https://utkarshs.com/">
 <meta property="og:image" content="https://utkarshs.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -227,7 +227,12 @@
   .stripes i:last-child{background:var(--acc)}
   .note{font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--soft);font-weight:300;max-width:560px;margin-top:24px}
   .contact{margin-top:44px;border-top:1.5px solid var(--ink)}
-  .rform{margin-top:40px;max-width:600px}
+  .rform{margin-top:48px;max-width:600px;padding-top:24px;border-top:1px solid var(--rule)}
+  .featured{margin-top:44px;border:1.5px solid var(--ink);background:var(--card);padding:28px 32px 26px}
+  .featured-k{display:block;font-family:var(--mono);font-size:12px;color:var(--acc-ink)}
+  .featured h2{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.08;margin-top:10px}
+  .featured p{font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--soft);margin-top:10px;max-width:56ch}
+  .featured-links{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:14px;font-weight:600}
   .rform label{display:block;font-size:13px;font-weight:600;margin-bottom:10px}
   .rrow{display:flex;gap:12px;flex-wrap:wrap}
   .rrow input{flex:1 1 260px;min-width:0;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:0}
@@ -273,6 +278,8 @@
   }
   /* ---- phone ---- */
   @media (max-width:760px){
+    .featured{padding:22px 20px 20px}
+    .featured h2{font-size:25px}
     :root{--pad:22px}
     .nav{padding:11px 20px;gap:12px}
     .nav-toggle{display:inline-flex;margin-left:auto}
@@ -316,8 +323,9 @@
 <div id="app">
   <div class="sheet static" id="main">
     <h1>Utkarsh Shukla</h1>
-    <p>Senior AI Engineer at Tricentis, in Austin, Texas. I make AI that actually ships.</p>
-    <p>I build the parts of AI that have to hold up after the demo: multi-agent platforms where agents hand work to each other, wait for a person before doing anything risky, and say so when something fails. Before agents it was fraud models that decide in under ten milliseconds and tools that let finance teams build pipelines in plain English. Seven years of it, at Tricentis, Walmart, Visa and two startups of my own.</p>
+    <p>Senior AI Engineer at Tricentis, in Austin, Texas. Relocating to SF or NYC. I make AI that actually ships.</p>
+    <p>Senior AI engineer, 7 years. I build agents that run in production and the evals that decide when they ship: MCP tool layers, sub-agent delegation, human approval gates, multi-run eval harnesses. Two-time technical founder. Before agents: sub-10 ms fraud scoring at Visa and GenAI platforms for Walmart finance.</p>
+    <p><a href="Utkarsh_Shukla_Resume.pdf">Résumé (PDF)</a></p>
 
     <h2>Experience</h2>
     <ul>
@@ -337,7 +345,7 @@
     <p>M.S., AI and Robotics (thesis), University at Buffalo, SUNY, 2019 to 2021. B.Tech, Computer Science, AKTU, India, 2014 to 2018.</p>
 
     <h2>Contact</h2>
-    <p><a href="mailto:shuklautkarsh.u16@gmail.com">shuklautkarsh.u16@gmail.com</a> · <a href="https://www.linkedin.com/in/utkarshcs/">LinkedIn</a> · <a href="https://github.com/ushukkla">GitHub</a> · <a href="https://x.com/ushukkk">X</a> · Résumé on request by email</p>
+    <p><a href="mailto:shuklautkarsh.u16@gmail.com">shuklautkarsh.u16@gmail.com</a> · <a href="https://www.linkedin.com/in/utkarshcs/">LinkedIn</a> · <a href="https://github.com/ushukkla">GitHub</a> · <a href="https://x.com/ushukkk">X</a> · <a href="Utkarsh_Shukla_Resume.pdf">Résumé (PDF)</a></p>
   </div>
 </div>
 
@@ -350,6 +358,8 @@ const EMAIL = "shuklautkarsh.u16@gmail.com";
    While it is empty, the form opens the visitor's email app instead. */
 const RESUME_ENDPOINT = "";
 const LEGALDESK = "https://legaldeskai.fly.dev/";
+/* Web copy of the résumé (phone number removed), in the repo root. The nav opens it directly. */
+const RESUME_PDF = "Utkarsh_Shukla_Resume.pdf";
 const URLS = {
   linkedin: "https://www.linkedin.com/in/utkarshcs/",
   x: "https://x.com/ushukkk",
@@ -476,7 +486,7 @@ const ACHIEVEMENTS = [
 ];
 
 const SKILLS = [
-  { group: "Agents", items: "LangGraph, Deep Agents, LangChain middleware, MCP (Model Context Protocol), A2A (Agent2Agent), Strands Agents, agent skills, multi-agent orchestration, human-in-the-loop approvals, durable background tasks, context engineering, per-agent tool scoping, structured outputs, guardrails and prompt-injection defense" },
+  { group: "Agents", items: "Tool-calling agent loops, sub-agent delegation, human approval gates, durable background tasks, context management, MCP, A2A, LangGraph / Deep Agents, Strands" },
   { group: "Evals / Rollout", items: "Eval harnesses, labelled datasets, multi-run consistency checks, baselines, pass-rate and token-cost telemetry, parity and regression suites, LLM-as-judge, RAGAs, LangSmith, A/B experimentation, feature-flagged rollouts (LaunchDarkly), design docs and RFCs" },
   { group: "GenAI", items: "RAG, text-to-SQL, LangChain, LlamaIndex, LoRA / PEFT fine-tuning, prompt engineering, embeddings and semantic search" },
   { group: "Models / APIs", items: "Claude (Anthropic API), OpenAI (GPT-4o), Gemini / Vertex AI, Hugging Face Transformers, LLM gateways" },
@@ -485,8 +495,22 @@ const SKILLS = [
   { group: "Languages", items: "Python, C++, C" },
 ];
 
-/* Essays and bookshelf. */
+/* Open-source build featured at the top of the Work page. Nothing renders while this is null,
+   so a half-finished card never ships. When every field is real, replace null with:
+   {
+     name: "[FILL: PROJECT NAME]",
+     finding: "[FILL: FINDING, one line]",
+     github: "[FILL: GITHUB URL]",
+     writeup: "[FILL: WRITE-UP URL]",
+   }
+*/
+const FEATURED_BUILD = null;
+
+/* Essays and bookshelf. A post with draft: true is left out everywhere until the flag is removed. */
 const POSTS = [
+    { id: "agent-eval-harness", draft: true, title: "[FILL: TITLE]", date: "2026 · 12", read: "[FILL: N min]", excerpt: "[FILL: one- or two-sentence excerpt shown on the Writing page]", body: [
+      "[FILL: the write-up. One string per paragraph; start a string with \"## \" to make a section heading.]"
+    ]},
     { id: "who-is-flying-the-plane", title: "Who Is Flying the Plane?", date: "2026 · 07", read: "9 min", excerpt: "Air France 447, cognitive debt, and the friction we keep paying to remove. What we lose when the machine works perfectly and hands us back the controls — and why somebody still has to remember how to fly.", body: [
       "On the night of 1 June 2009, somewhere over the Atlantic, three small tubes on the nose of an Airbus A330 iced over.",
       "That's it. That's the whole malfunction. The pitot tubes couldn't read airspeed, so the autopilot did the honest thing: it switched itself off and handed the aeroplane back to the men who were being paid to fly it.",
@@ -584,7 +608,8 @@ const POSTS = [
       "The camel carries. The lion refuses.",
       "Only the child creates."
     ]},
-];
+].filter(function(p){ return !p.draft; });
+
 const BOOKS = [
     { title: "Meditations", author: "Marcus Aurelius", quote: "You have power over your mind — not outside events." },
     { title: "The Stranger", author: "Albert Camus", quote: "An ordinary man condemned as much for not weeping as for the crime." },
@@ -679,8 +704,8 @@ function navHTML(route){
   return '<header class="nav">' +
     '<a class="brand" href="#/">Utkarsh Shukla</a>' +
     '<nav class="nav-links" id="navlinks" aria-label="Primary">' + links +
-      '<a class="only-mobile" href="#/resume">Get my résumé</a></nav>' +
-    '<a class="nav-cta" href="#/resume"' + (route.page === "resume" ? ' aria-current="page"' : "") + ">Get my résumé</a>" +
+      '<a class="only-mobile" href="' + RESUME_PDF + '" target="_blank" rel="noopener">Résumé (PDF)</a></nav>' +
+    '<a class="nav-cta" href="' + RESUME_PDF + '" target="_blank" rel="noopener">Résumé (PDF)</a>' +
     '<button class="nav-toggle" type="button" data-action="menu" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>' +
   "</header>";
 }
@@ -709,11 +734,11 @@ function pageHome(){
   return '<main id="main" tabindex="-1" class="home">' +
     '<section class="hero">' +
       "<div>" +
-        '<span class="label">Senior AI Engineer at Tricentis, in Austin, Texas</span>' +
+        '<span class="label">Senior AI Engineer at Tricentis, in Austin, Texas. Relocating to SF or NYC.</span>' +
         '<h1 class="h1">I make AI that actually ships.</h1>' +
-        '<p class="lede">I\'m Utkarsh. I build the parts of AI that have to hold up after the demo: multi-agent platforms where agents hand work to each other, wait for a person before doing anything risky, and say so when something fails.</p>' +
-        '<p class="lede">Before agents it was fraud models that decide in under ten milliseconds, and tools that let finance teams build pipelines in plain English. Seven years of it, at Tricentis, Walmart, Visa and two startups of my own. All of it is one bet: the machine takes the drudgery, the person keeps the deciding.</p>' +
-        '<div class="btns"><a class="btn btn-solid" href="#/work">See the work</a><a class="btn" href="#/resume">Get my résumé</a></div>' +
+        '<p class="lede">I\'m Utkarsh, a senior AI engineer with 7 years of experience. I build agents that run in production and the evals that decide when they ship: MCP tool layers, sub-agent delegation, human approval gates, multi-run eval harnesses.</p>' +
+        '<p class="lede">Two-time technical founder. Before agents: sub-10 ms fraud scoring at Visa and GenAI platforms for Walmart finance.</p>' +
+        '<div class="btns"><a class="btn btn-solid" href="#/work">See the work</a><a class="btn" href="' + RESUME_PDF + '" target="_blank" rel="noopener">Résumé (PDF)</a></div>' +
       "</div>" +
       '<div class="portrait"><img src="assets/portrait.jpg" alt="Utkarsh Shukla" width="820" height="1229"></div>' +
     "</section>" +
@@ -726,6 +751,17 @@ function projHTML(p){
     (p.metric ? '<span class="metric">' + esc(p.metric) + "</span>" : "");
   return '<div class="proj"><h4>' + esc(p.name) + "</h4><p>" + esc(p.what) + "</p>" +
     '<div class="proj-ft"><div class="tags">' + tags + "</div>" + right + "</div></div>";
+}
+
+function featuredHTML(){
+  const f = FEATURED_BUILD;
+  if(!f) return "";
+  return '<section class="featured" aria-labelledby="featured-h">' +
+    '<span class="featured-k">Open source</span>' +
+    '<h2 id="featured-h">' + esc(f.name) + "</h2>" +
+    "<p>" + esc(f.finding) + "</p>" +
+    '<div class="featured-links">' + ext("Code on GitHub", f.github) + ext("Read the write-up", f.writeup) + "</div>" +
+  "</section>";
 }
 
 function pageWork(){
@@ -764,6 +800,8 @@ function pageWork(){
     '<h1 class="h1-sm">Seven years,<br>built to last.</h1>' +
     '<p class="lede">A career spent on the parts of machine learning that have to survive contact with production: agent platforms, fraud at scale, and tools that put engineering in the hands of people who aren\'t engineers.</p>' +
 
+    featuredHTML() +
+
     '<div class="sec" style="margin-top:48px">' + secHd("Where I've built", '<span class="aside">latest first</span>') + companies + "</div>" +
 
     '<div class="sec">' + secHd("On my own", '<span class="aside">founder</span>') + "</div>" +
@@ -796,7 +834,7 @@ function pageWork(){
     '<div class="sec">' + secHd("Along the way") + '<div class="two">' + achHTML() + "</div></div>" +
 
     '<div class="btns" style="margin-top:44px;align-items:center">' +
-      '<a class="btn btn-solid" href="#/resume">Get my résumé</a>' +
+      '<a class="btn btn-solid" href="' + RESUME_PDF + '" target="_blank" rel="noopener">Résumé (PDF)</a>' +
       '<a class="btn" href="#/contact">Get in touch</a>' +
     "</div>" +
   "</main>";
@@ -895,7 +933,7 @@ function pageContact(){
       row("LinkedIn", "in/utkarshcs", URLS.linkedin, true) +
       row("X", "@ushukkk", URLS.x, true) +
       row("GitHub", "github.com/ushukkla", URLS.github, true) +
-      row("Résumé", "Sent to your inbox", "#/resume", false) +
+      row("Résumé", "Download the PDF", RESUME_PDF, true) +
     "</div>" +
   "</main>";
 }
@@ -904,12 +942,13 @@ function pageResume(){
   return '<main id="main" tabindex="-1" class="page">' +
     '<span class="label">Résumé</span>' +
     '<h1 class="h1-sm">Get my résumé.</h1>' +
-    '<p class="lede">Leave your email and the PDF lands in your inbox, usually within a minute. It comes from my own address, so you can reply to it directly.</p>' +
+    '<p class="lede">Download the PDF, or leave your email and I\'ll send it to your inbox from my own address, so you can reply to it directly.</p>' +
+    '<div class="btns"><a class="btn btn-solid" href="' + RESUME_PDF + '" target="_blank" rel="noopener">Download PDF</a></div>' +
     '<form class="rform" id="resume-form" novalidate>' +
-      '<label for="r-email">Your email</label>' +
+      '<label for="r-email">Or have it emailed to you</label>' +
       '<div class="rrow">' +
         '<input id="r-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@company.com" maxlength="254">' +
-        '<button class="btn btn-solid" type="submit">Send it to me</button>' +
+        '<button class="btn" type="submit">Send it to me</button>' +
       "</div>" +
       '<input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<p class="rstatus" id="r-status" role="status" aria-live="polite"></p>' +
