@@ -17,10 +17,13 @@ Served by GitHub Pages at https://utkarshs.com (see `CNAME`).
 
 ## Editing
 
-The home page is the introduction only (headline, two short paragraphs, two buttons, portrait). Keep it that way: new work, projects and announcements go on the Work page.
+The home page is one long scroll: hero with the agent run (Approve / Hold), headline numbers, five case studies
+that open in place, about + portrait, founder work, essays, and a bit of the shelf. A "30 sec / 5 min" switch in the
+nav hides the long-form parts (`.full-only`) for skimmers. Contact links live in the footer of every page.
 
 All copy lives in the constants near the top of the `<script>` in `index.html`:
-`COMPANIES`, `SIDE_PROJECTS`, `ACHIEVEMENTS`, `SKILLS`, `POSTS`, `BOOKS`.
+`COMPANIES`, `SIDE_PROJECTS`, `ACHIEVEMENTS`, `SKILLS`, `POSTS`, `BOOKS`, and for the home page `CASES`
+and `TRACE` (the illustrative agent run).
 `FEATURED_BUILD` is the open-source card at the top of the Work page; it renders nothing while it is `null`.
 The block inside `<div id="app">` is a plain-HTML summary for search engines, link previews and
 visitors without JavaScript. If you change your title, employer or headline numbers, change them there too.
