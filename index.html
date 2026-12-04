@@ -111,8 +111,7 @@
   .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(11,12,14,.07)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
   .brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:-.01em}
-  .brand-mark{width:22px;height:22px;border-radius:6px;background:var(--ink);display:flex;align-items:center;justify-content:center}
-  .brand-mark i{width:6px;height:6px;border-radius:999px;background:var(--acc-l)}
+  .brand-mark{width:22px;height:22px;flex:none;display:block}
   .nav-links{display:flex;gap:28px}
   .nav-links a{font-size:13.5px;font-weight:500;color:var(--mute);transition:color .15s}
   .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--ink)}
@@ -883,7 +882,7 @@ function navHTML(route){
       "</div>"
     : "";
   return '<header class="nav"><div class="wrap nav-in">' +
-    '<a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"><i></i></span>Utkarsh Shukla</a>' +
+    '<a class="brand" href="#/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B0C0E"/><path d="M22.5 15v19a9.5 9.5 0 0 0 19 0V15" fill="none" stroke="#fff" stroke-width="8"/></svg>Utkarsh Shukla</a>' +
     '<nav class="nav-links" id="navlinks" aria-label="Primary">' + links +
       '<a class="only-mobile" href="' + RESUME_PDF + '" target="_blank" rel="noopener">Résumé (PDF)</a></nav>' +
     '<div class="nav-r">' + seg +
@@ -974,7 +973,7 @@ function pageHome(){
         "<div><b>−80%</b><span>workflow authoring time for Walmart finance teams</span></div>" +
         "<div><b>85–90<small>%</small></b><span>evaluator accuracy, up from 81%, after an eval harness at Tricentis</span></div>" +
       "</div>" +
-      '<div class="shipped"><span class="eyebrow">Shipped at</span><b>Tricentis</b><b>Walmart</b><b>Visa</b><span class="sep" aria-hidden="true"></span><span class="f">Two-time technical founder · building LegalDesk now</span></div>' +
+      '<div class="shipped"><span class="eyebrow">Shipped at</span><b>Tricentis</b><b>Walmart</b><b>Visa</b><span class="sep" aria-hidden="true"></span><span class="f">Two-time technical founder</span></div>' +
     "</div></section>" +
     /* work */
     '<section class="sec" id="work"><div class="wrap">' + secHd("01 · Selected work", "Five problems, and what changed after.") + cases +
@@ -984,7 +983,7 @@ function pageHome(){
       '<div class="about">' +
         '<div class="portrait"><img src="assets/portrait.jpg" alt="Utkarsh Shukla" width="820" height="1229" loading="lazy"></div>' +
         '<p class="big">I\'m Utkarsh. I started as a data scientist at Infosys, did a master\'s in AI and robotics at the University at Buffalo, then built optimization software in Omaha, fraud models at Visa and finance agents at Walmart. Now I build agents at Tricentis, in Austin.</p>' +
-        '<p class="p">I\'m a two-time technical founder, and I\'m building LegalDesk now. Off the clock it\'s poker, chess, jiu-jitsu and a long reading list. Each one teaches the same thing as a fraud model: decide with less than you\'d like to go on, then own what comes next.</p>' +
+        '<p class="p">I\'m a two-time technical founder. Off the clock it\'s poker, chess, jiu-jitsu and a long reading list. Each one teaches the same thing as a fraud model: decide with less than you\'d like to go on, then own what comes next.</p>' +
       "</div></div></section>" +
     /* founder */
     '<section class="band" id="founder"><div class="wrap">' + secHd("03 · On my own", "Companies I started, because some problems don't wait for a roadmap.") +
