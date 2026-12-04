@@ -210,7 +210,7 @@
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;margin-top:40px}
   .card{background:#fff;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
   a.card:hover{box-shadow:0 0 0 1px var(--ink2),0 24px 40px -30px rgba(11,12,14,.35);transform:translateY(-2px)}
-  .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:25px}
   .card h3{font-size:26px;font-weight:600;letter-spacing:-.03em}
   .card .chips{margin-top:auto}
   .card .p{color:var(--ink2)}
@@ -430,7 +430,7 @@
       <li><strong>Walmart</strong>, Senior Machine Learning Engineer, 2024 to 2026. Touchless, a text-to-workflow GenAI platform that cut authoring time 80%. An MCP-orchestrated multi-agent monitoring system. Anomaly detection on the month-end close worth $15M a month. Text-to-SQL for finance leadership.</li>
       <li><strong>Cortal Insight</strong>, Founding Engineer and Co-Founder, 2023 to 2024. Data-quality pipelines and RAG-based image-quality assessment for robotics data.</li>
       <li><strong>Visa</strong>, Senior Machine Learning Engineer, 2022 to 2023. Deep Authorization, fraud scoring in under 10 ms. Visa GPT, an internal RAG assistant shipped in three months.</li>
-      <li><strong>Ascend AI</strong>, Founder, 2023 to present. A no-code platform for building AI assistants from your own data.</li>
+      <li><strong>Ascend AI</strong>, Founder, 2023 to April 2025. A no-code platform for building AI assistants from your own data.</li>
       <li><strong>LegalDesk</strong>, founder, in stealth. An AI desk for India's advocates: live eCourts sync, cause-list watch, Hindi to English translation of court orders, and an AI counsel grounded in each case file. <a href="https://legaldeskai.fly.dev/">legaldeskai.fly.dev</a></li>
       <li>Earlier: Opnbx.ai (Founding Engineer and CTO), Schnackel Engineers, Infosys, Coinally.</li>
     </ul>
@@ -503,7 +503,7 @@ const COMPANIES = [
       { name: "Test-case readiness", what: "I own this epic. A background agent loop checks every generated test case against a shared criteria catalog, regenerates the ones that fail, flags what still fails, and logs pass rate and token cost per case. I also wrote the RFC on how requirements and defects get scored.", tags: ["Agent loop", "Criteria catalog", "Cost telemetry"], metric: "" },
       { name: "Quality Agent V3 migration", what: "Owned the epic that moved test-case generation out of the chatbot and into Quality Agent V3. The chatbot became an A2A client that delegates through structured skills, with human review, protocol-level task cancellation and hardened MCP timeouts. Rolled out without breaking existing clients.", tags: ["A2A skills", "Human review", "Cancellation"], metric: "" },
       { name: "Tosca Agent client layer", what: "Built the client layer of the Tosca Agent: per-session MCP and A2A client registries, a deep-agent graph, and the A2A agent card other agents find it by. It became the reusable agent pattern for other Tricentis products.", tags: ["Agent card", "Per-session clients", "Reusable pattern"], metric: "" },
-      { name: "Silent-failure fixes", what: "Tracked down production failures nobody was being told about. 108 test cases were generated but only 12 reached the customer, and I traced where they were lost. Attachment parsing kept running out of memory on Linux until I replaced MarkItDown and onnxruntime with pypdf. Long attachments were cut off without a word, firewall blocks surfaced as cryptic errors, and a dropped required field stopped one customer from saving at all. I found the cause of each, and users now hear about what used to fail silently.", tags: ["Root cause", "Data loss", "Memory"], metric: "" },
+      { name: "Silent-failure fixes", what: "Tracked down production failures nobody was being told about. I root-caused a silent loss of generated test cases between generation and delivery. Attachment parsing kept running out of memory on Linux until I replaced MarkItDown and onnxruntime with pypdf. Long attachments were cut off without a word, firewall blocks surfaced as cryptic errors, and a dropped required field stopped one customer from saving at all. I found the cause of each, and users now hear about what used to fail silently.", tags: ["Root cause", "Data loss", "Memory"], metric: "" },
       { name: "Saving and bulk editing from chat", what: "Users pick where generated test cases are saved and are told the folder they landed in. One message can edit many test cases, including qTest Type, Priority and Status, and the reply only confirms edits that really happened. Anything that writes waits for a person to approve it.", tags: ["Tool calling", "Verified writes", "Human approval"], metric: "" },
       { name: "Hardening and rollout", what: "Built a three-tier prompt-injection moderation pipeline with Product Security, cut each agent's tools down to the ones scoped for it, and shipped behaviour changes behind LaunchDarkly flags in small, single-ticket pull requests, each with a design doc.", tags: ["Prompt-injection defense", "Tool scoping", "Feature flags"], metric: "" },
     ] },
@@ -991,7 +991,7 @@ function pageHome(){
         '<a class="card" href="' + LEGALDESK + '" target="_blank" rel="noopener"><div class="card-top"><span class="eyebrow">Founder · in stealth</span><span class="chip">Early look ↗</span></div><h3>LegalDesk</h3>' +
           '<p class="p">An AI desk for India\'s advocates. It follows every hearing on eCourts, checks the day\'s cause lists, translates Hindi court orders into English with the legal terms intact, and keeps an AI counsel grounded in each case file.</p>' +
           '<div class="chips"><span class="chip">eCourts sync</span><span class="chip">Hindi ⇄ English</span><span class="chip">Grounded counsel</span></div></a>' +
-        '<a class="card" href="#/work/ascend"><div class="card-top"><span class="eyebrow">Founder · 2023 to now</span><span class="chip">Live</span></div><h3>Ascend AI</h3>' +
+        '<a class="card" href="#/work/ascend"><div class="card-top"><span class="eyebrow">Founder · 2023–25</span></div><h3>Ascend AI</h3>' +
           '<p class="p">A no-code platform that lets a business build AI assistants from its own data: retrieval on a Milvus vector store, with policy controls on what the assistant may say.</p>' +
           '<div class="chips"><span class="chip">RAG</span><span class="chip">Milvus</span><span class="chip">Policy controls</span></div></a>' +
         '<a class="card" href="https://www.cortalinsight.com/" target="_blank" rel="noopener"><div class="card-top"><span class="eyebrow">Co-founder · 2023–24</span><span class="chip">Website ↗</span></div><h3>Cortal Insight</h3>' +
@@ -1127,8 +1127,8 @@ function pageWork(){
         "<p>An AI desk for India's advocates. Add a case once and it follows every hearing, order and next date on eCourts. Before you leave home it has checked the day's cause lists across your courts. It translates Hindi court orders into English with the legal terms intact, and keeps an AI counsel beside every file, grounded in the case record and current on India's new criminal codes.</p>" +
         '<div class="chips"><span class="chip">eCourts sync</span><span class="chip">Cause-list watch</span><span class="chip">Hindi ⇄ English</span><span class="chip">Grounded AI counsel</span></div>' +
         ext("Take an early look", LEGALDESK) + "</div></section>" +
-      '<section class="dark" id="co-ascend" style="margin-top:16px;scroll-margin-top:72px"><div class="dark-k">Founder<br>2023 to now</div><div><h2>Ascend AI</h2>' +
-        "<p>A no-code GenAI platform that lets any business build tailored AI assistants from its own data: retrieval-augmented, grounded in a Milvus vector store, and kept honest with policy controls. I founded it, built it, and still run it.</p>" +
+      '<section class="dark" id="co-ascend" style="margin-top:16px;scroll-margin-top:72px"><div class="dark-k">Founder<br>2023 to Apr 2025</div><div><h2>Ascend AI</h2>' +
+        "<p>A no-code GenAI platform that lets any business build tailored AI assistants from its own data: retrieval-augmented, grounded in a Milvus vector store, and kept honest with policy controls. I founded it and built it.</p>" +
         '<div class="chips"><span class="chip">RAG</span><span class="chip">Milvus</span><span class="chip">Policy controls</span><span class="chip">No-code</span></div></div></section>' +
     "</div>" +
     '<div class="sec">' + secHd("Skills", "What I work with.") + skills + "</div>" +
