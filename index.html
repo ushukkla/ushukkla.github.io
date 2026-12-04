@@ -163,17 +163,6 @@
   .verdict span{font-size:13.5px;line-height:1.45;color:var(--dktext);max-width:340px}
   .run-note{font-family:var(--mono);font-size:11.5px;line-height:1.55;color:var(--mute);margin:14px 4px 0}
 
-  /* ---- proof ---- */
-  .proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .proof>div{padding:30px 28px 30px 0}
-  .proof>div+div{padding-left:28px;border-left:1px solid var(--line)}
-  .proof b{display:block;font-size:44px;font-weight:500;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
-  .proof b small{font-size:.5em;letter-spacing:-.02em;margin-left:3px;font-weight:500}
-  .proof span{display:block;font-size:13.5px;line-height:1.45;color:var(--mute);margin-top:12px;max-width:230px}
-  .shipped{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:22px 0 0;font-size:14px}
-  .shipped b{font-weight:600;color:var(--ink2);letter-spacing:-.01em}
-  .shipped .sep{width:1px;height:14px;background:var(--line)}
-  .shipped .f{color:var(--ink2)}
 
   /* ---- cases ---- */
   .case{border-bottom:1px solid var(--line)}
@@ -361,9 +350,6 @@
     .case-meta{grid-column:1/-1;flex-direction:row;gap:12px;align-items:baseline}
     .case-body{grid-template-columns:1fr;gap:22px}
     .case-body>.spacer{display:none}
-    .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .proof>div:nth-child(3){padding-left:0;border-left:none}
-    .proof>div:nth-child(n+3){border-top:1px solid var(--line)}
     .about{grid-template-columns:160px minmax(0,1fr);}
     .about .p{grid-column:2}
     .off{grid-template-columns:minmax(0,1fr)}
@@ -385,9 +371,6 @@
     .sec-title{font-size:30px}
     .case-title{font-size:21px}
     .case-m b{font-size:22px}
-    .proof b{font-size:32px}
-    .proof>div{padding:22px 12px 22px 0}
-    .proof>div+div{padding-left:12px}
     .tl{grid-template-columns:20px 50px minmax(0,1fr);font-size:11.5px;padding:8px 14px;gap:10px}
     .tl-d{display:none}
     .gate{margin:4px 14px 8px 14px}
@@ -964,16 +947,6 @@ function pageHome(){
         "</div>" +
         '<p class="run-note">The loop I build: tools, sub-agents, evals, a guardrail, then a human gate. Illustrative run, not production data.</p>' +
       "</div>" +
-    "</div></section>" +
-    /* proof */
-    '<section aria-label="Results"><div class="wrap">' +
-      '<div class="proof">' +
-        "<div><b>&lt;10<small>ms</small></b><span>to score a transaction for fraud, Visa Deep Authorization</span></div>" +
-        "<div><b>$15M</b><span>a month from anomaly detection on Walmart's month-end close</span></div>" +
-        "<div><b>−80%</b><span>workflow authoring time for Walmart finance teams</span></div>" +
-        "<div><b>85–90<small>%</small></b><span>evaluator accuracy, up from 81%, after an eval harness at Tricentis</span></div>" +
-      "</div>" +
-      '<div class="shipped"><span class="eyebrow">Shipped at</span><b>Tricentis</b><b>Walmart</b><b>Visa</b><span class="sep" aria-hidden="true"></span><span class="f">Two-time technical founder</span></div>' +
     "</div></section>" +
     /* work */
     '<section class="sec" id="work"><div class="wrap">' + secHd("01 · Selected work", "Five problems, and what changed after.") + cases +
