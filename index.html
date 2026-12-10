@@ -30,7 +30,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Utkarsh Shukla, Senior AI Engineer. I make AI that actually ships.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:creator" content="@ushukkk">
+<meta name="twitter:creator" content="@ushukk">
 
 <script type="application/ld+json">
 {
@@ -44,7 +44,7 @@
   "address": { "@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "University at Buffalo, SUNY" },
   "knowsAbout": ["AI agents", "Multi-agent systems", "Model Context Protocol", "Agent2Agent protocol", "LangGraph", "LLM evaluation", "Retrieval-augmented generation", "Fraud detection", "Anomaly detection", "Machine learning"],
-  "sameAs": ["https://www.linkedin.com/in/utkarshcs/", "https://github.com/ushukkla", "https://x.com/ushukkk"]
+  "sameAs": ["https://www.linkedin.com/in/utkarshcs/", "https://github.com/ushukkla", "https://x.com/ushukk"]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -425,7 +425,7 @@
     <p>M.S., AI and Robotics (thesis), University at Buffalo, SUNY, 2019 to 2021. B.Tech, Computer Science, AKTU, India, 2014 to 2018.</p>
 
     <h2>Contact</h2>
-    <p><a href="mailto:shuklautkarsh.u16@gmail.com">shuklautkarsh.u16@gmail.com</a> · <a href="https://www.linkedin.com/in/utkarshcs/">LinkedIn</a> · <a href="https://github.com/ushukkla">GitHub</a> · <a href="https://x.com/ushukkk">X</a> · <a href="Utkarsh_Shukla_Resume.pdf">Résumé (PDF)</a></p>
+    <p><a href="mailto:shuklautkarsh.u16@gmail.com">shuklautkarsh.u16@gmail.com</a> · <a href="https://www.linkedin.com/in/utkarshcs/">LinkedIn</a> · <a href="https://github.com/ushukkla">GitHub</a> · <a href="https://x.com/ushukk">X</a> · <a href="Utkarsh_Shukla_Resume.pdf">Résumé (PDF)</a></p>
   </div>
 </div>
 
@@ -442,7 +442,7 @@ const LEGALDESK = "https://legaldeskai.fly.dev/";
 const RESUME_PDF = "Utkarsh_Shukla_Resume.pdf";
 const URLS = {
   linkedin: "https://www.linkedin.com/in/utkarshcs/",
-  x: "https://x.com/ushukkk",
+  x: "https://x.com/ushukk",
   github: "https://github.com/ushukkla",
   visaPR: "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.20516.html",
   springer: "https://doi.org/10.1007/978-981-13-1747-7_47",
@@ -548,6 +548,10 @@ const COMPANIES = [
 ];
 
 const SIDE_PROJECTS = [
+  { name: "evalpolicy", tag: "LLM evals · open source", what: "Policy-as-code for LLM eval release gates. It reads results from Inspect AI, lm-evaluation-harness or plain JSONL, applies layered YAML policies where teams can tighten the org's floors but never loosen them, and returns pass, fail or inconclusive with statistics that hold up: Wilson intervals, cluster-robust errors, paired non-inferiority tests and Holm-adjusted slices. In the demo the average improves while German drops 8 points. A mean-based gate ships it; evalpolicy blocks it.",
+    links: [{ label: "Code", href: "https://github.com/ushukkla/evalpolicy" }] },
+  { name: "m1-intake", tag: "Supply-chain security", what: "The first module of a commit-to-runtime security platform. It turns a GitHub push into a scored, explainable change record with no LLM in the decision path: a signed webhook starts a Temporal workflow that fetches the diff, runs 12 tree-sitter detectors, applies YAML floor rules and a monotonic risk score, and posts an advisory PR check. Graded by its own eval suites: 139 detector fixtures, 30 seeded attacks, 100 mutated variants, and defanged replays of xz-utils, event-stream and codecov.",
+    links: [{ label: "Code", href: "https://github.com/ushukkla/m1-intake" }] },
   { name: "Test the Tongue", tag: "Computer vision", what: "Bio-medical image analysis that screens for disease from tongue photographs: GMM and K-means segmentation with frequency-domain sharpening, then feature extraction and classification, over a 1,000-image dataset.",
     links: [{ label: "Code", href: "https://github.com/ushukkla/Test-The-Tongue" }] },
   { name: "Bench Automation Computer", tag: "IoT · Raspberry Pi", what: "A portable Raspberry Pi automation computer. It controls appliances, runs USB-camera video surveillance, and reads temperature and humidity from a Tkinter touchscreen and your phone. Published by Springer in 2019.",
@@ -1109,7 +1113,7 @@ function pageWork(){
       '<div class="kv"><div class="kv-k">2019 — 2021</div><div class="kv-v"><b>M.S., AI and Robotics</b> <small>(Thesis · GPA 3.72)</small><span>University at Buffalo, SUNY</span></div></div>' +
       '<div class="kv"><div class="kv-k">2014 — 2018</div><div class="kv-v"><b>B.Tech, Computer Science</b><span>AKTU, India</span></div></div>' +
     "</div>" +
-    '<div class="sec">' + secHd("Side projects", "Things I built for fun.") + '<div class="sides">' + side + "</div></div>" +
+    '<div class="sec">' + secHd("Projects", "Open source and side builds.") + '<div class="sides">' + side + "</div></div>" +
     '<div class="sec">' + secHd("Recognition", "Along the way.") + '<div class="two">' + ach + "</div></div>" +
     '<div class="btns" style="margin-top:48px"><a class="btn btn-p" href="' + RESUME_PDF + '" target="_blank" rel="noopener">Résumé (PDF)</a><a class="btn btn-s" href="mailto:' + EMAIL + '">Email me</a></div>' +
   "</div></main>";
