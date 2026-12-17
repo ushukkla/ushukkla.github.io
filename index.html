@@ -279,6 +279,12 @@
   .ach b{font-weight:600;display:block}
   .ach span{color:var(--mute);font-size:14.5px}
   .sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-top:24px}
+  .proj.wide{grid-column:1/-1}
+  .proj.wide p{max-width:72ch}
+  .has-pts p{flex:none}
+  .proj-pts{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px 28px;flex:1}
+  .proj-pts li{font-size:14px;line-height:1.55;color:var(--ink2);padding-top:12px;border-top:1px solid var(--line)}
+  .proj-pts b{font-weight:600;color:var(--ink)}
 
   .post{max-width:720px;margin:0 auto;padding:80px 0 0}
   .back{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
@@ -548,10 +554,18 @@ const COMPANIES = [
 ];
 
 const SIDE_PROJECTS = [
-  { name: "evalpolicy", tag: "LLM evals · open source", what: "Policy-as-code for LLM eval release gates. It reads results from Inspect AI, lm-evaluation-harness or plain JSONL, applies layered YAML policies where teams can tighten the org's floors but never loosen them, and returns pass, fail or inconclusive with statistics that hold up: Wilson intervals, cluster-robust errors, paired non-inferiority tests and Holm-adjusted slices. In the demo the average improves while German drops 8 points. A mean-based gate ships it; evalpolicy blocks it.",
+  { name: "Sentrix", tag: "AI code governance", wide: true, what: "Commit-to-runtime governance for code written by engineers and AI agents. Sentrix decides before code deploys or an agent acts, and keeps a signed record auditors can check. It runs in your cluster, works with any model, and starts in watch mode with nothing blocked.",
+    points: [
+      ["Review", "12 detectors and signed floor rules check every change before any model sees it. A model then reads the change twice, with and without the PR description, and must cite a line for every claim. It can add reasons to escalate, never remove them."],
+      ["Enforce", "Layered Cedar policies (organization, function, team, agent) at the PR check, the admission controller, the agent gateway and agent hooks. Agent tool calls are allowed or denied before they run, and a solver checks that each new policy version permits nothing new."],
+      ["Measure", "Canary changes go through the real pipeline, 5% of auto-closes are audited blind, and recall is reported with a confidence bound and sample size."],
+      ["Prove", "Every event is signed and hash-chained, checkpoints are co-signed by a witness outside the cluster, deployed images carry in-toto attestations, and events export as OCSF to your SIEM."],
+      ["Learn", "Monitors replay 90 days of history and run in shadow before they're promoted. Loosening what's accepted takes a passkey-signed human, never a model."],
+      ["m1-intake", "The first module: a signed GitHub webhook starts a Temporal workflow that runs the detectors, floor rules and a monotonic risk score with no LLM in the path. Graded by 139 detector fixtures, 30 seeded attacks, 100 mutated variants and replays of xz-utils, event-stream and codecov."],
+    ],
+    links: [{ label: "trysentrix.com", href: "https://trysentrix.com/" }] },
+  { name: "evalpolicy", tag: "LLM evals · open source", wide: true, what: "Policy-as-code for LLM eval release gates. It reads results from Inspect AI, lm-evaluation-harness or plain JSONL, applies layered YAML policies where teams can tighten the org's floors but never loosen them, and returns pass, fail or inconclusive with statistics that hold up: Wilson intervals, cluster-robust errors, paired non-inferiority tests and Holm-adjusted slices. In the demo the average improves while German drops 8 points. A mean-based gate ships it; evalpolicy blocks it.",
     links: [{ label: "Code", href: "https://github.com/ushukkla/evalpolicy" }] },
-  { name: "m1-intake", tag: "Supply-chain security", what: "The first module of a commit-to-runtime security platform. It turns a GitHub push into a scored, explainable change record with no LLM in the decision path: a signed webhook starts a Temporal workflow that fetches the diff, runs 12 tree-sitter detectors, applies YAML floor rules and a monotonic risk score, and posts an advisory PR check. Graded by its own eval suites: 139 detector fixtures, 30 seeded attacks, 100 mutated variants, and defanged replays of xz-utils, event-stream and codecov.",
-    links: [{ label: "Code", href: "https://github.com/ushukkla/m1-intake" }] },
 ];
 
 const ACHIEVEMENTS = [
@@ -1084,8 +1098,9 @@ function pageWork(){
     return '<div class="kv"><div class="kv-k">' + esc(s.group) + '</div><div class="kv-v">' + esc(s.items) + "</div></div>";
   }).join("");
   const side = SIDE_PROJECTS.map(function(sp){
-    return '<div class="proj"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h4>' + esc(sp.name) + '</h4><span class="chip">' + esc(sp.tag) + "</span></div>" +
-      "<p>" + esc(sp.what) + '</p><div class="proj-ft"><div style="display:flex;gap:16px">' + sp.links.map(function(l){ return ext(l.label, l.href); }).join("") + "</div></div></div>";
+    const pts = sp.points ? '<ul class="proj-pts">' + sp.points.map(function(pt){ return "<li><b>" + esc(pt[0]) + ".</b> " + esc(pt[1]) + "</li>"; }).join("") + "</ul>" : "";
+    return '<div class="proj' + (sp.wide ? " wide" : "") + (sp.points ? " has-pts" : "") + '"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h4>' + esc(sp.name) + '</h4><span class="chip">' + esc(sp.tag) + "</span></div>" +
+      "<p>" + esc(sp.what) + "</p>" + pts + '<div class="proj-ft"><div style="display:flex;gap:16px">' + sp.links.map(function(l){ return ext(l.label, l.href); }).join("") + "</div></div></div>";
   }).join("");
   const ach = ACHIEVEMENTS.map(function(a){
     return '<div class="ach"><b>' + esc(a.title) + "</b><span>" + esc(a.detail) + (a.href ? " " + ext("Paper", a.href) : "") + "</span></div>";
