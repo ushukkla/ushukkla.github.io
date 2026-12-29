@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Would the same defect get the same verdict twice? | Utkarsh Shukla</title>
+<meta name="description" content="How I evaluated an agent that judges bug reports: 41 labeled defects, three runs each, and why 123 runs are still only 41 defects.">
+<meta name="author" content="Utkarsh Shukla">
+<link rel="canonical" href="https://utkarshs.com/work/repeatable-verdicts/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Utkarsh Shukla">
+<meta property="og:title" content="Would the same defect get the same verdict twice? | Utkarsh Shukla">
+<meta property="og:description" content="How I evaluated an agent that judges bug reports: 41 labeled defects, three runs each, and why 123 runs are still only 41 defects.">
+<meta property="og:url" content="https://utkarshs.com/work/repeatable-verdicts/">
+<meta property="og:image" content="https://utkarshs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Utkarsh Shukla. I build AI agents and test whether they’re ready to ship.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ushukk">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Would the same defect get the same verdict twice?",
+  "author": {
+    "@type": "Person",
+    "name": "Utkarsh Shukla",
+    "url": "https://utkarshs.com/"
+  },
+  "url": "https://utkarshs.com/work/repeatable-verdicts/"
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-40P63Z5EN9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-40P63Z5EN9');
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#101114"/><path d="M22.5 15v19a9.5 9.5 0 0 0 19 0V15" fill="none" stroke="#fff" stroke-width="8"/></svg>Utkarsh Shukla</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/work/" aria-current="true">Work</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="nav">Résumé</a></li>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="nav">Email</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="page"><div class="wrap">
+  <article>
+    <div class="page-hd">
+      <p class="crumb"><a href="/work/">Work</a></p>
+      <h1>Would the same defect get the same verdict twice?</h1>
+    </div>
+    <div class="case">
+      <div class="prose">
+        <p class="lead-in">I built a harness to check whether a bug report had enough detail to become a regression test. I ran each of 41 labeled defects three times, so I could spot cases where the agent changed its mind.</p>
+<h2>A judge that can disagree with itself</h2>
+        <p>Teams at Tricentis’s design partners wanted to turn defects into automated tests. That only works if the defect says enough: what to do, what should happen, what happened instead. So I built an agent skill that reads a defect, says whether it’s ready, and lists what’s missing.</p>
+        <p>The skill runs on a language model, so the same defect can get a different answer on a different day. A tester who sees “ready” in the morning and “not ready” after lunch won’t ask it a third time.</p>
+
+        <h2>What it had to do</h2>
+        <p>The bar had three parts: agree with the human label, give the same verdict on three runs, and answer quickly enough to sit inside a chat. I like that consistency was a requirement of its own. An agent can be right on average and still be unusable.</p>
+
+        <h2>The harness</h2>
+        <p>I set up 41 defects in a test project. A product colleague labeled each one, ready or not, so the person judging wasn’t the person building. The harness runs every defect three times and keeps each run, so when a number moves I can open the exact verdicts that changed.</p>
+        <p>I treated it as part of the product. If a change to the skill made the verdicts worse or less steady, I wanted to see it before a tester did.</p>
+
+        <h2>Correct and consistent are different</h2>
+        <p>Here are five invented defects, three runs each.</p>
+        <div class="tablebox" tabindex="0" role="region" aria-label="Five invented defects">
+        <table class="data">
+          <caption>Synthetic example, not customer data</caption>
+          <thead><tr><th scope="col">Defect</th><th scope="col">Human label</th><th scope="col">Run 1</th><th scope="col">Run 2</th><th scope="col">Run 3</th><th scope="col">What it tells you</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Login fails on expired token</th><td>Ready</td><td>Ready</td><td>Ready</td><td>Ready</td><td>Right and steady</td></tr>
+            <tr><th scope="row">“Export broken”</th><td>Not ready</td><td>Not ready</td><td>Not ready</td><td>Not ready</td><td>Right and steady</td></tr>
+            <tr><th scope="row">Wrong tax on refunds</th><td>Ready</td><td>Ready</td><td class="bad">Not ready</td><td>Ready</td><td>Changed its mind</td></tr>
+            <tr><th scope="row">Slow search</th><td>Not ready</td><td class="bad">Ready</td><td class="bad">Ready</td><td class="bad">Ready</td><td>Steady and wrong</td></tr>
+            <tr><th scope="row">Date off by one</th><td>Not ready</td><td>Not ready</td><td class="bad">Ready</td><td>Not ready</td><td>Changed its mind</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>You can report three honest numbers from this table. Ten of 15 runs are right, which is 67%. If you take the majority of each three, four of five defects are right, which is 80%. Only two of five are right every time, which is 40%. Decide which one you mean before you look, or you’ll find yourself preferring the 80.</p>
+        <p>“Slow search” is the one I worry about. Running it three times made it look more trustworthy, and it’s wrong. Repeating a question finds instability. It doesn’t find bias.</p>
+
+        <h2>123 runs, 41 defects</h2>
+        <p>41 defects at three runs each is 123 runs, and it’s tempting to say the agent was tested on 123 cases. It wasn’t. The second run of a defect tells you about the agent’s mood, not about a new kind of defect. For any claim about defects in general, the sample is 41.</p>
+        <p>That’s small. If a score of 85% comes from 41 defects, a rough 95% range runs from about 72% to 93%. It’s enough to catch a bad release. It isn’t enough to argue about two points.</p>
+
+        <h2>The number went up, then I made the test harder</h2>
+        <p>Early versions scored 81%. On a set of 21 defects the score got to 90%. When I grew the set to all 41, it came back at 85%. The honest number is the second one.</p>
+        <p>Later the labels were split into two kinds, defects for manual testing and defects for automation, because they need different detail. The two didn’t score alike, and one overall number had been hiding that. I rescored both and reported the old and new figures side by side.</p>
+
+        <h2>Knowing when to stop tuning</h2>
+        <p>With a set this small you can improve the score forever and learn nothing: each prompt change fits those 41 defects a little better. For the automation rules I wrote down the experiments and the stopping point before running them. I stopped at the limits I’d set, and those rules shipped as advice to the user, not as a gate.</p>
+
+        <h2>Which mistake costs more?</h2>
+        <p>Say “ready” about a vague defect, and someone gets a test that checks the wrong thing, which can sit there passing for months. Say “not ready” about a good one, and a tester is asked for details they already gave. The first is worse and quieter. The second is what makes people switch the feature off. A single accuracy figure treats them as equal, so I look at the two kinds of error separately.</p>
+
+        <h2>Limits</h2>
+        <ul>
+          <li>One person’s labels. Two people labeling independently would show how often humans disagree, which is the real ceiling.</li>
+          <li>The defects were chosen, not sampled, so the range above is a guide, not a guarantee.</li>
+          <li>A set you’ve tuned against for weeks is no longer unseen. It needs fresh defects.</li>
+        </ul>
+
+        <h2>What I took from it</h2>
+        <p>The hard part wasn’t the harness. It was agreeing on what a right answer is, and then not flattering myself about how many of them I had.</p>
+      </div>
+      <dl class="facts"><dt>Company</dt><dd>Tricentis</dd><dt>Role</dt><dd>Senior Software Engineer, AI</dd><dt>When</dt><dd>October to December 2026</dd><dt>I owned</dt><dd>The skill, its eval harness, and the epic around them</dd><dt>Others</dt><dd>Labels from product; orchestrator from a platform team</dd><dt>Built with</dt><dd>Python, Strands, agent skills</dd></dl>
+    </div>
+    <div class="next">
+      <p class="h">Next</p>
+      <p><a class="tl" href="/work/evalpolicy/">Why I’d block a model that scored higher</a></p>
+      <p class="soft">The same questions about evidence, as an open-source release gate you can run.</p>
+    </div>
+  </article>
+</div></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Utkarsh Shukla</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="footer">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/utkarshcs/" target="_blank" rel="noopener" data-track="linkedin_click" data-item="footer">LinkedIn</a></li>
+        <li><a href="https://github.com/ushukkla" target="_blank" rel="noopener" data-track="github_click" data-item="footer">GitHub</a></li>
+        <li><a href="https://x.com/ushukk" target="_blank" rel="noopener">X</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="footer">Résumé (PDF)</a></li>
+        <li><a href="/about/books/">Books</a></li>
+        <li><a href="/about/interests/">Interests</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

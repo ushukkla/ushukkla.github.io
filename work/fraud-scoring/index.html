@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud scoring under a ten-millisecond budget | Utkarsh Shukla</title>
+<meta name="description" content="Working on models for Visa Deep Authorization, a risk score for card-not-present payments that has to answer in under ten milliseconds.">
+<meta name="author" content="Utkarsh Shukla">
+<link rel="canonical" href="https://utkarshs.com/work/fraud-scoring/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Utkarsh Shukla">
+<meta property="og:title" content="Fraud scoring under a ten-millisecond budget | Utkarsh Shukla">
+<meta property="og:description" content="Working on models for Visa Deep Authorization, a risk score for card-not-present payments that has to answer in under ten milliseconds.">
+<meta property="og:url" content="https://utkarshs.com/work/fraud-scoring/">
+<meta property="og:image" content="https://utkarshs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Utkarsh Shukla. I build AI agents and test whether they’re ready to ship.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ushukk">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Fraud scoring under a ten-millisecond budget",
+  "author": {
+    "@type": "Person",
+    "name": "Utkarsh Shukla",
+    "url": "https://utkarshs.com/"
+  },
+  "url": "https://utkarshs.com/work/fraud-scoring/"
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-40P63Z5EN9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-40P63Z5EN9');
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#101114"/><path d="M22.5 15v19a9.5 9.5 0 0 0 19 0V15" fill="none" stroke="#fff" stroke-width="8"/></svg>Utkarsh Shukla</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/work/" aria-current="true">Work</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="nav">Résumé</a></li>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="nav">Email</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="page"><div class="wrap">
+  <article>
+    <div class="page-hd">
+      <p class="crumb"><a href="/work/">Work</a></p>
+      <h1>Fraud scoring under a ten-millisecond budget</h1>
+    </div>
+    <div class="case">
+      <div class="prose">
+        <p class="lead-in">At Visa I developed models for Deep Authorization, a score that estimates how risky an online card payment is while the payment is still being approved.</p>
+<h2>The problem</h2>
+        <p>When you pay online, nobody sees the card. The bank has to decide from the pattern: this card, this merchant, this amount, this moment, compared with what came before. A thief’s payment often looks normal by itself and strange in sequence.</p>
+        <h2>The budget</h2>
+        <p>The score is part of the payment, so it has a share of the time a shopper will wait. Ours was under ten milliseconds per transaction. A better model that answers in 50 isn’t better, because the decision has already been made without it.</p>
+        <p>That budget shapes everything. You ask of each feature and each layer: does this earn its time?</p>
+        <h2>The model</h2>
+        <p>Visa describes Deep Authorization as <a href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.20516.html" target="_blank" rel="noopener">a recurrent neural network for card-not-present payments</a>. Recurrent models suit this because they carry a summary of what’s happened so far. You update it with the new payment and don’t reread the whole history each time.</p>
+        <h2>My part</h2>
+        <p>I was one of the people developing the models. I also built anomaly detection on card-number data, with its Jenkins deployment pipeline, as groundwork for another of Visa’s fraud models, and an internal assistant that answered questions from Visa’s documentation.</p>
+        <p>I left in November 2023. Visa announced the product in March 2024, and results since then belong to the team that shipped and ran it.</p>
+        <h2>What stayed with me</h2>
+        <p>Wrong answers cost different people. A missed fraud costs the bank. A false alarm embarrasses someone at a checkout, and they may not try again. I’ve asked “wrong for whom?” about every model since.</p>
+      </div>
+      <dl class="facts"><dt>Company</dt><dd>Visa</dd><dt>Role</dt><dd>Senior Machine Learning Engineer</dd><dt>When</dt><dd>September 2022 to November 2023</dd><dt>My part</dt><dd>Model development, on a team</dd><dt>Public source</dt><dd><a class="tl" href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.20516.html" target="_blank" rel="noopener">Visa’s announcement</a></dd></dl>
+    </div>
+    <div class="next">
+      <p class="h">All work</p>
+      <p><a class="tl" href="/work/">The full history</a></p>
+      <p class="soft">Every company and role.</p>
+    </div>
+  </article>
+</div></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Utkarsh Shukla</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="footer">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/utkarshcs/" target="_blank" rel="noopener" data-track="linkedin_click" data-item="footer">LinkedIn</a></li>
+        <li><a href="https://github.com/ushukkla" target="_blank" rel="noopener" data-track="github_click" data-item="footer">GitHub</a></li>
+        <li><a href="https://x.com/ushukk" target="_blank" rel="noopener">X</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="footer">Résumé (PDF)</a></li>
+        <li><a href="/about/books/">Books</a></li>
+        <li><a href="/about/interests/">Interests</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

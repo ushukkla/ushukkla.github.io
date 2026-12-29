@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which month-end changes deserve a second look? | Utkarsh Shukla</title>
+<meta name="description" content="Leading anomaly detection for Walmart’s month-end close: forecasts, Isolation Forest and dollar thresholds, and why unusual and expensive aren’t the same thing.">
+<meta name="author" content="Utkarsh Shukla">
+<link rel="canonical" href="https://utkarshs.com/work/month-end-anomalies/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Utkarsh Shukla">
+<meta property="og:title" content="Which month-end changes deserve a second look? | Utkarsh Shukla">
+<meta property="og:description" content="Leading anomaly detection for Walmart’s month-end close: forecasts, Isolation Forest and dollar thresholds, and why unusual and expensive aren’t the same thing.">
+<meta property="og:url" content="https://utkarshs.com/work/month-end-anomalies/">
+<meta property="og:image" content="https://utkarshs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Utkarsh Shukla. I build AI agents and test whether they’re ready to ship.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ushukk">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Which month-end changes deserve a second look?",
+  "author": {
+    "@type": "Person",
+    "name": "Utkarsh Shukla",
+    "url": "https://utkarshs.com/"
+  },
+  "url": "https://utkarshs.com/work/month-end-anomalies/"
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-40P63Z5EN9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-40P63Z5EN9');
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#101114"/><path d="M22.5 15v19a9.5 9.5 0 0 0 19 0V15" fill="none" stroke="#fff" stroke-width="8"/></svg>Utkarsh Shukla</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/work/" aria-current="true">Work</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="nav">Résumé</a></li>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="nav">Email</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="page"><div class="wrap">
+  <article>
+    <div class="page-hd">
+      <p class="crumb"><a href="/work/">Work</a></p>
+      <h1>Which month-end changes deserve a second look?</h1>
+    </div>
+    <div class="case">
+      <div class="prose">
+        <p class="lead-in">At Walmart, I led work on a system that flagged unusual changes in month-end allocations for finance reviewers. It combined forecasts, Isolation Forest and dollar thresholds to focus attention on changes worth investigating.</p>
+<h2>Too many numbers, one deadline</h2>
+        <p>At the end of each month, a large company splits shared amounts across its departments. Most of the results are fine. A few aren’t, and they have to be found before the books close.</p>
+        <p>Finding them had been manual work. Reading this month against last month catches the big, obvious jumps. It’s much worse at catching a department that should have moved and didn’t.</p>
+
+        <h2>Unusual isn’t the same as important</h2>
+        <p>The obvious approach is to train a model to find outliers and send them to finance. It doesn’t work well on its own. Here’s why, with invented figures.</p>
+        <div class="tablebox" tabindex="0" role="region" aria-label="Unusual versus important">
+        <table class="data">
+          <caption>Invented figures, for illustration only</caption>
+          <thead><tr><th scope="col">Department</th><th scope="col">Usual monthly swing</th><th scope="col">This month</th><th scope="col" class="n">In dollars</th><th scope="col">Unusual?</th><th scope="col">Worth a look?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Greeting cards</th><td>1%</td><td>+9%</td><td class="n">$3,800</td><td>Very</td><td>Probably not</td></tr>
+            <tr><th scope="row">Seasonal</th><td>40%</td><td>+31%</td><td class="n">$2,100,000</td><td>No</td><td>Yes, if the forecast said it should fall</td></tr>
+            <tr><th scope="row">Dairy</th><td>3%</td><td>+8%</td><td class="n">$640,000</td><td>Yes</td><td>Yes, first</td></tr>
+            <tr><th scope="row">Hardware</th><td>4%</td><td>+3%</td><td class="n">$90,000</td><td>No</td><td>No</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>A statistical anomaly is strange compared with its own history. A material one is big enough to change a decision. Finance cares about the second and will forgive you for the first only a few times.</p>
+
+        <h2>The decision: three signals, each with a job</h2>
+        <ul>
+          <li><strong>A forecast</strong> says what this month should look like, so a department that’s always high in December isn’t flagged for being high in December.</li>
+          <li><strong>Isolation Forest</strong> finds rows that are odd in combination, where no single field looks wrong. It doesn’t need labeled errors, which matters because there’s rarely a tidy list of past mistakes.</li>
+          <li><strong>Graded dollar thresholds</strong> decide the order. The bigger the amount, the smaller the oddity needed to put it in front of someone.</li>
+        </ul>
+        <p>The result went down to department level, because “something is wrong in the total” isn’t a finding anyone can act on.</p>
+
+        <h2>The trade-off</h2>
+        <p>Every threshold is a choice between wasting a reviewer’s hour and missing an error. Set it low and they stop reading the list. Set it high and you’ve automated the part they could already see. So the levels can’t be a modeling decision alone. The people who answer for the close have to be comfortable with what gets past.</p>
+        <p>The system flags. A person decides. An allocation can look wrong and be right, because of a one-off deal or a reorganization the data doesn’t know about.</p>
+
+        <h2>What I was responsible for</h2>
+        <p>I led the anomaly-detection work, and I managed four engineers across it and Touchless, a tool that let finance staff build workflows from a plain-English description. That meant setting priorities with finance, running design and code reviews, and getting each engineer to own something in production, not just tickets.</p>
+        <p>The approach was later offered to other finance teams as a shared service, so nobody had to build their own.</p>
+
+        <h2>What I can’t tell you here</h2>
+        <p>The system was built to replace about 100 hours of manual review per close. I won’t publish how much it flagged or how often it was right, since that’s Walmart’s data. I’ve left out dollar figures too. Money reviewed, flagged, corrected and saved are four different numbers, and one headline figure tends to blur them.</p>
+
+        <h2>What I’d build in from the first day</h2>
+        <p>On any system like this, I’d record every dismissed alert with the reason. “Not a problem, and here’s why” is the label you wish you had six months later, when you want to know whether the thresholds are any good.</p>
+      </div>
+      <dl class="facts"><dt>Company</dt><dd>Walmart</dd><dt>Role</dt><dd>Senior Machine Learning Engineer</dd><dt>When</dt><dd>2024 to 2026</dd><dt>I owned</dt><dd>The anomaly-detection work; managed 4 engineers</dd><dt>Built with</dt><dd>Forecasting, Isolation Forest, dollar thresholds</dd></dl>
+    </div>
+    <div class="next">
+      <p class="h">Next</p>
+      <p><a class="tl" href="/work/fraud-scoring/">Fraud scoring under a ten-millisecond budget</a></p>
+      <p class="soft">The same question with no time to ask a person.</p>
+    </div>
+  </article>
+</div></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Utkarsh Shukla</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="footer">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/utkarshcs/" target="_blank" rel="noopener" data-track="linkedin_click" data-item="footer">LinkedIn</a></li>
+        <li><a href="https://github.com/ushukkla" target="_blank" rel="noopener" data-track="github_click" data-item="footer">GitHub</a></li>
+        <li><a href="https://x.com/ushukk" target="_blank" rel="noopener">X</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="footer">Résumé (PDF)</a></li>
+        <li><a href="/about/books/">Books</a></li>
+        <li><a href="/about/interests/">Interests</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

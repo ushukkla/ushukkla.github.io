@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I’d block a model that scored higher | Utkarsh Shukla</title>
+<meta name="description" content="A candidate model answers four more questions correctly overall and 32 fewer in German. How evalpolicy, an open-source release gate, decides, and what that strictness costs.">
+<meta name="author" content="Utkarsh Shukla">
+<link rel="canonical" href="https://utkarshs.com/work/evalpolicy/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Utkarsh Shukla">
+<meta property="og:title" content="Why I’d block a model that scored higher | Utkarsh Shukla">
+<meta property="og:description" content="A candidate model answers four more questions correctly overall and 32 fewer in German. How evalpolicy, an open-source release gate, decides, and what that strictness costs.">
+<meta property="og:url" content="https://utkarshs.com/work/evalpolicy/">
+<meta property="og:image" content="https://utkarshs.com/work/evalpolicy/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The model got 4 more answers right overall. It got 32 fewer right in German. Release blocked.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ushukk">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Why I’d block a model that scored higher",
+  "author": {
+    "@type": "Person",
+    "name": "Utkarsh Shukla",
+    "url": "https://utkarshs.com/"
+  },
+  "datePublished": "2026-12-29",
+  "url": "https://utkarshs.com/work/evalpolicy/",
+  "image": "https://utkarshs.com/work/evalpolicy/og.png",
+  "about": [
+    "LLM evaluation",
+    "Release gates",
+    "Non-inferiority testing"
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-40P63Z5EN9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-40P63Z5EN9');
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#101114"/><path d="M22.5 15v19a9.5 9.5 0 0 0 19 0V15" fill="none" stroke="#fff" stroke-width="8"/></svg>Utkarsh Shukla</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/work/" aria-current="true">Work</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="nav">Résumé</a></li>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="nav">Email</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="page"><div class="wrap">
+  <article>
+    <div class="page-hd">
+      <p class="crumb"><a href="/work/">Work</a></p>
+      <h1>Why I’d block a model that scored higher</h1>
+    </div>
+    <div class="case">
+      <div class="prose">
+        <div class="lead-in stack">
+          <p>A candidate model gets 888 of 1,200 questions right. The previous version got 884. If the overall score were the only check, I’d have a green build.</p>
+          <p>The extra four correct answers hide a trade. English gained 24, Hindi gained 12, and German lost 32.</p>
+          <p>The release decision depends on whether we’re willing to accept that loss for German users. The example policy sets that limit in advance.</p>
+        </div>
+
+        <p>I wrote <a href="https://github.com/ushukkla/evalpolicy" target="_blank" rel="noopener" data-track="repo_open" data-item="evalpolicy-case">evalpolicy</a> to make that kind of decision explicit. This page walks through one example from its demo. The data is synthetic: I generated it to have this shape, and it doesn’t come from any employer’s system.</p>
+
+        <h2>The average did its job</h2>
+        <p>Each language has 400 questions, so the average treats a German answer and an English answer as interchangeable. +24, +12 and −32 add up to +4. Nothing is wrong with the arithmetic. It answers “did the total go up?”, and nobody using the German product asked that.</p>
+        <p>You can fix this by staring at a table before every release. That works until the week someone is in a hurry, or until there are 30 slices instead of three. I wanted the question asked every time, by something that doesn’t get tired, with a limit written down before anyone sees the result.</p>
+
+        <div class="tablebox" tabindex="0" role="region" aria-label="Results by language">
+        <table class="data">
+          <caption>Correct answers out of 400 per language and 1,200 overall. The limit is a drop of 2 points.</caption>
+          <thead><tr><th scope="col">Questions</th><th scope="col" class="n">Shipped</th><th scope="col" class="n">Candidate</th><th scope="col" class="n hs">Change</th><th scope="col" class="n">Points</th><th scope="col" class="n hs">90% interval</th><th scope="col">Verdict</th></tr></thead>
+          <tbody><tr><th scope="row">English</th><td class="n">305</td><td class="n">329</td><td class="n hs">+24</td><td class="n">+6.0</td><td class="n hs">+3.8 to +8.2</td><td class="good">Pass</td></tr><tr><th scope="row">Hindi</th><td class="n">300</td><td class="n">312</td><td class="n hs">+12</td><td class="n">+3.0</td><td class="n hs">+1.6 to +4.4</td><td class="good">Pass</td></tr><tr><th scope="row">German</th><td class="n">279</td><td class="n">247</td><td class="n hs">−32</td><td class="n bad">−8.0</td><td class="n hs">−10.1 to −5.9</td><td class="bad">Fail</td></tr><tr><th scope="row">Overall</th><td class="n">884</td><td class="n">888</td><td class="n hs">+4</td><td class="n">+0.3</td><td class="n hs">−0.9 to +1.6</td><td class="good">Pass</td></tr></tbody>
+        </table>
+        </div>
+
+        <h2>The policy comes first</h2>
+        <p>This is the rule that blocks the release, from <a href="https://github.com/ushukkla/evalpolicy/blob/b7142aa6dadfa11bd7d5288ac6448bae59271506/examples/policies/org.yaml" target="_blank" rel="noopener" data-track="repo_open" data-item="examples/policies/org.yaml">org.yaml</a>:</p>
+<pre tabindex="0"><code>- id: core-qa-no-regression
+  eval: core.qa
+  type: non_regression
+  margin: 0.02            <span class="c"># may lose at most 2 points...</span>
+  slice_by: language      <span class="c"># ...overall, or in any language</span>
+  min_slice_samples: 100
+  cluster_by: doc_id      <span class="c"># questions on one document aren't independent</span>
+  locked: true</code></pre>
+        <p>Two points is a judgment, not a discovery. Someone has to decide what loss they’d defend to a German customer. What the file changes is when they decide: before the numbers arrive, in a pull request, with a name on it.</p>
+        <p><code>locked</code> matters just as much. A product team can extend this file and tighten it. If they try to loosen it, the policy won’t load:</p>
+<pre tabindex="0"><code>evalpolicy: policy 'team-testgen-loosened' (extends 'org-floors') loosens locked policy:
+  - rule 'core-qa-no-regression': margin widened 0.02 -&gt; 0.1</code></pre>
+        <p>To show what a plain average would do, I removed the <code>slice_by</code> line from a temporary copy of the organization’s own file and ran the gate again. It passed. That’s the “overall score only” view on the home page.</p>
+
+        <h2>Is the German drop real?</h2>
+        <p>A model can lose a few questions by luck, so the gate has to separate a bad draw from a bad model.</p>
+        <figure>
+          <svg class="chart" viewBox="0 0 360 232" style="max-width:480px" role="img" aria-labelledby="ch-t"><title id="ch-t">Change in accuracy with 90% intervals. English +6.0 points, Hindi +3.0 and overall +0.3 are on the allowed side of the minus 2 limit. German, −8.0, lies entirely beyond it.</title><rect x="74" y="22" width="125.5" height="172" fill="#FEF3F2"/><path d="M99.1 22v172" stroke="#E3E5E8"/><text class="m" x="99.1" y="211" text-anchor="middle" style="font-size:12px">−10</text><path d="M161.8 22v172" stroke="#E3E5E8"/><text class="m" x="161.8" y="211" text-anchor="middle" style="font-size:12px">−5</text><path d="M224.5 22v172" stroke="#626570"/><text class="m" x="224.5" y="211" text-anchor="middle" style="font-size:12px">0</text><path d="M287.3 22v172" stroke="#E3E5E8"/><text class="m" x="287.3" y="211" text-anchor="middle" style="font-size:12px">+5</text><path d="M350.0 22v172" stroke="#E3E5E8"/><text class="m" x="350.0" y="211" text-anchor="middle" style="font-size:12px">+10</text><path d="M199.5 18v176" stroke="#B42318" stroke-width="1.5" stroke-dasharray="4 3"/><text x="199.5" y="12" text-anchor="middle" style="font-size:12px;fill:#B42318">limit, −2</text><text x="0" y="50" style="font-size:13px">English</text><path d="M272.0 46H327.6M272.0 41v10M327.6 41v10" stroke="#101114" stroke-width="2" fill="none"/><circle cx="299.8" cy="46" r="4.5" fill="#101114"/><text x="0" y="92" style="font-size:13px">Hindi</text><path d="M245.2 88H279.2M245.2 83v10M279.2 83v10" stroke="#101114" stroke-width="2" fill="none"/><circle cx="262.2" cy="88" r="4.5" fill="#101114"/><text x="0" y="134" style="font-size:13px">German</text><path d="M97.6 130H150.7M97.6 125v10M150.7 125v10" stroke="#B42318" stroke-width="2" fill="none"/><circle cx="124.2" cy="130" r="4.5" fill="#B42318"/><text x="0" y="176" style="font-size:13px">Overall</text><path d="M213.1 172H244.4M213.1 167v10M244.4 167v10" stroke="#101114" stroke-width="2" fill="none"/><circle cx="228.7" cy="172" r="4.5" fill="#101114"/><text class="m" x="212.0" y="228" text-anchor="middle" style="font-size:12px">change, percentage points</text></svg>
+          <figcaption>Dots are the measured change. Bars are 90% intervals. The shaded side is past the limit.</figcaption>
+        </figure>
+        <h3>Same questions, compared one by one</h3>
+        <p>Both models answered the same 1,200 questions. Comparing them pair by pair removes most of the noise that comes from some questions being hard for everyone. The test is a non-inferiority test: it doesn’t ask whether the candidate is better, only whether it’s worse by more than the limit.</p>
+        <h3>An interval, not a point</h3>
+        <p>The German change is −8.0 points, with a 90% interval of about −10.1 to −5.9. The interval is 90% because each side is tested at 5%. All of it sits below −2, so “the drop was inside the limit and we got unlucky” isn’t a good explanation.</p>
+        <h3>Questions that share a document</h3>
+        <p>In the demo, four questions come from each document. If a model misreads the document, it can miss all four, and that’s closer to one mistake than four. Cluster-robust standard errors count documents, not questions. Evan Miller’s <a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">paper on error bars for evals</a> is a clear explanation of this and of paired comparison.</p>
+        <h3>Many checks, more false alarms</h3>
+        <p>Check 30 slices and one or two will probably look bad by chance. evalpolicy adjusts its failure tests for that with Holm’s method. The German result still fails comfortably after the adjustment. Passing needs no such correction, because a release has to pass every check at once.</p>
+
+        <h2>Three answers, not two</h2>
+        <p>If an interval straddles the limit, the honest answer is that we don’t know. evalpolicy returns <strong>inconclusive</strong>, with its own exit code and an estimate of how many more questions would settle it. It gives the same answer when the baseline is missing or the eval itself changed between runs. A missing result for the candidate is a failure.</p>
+        <p>I like this verdict more than the other two. “Pass” and “fail” end a conversation. “Inconclusive” says which evidence to go and get.</p>
+
+        <h2>What strictness costs</h2>
+        <p>The same policy also blocks models that did nothing wrong. I simulated a candidate that is exactly as accurate as the shipped model in all three languages, where 8% of answers flip, evenly in both directions. Then I put it through the real gate 1,000 times.</p>
+        <div class="tablebox" tabindex="0" role="region" aria-label="Cost of strictness">
+        <table class="data">
+          <caption>How often an equally good model gets through. Simulated.</caption>
+          <thead><tr><th scope="col">Questions per language</th><th scope="col">Allowed drop</th><th scope="col" class="n">Pass</th><th scope="col" class="n">Inconclusive</th><th scope="col" class="n">Fail</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">400 (the demo)</th><td>2 points</td><td class="n bad">6%</td><td class="n">94%</td><td class="n">0%</td></tr>
+            <tr><th scope="row">1,200</th><td>2 points</td><td class="n">48%</td><td class="n">52%</td><td class="n">0%</td></tr>
+            <tr><th scope="row">2,000</th><td>2 points</td><td class="n">82%</td><td class="n">18%</td><td class="n">0%</td></tr>
+            <tr><th scope="row">400</th><td>4 points</td><td class="n">69%</td><td class="n">31%</td><td class="n">0%</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>With 400 questions per language, a model with no regression at all gets stuck 94% of the time. It never failed, but on this policy inconclusive blocks too. A team that hits that wall every week will find a way around the gate, and then you have no gate.</p>
+        <p>So a tight limit is a commitment to pay for enough questions. If you can’t, there are honest ways out: allow a larger drop and say so, warn instead of block on low-stakes evals, or grant a waiver. In evalpolicy a waiver needs a reason, a named approver and an expiry date, and some rules, like the safety floor, can’t be waived at all.</p>
+
+        <h2>What I’d do with this release</h2>
+        <p>Block it, then read the 32 German answers that went wrong. If they share a cause, fix it and rerun. If the English gain is worth having now, ship it to English and Hindi and keep German on the old model. If someone decides German can wait, that’s allowed too, and the waiver will have their name on it.</p>
+
+        <h2>What it is, and what it isn’t</h2>
+        <p>The gate never calls a model. An eval runner, such as Inspect AI or lm-evaluation-harness, asks the questions and scores the answers. evalpolicy reads those scores and decides whether they’re good enough to ship. Teams keep whatever runner they like, and the organization gets one release rule. The rule is about 400 lines of <a href="https://github.com/ushukkla/evalpolicy/blob/b7142aa6dadfa11bd7d5288ac6448bae59271506/src/evalpolicy/engine.py" target="_blank" rel="noopener" data-track="repo_open" data-item="src/evalpolicy/engine.py">engine</a> and 200 of <a href="https://github.com/ushukkla/evalpolicy/blob/b7142aa6dadfa11bd7d5288ac6448bae59271506/src/evalpolicy/stats.py" target="_blank" rel="noopener" data-track="repo_open" data-item="src/evalpolicy/stats.py">statistics</a>.</p>
+
+        <h2>Limits</h2>
+        <ul>
+          <li><strong>The demo is cleaner than life.</strong> Its changes all go one way within a language: no German answer improved and no English answer got worse. Real models change in both directions, which widens the intervals.</li>
+          <li><strong>A slice you didn’t name stays hidden.</strong> The gate checks languages because the policy says so. If the regression is in long questions, nobody finds out.</li>
+          <li><strong>It trusts the scores.</strong> If the grader is biased, the gate will enforce the bias precisely. Checking an LLM judge against people isn’t built yet.</li>
+          <li><strong>Rerunning until it’s green breaks the math.</strong> The tests assume one look. Sequential tests are on the roadmap.</li>
+        </ul>
+
+        <h2>Run it yourself</h2>
+<pre tabindex="0"><code>git clone https://github.com/ushukkla/evalpolicy &amp;&amp; cd evalpolicy
+git checkout b7142aa6dadf
+pip install -e .
+python examples/make_demo_data.py examples/runs   <span class="c"># seed 2026</span>
+evalpolicy gate -p examples/policies/team-testgen.yaml \
+  -c examples/runs/candidate -b examples/runs/baseline
+<span class="c"># to reproduce the overall-only view, delete the slice_by line
+# from examples/policies/org.yaml and run the gate again</span></code></pre>
+        <p>The numbers on this page come from the gate’s own output: <a href="/work/evalpolicy/report-published.json">the published policy</a>, <a href="/work/evalpolicy/report-overall-only.json">the overall-only copy</a>, and <a href="/work/evalpolicy/strictness.py">the strictness simulation</a>. In the repository, start with <a href="https://github.com/ushukkla/evalpolicy/blob/b7142aa6dadfa11bd7d5288ac6448bae59271506/examples/make_demo_data.py" target="_blank" rel="noopener" data-track="repo_open" data-item="examples/make_demo_data.py">the demo data</a> and <a href="https://github.com/ushukkla/evalpolicy/blob/b7142aa6dadfa11bd7d5288ac6448bae59271506/tests/test_engine.py" target="_blank" rel="noopener" data-track="repo_open" data-item="tests/test_engine.py">the engine tests</a>. One of them checks that a regression hidden in the average is caught only when slicing is on.</p>
+      </div>
+      <dl class="facts">
+        <dt>Project</dt><dd>evalpolicy, open source (Apache 2.0)</dd>
+        <dt>My part</dt><dd>All of it: design, statistics, code and tests</dd>
+        <dt>Status</dt><dd>v0.1</dd>
+        <dt>Data here</dt><dd>Synthetic, seed 2026</dd>
+        <dt>Code</dt><dd><a class="tl" href="https://github.com/ushukkla/evalpolicy" target="_blank" rel="noopener" data-track="repo_open" data-item="evalpolicy-facts">GitHub</a></dd>
+      </dl>
+    </div>
+    <div class="next">
+      <p class="h">Related</p>
+      <p><a class="tl" href="/writing/the-well-organized-nothing/">The Well-Organized Nothing</a></p>
+      <p class="soft">An essay about what happens when a number becomes the goal. The same trap, for people.</p>
+    </div>
+  </article>
+</div></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Utkarsh Shukla</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="footer">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/utkarshcs/" target="_blank" rel="noopener" data-track="linkedin_click" data-item="footer">LinkedIn</a></li>
+        <li><a href="https://github.com/ushukkla" target="_blank" rel="noopener" data-track="github_click" data-item="footer">GitHub</a></li>
+        <li><a href="https://x.com/ushukk" target="_blank" rel="noopener">X</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="footer">Résumé (PDF)</a></li>
+        <li><a href="/about/books/">Books</a></li>
+        <li><a href="/about/interests/">Interests</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

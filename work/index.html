@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work and case studies | Utkarsh Shukla</title>
+<meta name="description" content="Case studies and work history: AI agents and evals at Tricentis, finance anomaly detection at Walmart, fraud scoring at Visa, and independent projects.">
+<meta name="author" content="Utkarsh Shukla">
+<link rel="canonical" href="https://utkarshs.com/work/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Utkarsh Shukla">
+<meta property="og:title" content="Work and case studies | Utkarsh Shukla">
+<meta property="og:description" content="Case studies and work history: AI agents and evals at Tricentis, finance anomaly detection at Walmart, fraud scoring at Visa, and independent projects.">
+<meta property="og:url" content="https://utkarshs.com/work/">
+<meta property="og:image" content="https://utkarshs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Utkarsh Shukla. I build AI agents and test whether they’re ready to ship.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ushukk">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-40P63Z5EN9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-40P63Z5EN9');
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#101114"/><path d="M22.5 15v19a9.5 9.5 0 0 0 19 0V15" fill="none" stroke="#fff" stroke-width="8"/></svg>Utkarsh Shukla</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/work/" aria-current="page">Work</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="nav">Résumé</a></li>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="nav">Email</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="page"><div class="wrap">
+  <div class="page-hd">
+    <h1>Work</h1>
+    <p class="lede">Seven years, most of it spent on one question: when should people rely on what a model says? I’ve worked on it for fraud, finance, robotics and now AI agents.</p>
+  </div>
+</div></div>
+
+<section class="sec" style="padding-top:72px" aria-labelledby="f-h"><div class="wrap"><div class="sec-in">
+  <div class="side"><h2 id="f-h">Case studies</h2><p>How I decided, and what I’d still like to know.</p></div>
+  <div><ul class="rows">
+          <li>
+            <p class="meta">Open source, 2026</p>
+            <h3><a href="/work/evalpolicy/" data-track="case_open" data-item="evalpolicy-work">Why I’d block a model that scored higher</a></h3>
+            <p class="body">evalpolicy is a release gate for AI models. In its demo, a better average hides a German regression, and the gate catches it.</p>
+          </li>
+          <li>
+            <p class="meta">Tricentis, 2026</p>
+            <h3><a href="/work/agent-migration/" data-track="case_open" data-item="agent-migration">How do you switch agents without breaking existing workflows?</a></h3>
+            <p class="body">I rebuilt the qTest chat agent so it could find and update test cases. I moved it over in four slices, compared new with old as I went, and made changes to customer data wait for a person.</p>
+          </li>
+          <li>
+            <p class="meta">Tricentis, 2026</p>
+            <h3><a href="/work/repeatable-verdicts/" data-track="case_open" data-item="repeatable-verdicts">Would the same defect get the same verdict twice?</a></h3>
+            <p class="body">I built a harness to check whether a bug report had enough detail to become a regression test. I ran each of 41 labeled defects three times, so I could spot the ones where the agent changed its mind.</p>
+          </li>
+          <li>
+            <p class="meta">Walmart, 2024 to 2026</p>
+            <h3><a href="/work/month-end-anomalies/" data-track="case_open" data-item="month-end-anomalies">Which month-end changes deserve a second look?</a></h3>
+            <p class="body">I led work on a system that flagged unusual changes in month-end allocations for finance reviewers. It combined forecasts, Isolation Forest and dollar thresholds, because the strangest number is rarely the most expensive one.</p>
+          </li>
+          <li>
+            <p class="meta">Visa, 2022 to 2023</p>
+            <h3><a href="/work/fraud-scoring/" data-track="case_open" data-item="fraud-scoring">Fraud scoring under a ten-millisecond budget</a></h3>
+            <p class="body">I worked on a risk score for online card payments that has to answer while the payment is still being approved.</p>
+          </li>
+  </ul></div>
+</div></div></section>
+
+<div class="wrap">
+  <div class="block" id="history">
+    <h2>History</h2>
+    
+      <section class="job" id="tricentis" aria-labelledby="tricentis-h">
+        <div><h3 id="tricentis-h">Tricentis</h3><p class="role">Senior Software Engineer, AI</p><p class="when">April 2026 to now. Austin, Texas</p></div>
+        <div class="main">
+          <p>Tricentis makes software that large companies use to test their own. I build the agents inside its AI products and lead 5 engineers across offices, and I own 4 epics.</p>
+          <ul>
+            <li><b>The qTest chat agent.</b> I wrote the plan to rebuild it and shipped it in slices. <a class="tl" href="/work/agent-migration/">Agent case study</a></li>
+            <li><b>Is this ready to automate?</b> I built the skill that judges bug reports, and the harness that judges the skill. <a class="tl" href="/work/repeatable-verdicts/">Evaluation case study</a>. I now lead a background loop that scores each generated test case, retries the ones that fail up to twice, and flags what still isn’t good enough.</li>
+            <li><b>Failures nobody was told about.</b> I traced a silent loss of generated test cases between generation and delivery. I also fixed a bulk edit that said “done” when nothing had changed. It now confirms only what was saved.</li>
+            <li><b>Security.</b> I moved Product Security’s hardened defense against prompt injection into the chat and generation agents, in three tiers.</li>
+            <li><b>How the team works.</b> Each engineer owns whole stories. Anything non-trivial gets a short design doc first and a demo at the end, and setup guides double as a way to learn the system. I work directly with the customers piloting it.</li>
+          </ul>
+          <p class="soft">For scale: more than 85 merged pull requests across 12 repositories. Python, LangGraph, Strands, MCP and A2A.</p></div>
+      </section>
+    
+      <section class="job" id="walmart" aria-labelledby="walmart-h">
+        <div><h3 id="walmart-h">Walmart</h3><p class="role">Senior Machine Learning Engineer</p><p class="when">October 2024 to March 2026. Bentonville, Arkansas</p></div>
+        <div class="main">
+          <p>I built AI tools for Walmart’s finance organization and managed 4 engineers. I set priorities with finance, ran design and code reviews, and made sure each engineer owned something in production.</p>
+          <ul>
+            <li><b>Month-end anomaly detection.</b> I led it, down to department level. <a class="tl" href="/work/month-end-anomalies/">Month-end case study</a></li>
+            <li><b>Touchless.</b> Someone in finance describes a report or pipeline in plain English, and a visual builder and an agent turn it into a running, monitored workflow.</li>
+            <li><b>An agent that explains failures.</b> It had 11 tools over workflow-run data, so the CEO’s office could ask why a finance workflow broke and what to fix.</li>
+            <li><b>Merchant-deal forecasting.</b> Models that checked whether an odd discount trend was real.</li>
+          </ul>
+          <p class="soft">Walmart’s Bravo and AI Innovator awards.</p></div>
+      </section>
+    
+      <section class="job" id="cortal" aria-labelledby="cortal-h">
+        <div><h3 id="cortal-h">Cortal Insight</h3><p class="role">Co-Founder and Founding Engineer</p><p class="when">November 2023 to April 2024. Austin, Texas</p></div>
+        <div class="main">
+          <p>Robots learn from images, and bad images teach bad habits. I built a retrieval-based check that explains why each image passes or fails. Validation got 30% faster and 25% more accurate.</p>
+          <p>I also built command-line pipelines for hundreds of gigabytes of Parquet, so customers could run their own data. The company has since moved to a different product.</p></div>
+      </section>
+    
+      <section class="job" id="visa" aria-labelledby="visa-h">
+        <div><h3 id="visa-h">Visa</h3><p class="role">Senior Machine Learning Engineer</p><p class="when">September 2022 to November 2023. Austin, Texas</p></div>
+        <div class="main">
+          <p>I developed models for Deep Authorization, a risk score for card payments made online. <a class="tl" href="/work/fraud-scoring/">Fraud scoring case study</a></p>
+          <p>I also shipped an internal assistant that answers from Visa’s documentation, and built anomaly detection on card-number data as groundwork for another fraud model.</p></div>
+      </section>
+    
+      <details class="job" id="opnbx">
+        <summary><h3>Opnbx.ai</h3><p>Founding Engineer and CTO<br><span class="when">2021 to 2022. Remote</span></p></summary>
+        <div class="main">
+          <p>An AI-driven sales platform, and my first time as a founding engineer. I built the customer-sentiment model behind it, the pipeline that took it from staging to production, and the services that scheduled calls.</p></div>
+      </details>
+    
+      <details class="job" id="schnackel">
+        <summary><h3>Schnackel Engineers</h3><p>Software Engineer<br><span class="when">July 2021 to August 2022. Omaha, Nebraska</span></p></summary>
+        <div class="main">
+          <p>I built an algorithm that finds the shortest 3D route around obstacles in a building, using convex hulls and linear programming. It cut building design costs by 58%.</p></div>
+      </details>
+    
+      <details class="job" id="infosys">
+        <summary><h3>Infosys</h3><p>Data Scientist<br><span class="when">September 2018 to July 2019. Mysore, India</span></p></summary>
+        <div class="main">
+          <p>I built a model that placed 5,000 trainees into training tracks, with 97% accuracy, and a system for assigning interns to projects.</p></div>
+      </details>
+    
+      <details class="job" id="coinally">
+        <summary><h3>Coinally</h3><p>Full-Stack Developer<br><span class="when">2018. New Delhi, India</span></p></summary>
+        <div class="main">
+          <p>A crypto trading dashboard connected to Binance and Bittrex. I cut the time to place an order from 1.56 to 0.89 seconds.</p></div>
+      </details>
+  </div>
+
+  <div class="block" id="projects"><h2>Built on my own</h2>
+    <ul class="rows" style="max-width:760px">
+          <li>
+            <h3><a href="/work/evalpolicy/" data-track="case_open" data-item="evalpolicy-list">evalpolicy</a></h3>
+            <p class="body">For teams who ship models and argue about thresholds. It reads eval results from the tools you already use, applies a policy, and answers pass, fail or inconclusive.</p>
+            <p class="stage"><b>Open source, v0.1.</b> The engine, command line and GitHub Action work today. <a class="tl" href="https://github.com/ushukkla/evalpolicy" target="_blank" rel="noopener" data-track="repo_open" data-item="evalpolicy-list">Read the code</a></p>
+          </li>
+          <li>
+            <h3><a href="https://trysentrix.com/" target="_blank" rel="noopener" data-track="project_open" data-item="sentrix">Sentrix</a></h3>
+            <p class="body">For engineering leaders whose teams merge code written by AI. Fixed rules read every change first, then a model you choose reads it and has to cite lines. Each finding and approval goes into a signed record.</p>
+            <p class="stage"><b>Early access, advisory.</b> It reviews and records today. Blocking a merge is still in development.</p>
+          </li>
+          <li>
+            <h3 id="legaldesk"><a href="https://legaldeskai.fly.dev/" target="_blank" rel="noopener" data-track="project_open" data-item="legaldesk">LegalDesk</a></h3>
+            <p class="body">For advocates in India who spend the evening finding out what’s listed tomorrow. It reads cause lists and court records, says what changed, and translates orders between Hindi and English.</p>
+            <p class="stage"><b>Early access.</b> Built first for the Allahabad High Court.</p>
+          </li>
+          <li>
+            <h3 id="ascend">Ascend AI</h3>
+            <p class="body">A business could build an assistant on its own documents without writing code, with rules for what each assistant was allowed to do.</p>
+            <p class="stage"><b>Past work.</b> I founded it and ran it from 2023 to April 2025.</p>
+          </li>
+    </ul>
+  </div>
+
+  <div class="block"><h2>Skills and background</h2>
+    <dl>
+      <div class="kv"><dt>Agents</dt><dd>Tool calling, sub-agents, human approval, durable background tasks. MCP, A2A, LangGraph and Deep Agents, Strands</dd></div>
+      <div class="kv"><dt>Evaluation and safety</dt><dd>Multi-run harnesses, labeled datasets, parity suites, release gates, prompt-injection defense, feature-flagged rollouts</dd></div>
+      <div class="kv"><dt>Machine learning</dt><dd>Anomaly detection, fraud models, forecasting, computer vision, linear programming. PyTorch, JAX, Hugging Face</dd></div>
+      <div class="kv"><dt>Data and infrastructure</dt><dd>Python, SQL, C++. Kafka, Spark, BigQuery, Milvus, Kubernetes, Docker, SageMaker, Jenkins</dd></div>
+      <div class="kv"><dt>Education</dt><dd>M.S. in Artificial Intelligence and Robotics, University at Buffalo, 2021<br>B.Tech. in Computer Science, AKTU, India, 2018</dd></div>
+      <div class="kv"><dt>Competitions</dt><dd>2nd place, ACM-ICPC North America regional<br>Top 10, NeurIPS 2020 MineRL<br>1st place, UB Autonomous Vehicle Challenge 2020, leading a team of 5</dd></div>
+      <div class="kv"><dt>Open source and papers</dt><dd>Google Summer of Code 2017, with Mozilla<br>First author, <a class="tl" href="https://doi.org/10.1007/978-981-13-1747-7_47" target="_blank" rel="noopener">“Bench Automation Computer Using Raspberry Pi”</a>, Springer, 2019</dd></div>
+    </dl>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Utkarsh Shukla</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="footer">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/utkarshcs/" target="_blank" rel="noopener" data-track="linkedin_click" data-item="footer">LinkedIn</a></li>
+        <li><a href="https://github.com/ushukkla" target="_blank" rel="noopener" data-track="github_click" data-item="footer">GitHub</a></li>
+        <li><a href="https://x.com/ushukk" target="_blank" rel="noopener">X</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="footer">Résumé (PDF)</a></li>
+        <li><a href="/about/books/">Books</a></li>
+        <li><a href="/about/interests/">Interests</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

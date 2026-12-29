@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching agents without breaking existing workflows | Utkarsh Shukla</title>
+<meta name="description" content="How I rebuilt the qTest chat agent on LangGraph Deep Agents in four slices, compared old with new, and put a person in front of every write.">
+<meta name="author" content="Utkarsh Shukla">
+<link rel="canonical" href="https://utkarshs.com/work/agent-migration/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Utkarsh Shukla">
+<meta property="og:title" content="Switching agents without breaking existing workflows | Utkarsh Shukla">
+<meta property="og:description" content="How I rebuilt the qTest chat agent on LangGraph Deep Agents in four slices, compared old with new, and put a person in front of every write.">
+<meta property="og:url" content="https://utkarshs.com/work/agent-migration/">
+<meta property="og:image" content="https://utkarshs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Utkarsh Shukla. I build AI agents and test whether they’re ready to ship.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@ushukk">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How do you switch agents without breaking existing workflows?",
+  "author": {
+    "@type": "Person",
+    "name": "Utkarsh Shukla",
+    "url": "https://utkarshs.com/"
+  },
+  "url": "https://utkarshs.com/work/agent-migration/"
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-40P63Z5EN9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-40P63Z5EN9');
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#101114"/><path d="M22.5 15v19a9.5 9.5 0 0 0 19 0V15" fill="none" stroke="#fff" stroke-width="8"/></svg>Utkarsh Shukla</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/work/" aria-current="true">Work</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="nav">Résumé</a></li>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="nav">Email</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div class="page"><div class="wrap">
+  <article>
+    <div class="page-hd">
+      <p class="crumb"><a href="/work/">Work</a></p>
+      <h1>How do you switch agents without breaking existing workflows?</h1>
+    </div>
+    <div class="case">
+      <div class="prose">
+        <p class="lead-in">I rebuilt the qTest chat agent so it could find and update test cases. I moved it over in four slices, compared the new path with the old one as I went, and made changes to customer data wait for a person to review them.</p>
+<h2>One graph did everything</h2>
+        <p>qTest is where Tricentis customers keep their software tests. Its chat agent was a hand-built LangGraph workflow. Moderation, chat history and usage checks lived in the same graph as the work itself, so changing any of them meant changing the thing everything else ran through.</p>
+        <p>The new agent also had to do more. Answering a question about a test case is low risk. Editing 40 of them in someone’s project isn’t.</p>
+
+        <h2>What couldn’t break</h2>
+        <ul>
+          <li>People were using the old agent, and it had behavior they relied on, written down or not.</li>
+          <li>Some jobs, like generating test cases, run far longer than a chat reply.</li>
+          <li>Anything that writes to a customer’s project has to be right, or at least reversible and visible.</li>
+        </ul>
+
+        <h2>The decision: slices, not a rewrite</h2>
+        <p>I wrote the roadmap and split the move into pieces small enough to review properly. Moderation, history and usage checks came out first, as middleware around the agent. Then the agent itself moved to Deep Agents in four slices: its tools over MCP, the multi-step tools, the specialist agent it delegates to over A2A, and approval for risky actions. Each had a design doc before it had code.</p>
+        <p>For chat history I added a developer switch that sent any single request down the old path or the new one. That made the comparison concrete: same request, two implementations, look at the difference.</p>
+        <p>A single rewrite would have been faster to plan and much harder to review. Leaving the old graph alone and adding to it would have avoided the risk this year and made it bigger next year. Slices cost something too: for a while there are two of everything, and someone has to keep both working.</p>
+
+        <figure>
+          <div class="arch" role="img" aria-label="A request goes through middleware for moderation, history and usage checks, then to the agent, which plans. The agent can call qTest tools over MCP, hand work to a specialist agent over A2A, or start a background task. Anything that writes waits for a person before it reaches qTest.">
+            <div class="b plain">A request in chat</div><div class="dn"></div>
+            <div class="b"><b>Middleware</b><span>moderation, chat history, usage checks</span></div><div class="dn"></div>
+            <div class="b"><b>The agent</b><span>plans the job, picks what to use</span></div><div class="dn"></div>
+            <div class="row"><div class="b theirs"><b>qTest tools</b><span>over MCP</span></div><div class="b theirs"><b>Test-generation agent</b><span>over A2A</span></div><div class="b"><b>Background tasks</b><span>long jobs, live progress</span></div></div><div class="dn"></div>
+            <div class="b"><b>Approval</b><span>every write waits for a person</span></div><div class="dn"></div>
+            <div class="b plain">The customer’s qTest project</div>
+          </div>
+          <figcaption><span class="legend"><span><i></i>I built or rebuilt this part</span><span><i class="d"></i>Shared with, or owned by, other teams</span></span></figcaption>
+        </figure>
+
+        <h2>Who did what</h2>
+        <p>I designed and built the middleware, the four slices and the background tasks, and later owned the move of test generation out of the chat agent and into its own service. The hardened moderation prompt came from Product Security; I put it into the agents in three tiers. The qTest team owns the tools on its side. A senior colleague reviewed the design plans, and one of them I had to start over.</p>
+
+        <h2>The design I had to redo</h2>
+        <p>An agent with fewer tools makes fewer strange choices, so I wrote a filter that gave the chat agent only the tools meant for it. The pull request was turned down. It worked, but it departed from an architecture decision the team had already recorded. I wrote a second design around that decision, got each open question settled first, and that version shipped.</p>
+        <p>The lesson was cheap and I’ve kept it: find the decision record before writing the code.</p>
+
+        <h2>What 841 passing tests can tell you</h2>
+        <p>For the chat-history change I wrote a parity report comparing old and new, with 841 tests passing across the code it touched. I trust that number for what it covers. It says the behavior somebody thought to test still works.</p>
+        <p>It doesn’t say the agent gives good answers, because those tests weren’t written to judge the model’s answers. And it can’t mention behavior nobody wrote down. That’s why the switch, the slices and the approval step exist as well.</p>
+
+        <h2>Approval only helps if you can see the mistake</h2>
+        <p>It’s easy to add an Approve button. It’s harder to make pressing it mean something. Here’s a small version of the problem, with a made-up request.</p>
+
+        <form class="appr" id="approval" aria-labelledby="appr-h" autocomplete="off">
+          <p class="tag" id="appr-h">Simulation. No changes are sent.</p>
+          <p class="ask">“Increase the priority of checkout smoke tests from Normal to High.”</p>
+          <fieldset>
+            <legend>The agent proposes three changes. Which would you approve?</legend>
+            <label class="chg"><input type="checkbox" data-name="Checkout payment test"><span class="t">Checkout payment test</span><span class="v">Normal → High</span><span class="w">Suite: Checkout. Tags: smoke</span></label>
+            <label class="chg"><input type="checkbox" data-name="Checkout confirmation test"><span class="t">Checkout confirmation test</span><span class="v">Normal → High</span><span class="w">Suite: Checkout. Tags: smoke</span></label>
+            <label class="chg"><input type="checkbox" data-name="Refund processing test"><span class="t">Refund processing test</span><span class="v">Normal → High</span><span class="w">Suite: Refunds. Tags: smoke</span></label>
+          </fieldset>
+          <div class="acts needs-js">
+            <button type="button" class="btn" data-act="apply">Apply selected changes</button>
+            <button type="button" class="btn quiet" data-act="hold">Hold for review</button>
+            <button type="button" class="btn quiet" data-act="reset" hidden>Start again</button>
+          </div>
+          <div class="out" id="approval-out" role="status"></div>
+          <noscript><p style="margin-top:16px">The third change is outside the request: it’s a smoke test, but not a checkout test. A good approval step lets you leave it out and apply the other two.</p></noscript>
+        </form>
+        <p>Nothing is ticked for you, on purpose. In <a href="https://doi.org/10.1145/3449287" target="_blank" rel="noopener">a 2021 study by Buçinca and colleagues</a>, designs that made people think before accepting an AI’s suggestion reduced over-reliance on it. People also liked those designs least. That’s the trade: a good approval step is slightly annoying, so you save it for actions that deserve it. Reading a test case doesn’t need one. Changing it does.</p>
+        <p>A useful approval needs three things: enough detail to spot the error, the authority to refuse part of it, and time to look. Take one away and the person is there to be blamed, not to decide.</p>
+
+        <h2>Where it ended up</h2>
+        <p>The rebuilt agent replaced the old one, slice by slice. Long jobs run in the background with progress in the chat. Writes wait for approval, and the reply reports what was saved, not what the agent meant to save. The client code I wrote next, for a second Tricentis agent, was built to be reused by other products.</p>
+
+        <h2>What I still don’t know</h2>
+        <p>I can’t show a before-and-after number for answer quality, because this project didn’t measure one. That gap is a large part of why I moved on to building evals.</p>
+      </div>
+      <dl class="facts"><dt>Company</dt><dd>Tricentis</dd><dt>Role</dt><dd>Senior Software Engineer, AI</dd><dt>When</dt><dd>April to October 2026</dd><dt>I owned</dt><dd>The migration plan, the middleware, the four slices, background tasks</dd><dt>Built with</dt><dd>Python, LangGraph Deep Agents, MCP, A2A</dd></dl>
+    </div>
+    <div class="next">
+      <p class="h">Related essay</p>
+      <p><a class="tl" href="/writing/who-is-flying-the-plane/">Who Is Flying the Plane?</a></p>
+      <p class="soft">What happens to the person who’s supposed to take over when the automation stops.</p>
+    </div>
+  </article>
+</div></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Utkarsh Shukla</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="mailto:shuklautkarsh.u16@gmail.com" data-track="email_click" data-item="footer">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/utkarshcs/" target="_blank" rel="noopener" data-track="linkedin_click" data-item="footer">LinkedIn</a></li>
+        <li><a href="https://github.com/ushukkla" target="_blank" rel="noopener" data-track="github_click" data-item="footer">GitHub</a></li>
+        <li><a href="https://x.com/ushukk" target="_blank" rel="noopener">X</a></li>
+        <li><a href="/Utkarsh_Shukla_Resume.pdf" target="_blank" rel="noopener" data-track="resume_open" data-item="footer">Résumé (PDF)</a></li>
+        <li><a href="/about/books/">Books</a></li>
+        <li><a href="/about/interests/">Interests</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
